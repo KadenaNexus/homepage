@@ -109,7 +109,7 @@ h2{font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.1}
 .btn:not(.primary):hover{border-color:var(--teal)}
 .hero{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff 0%,var(--panel) 100%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3rem;align-items:center;padding-block:clamp(3rem,7vw,5.5rem)}
-.hero h1{font-size:clamp(2.3rem,5vw,4.3rem);line-height:1.03;font-weight:700;margin-top:1rem;max-width:14ch}
+.hero h1{font-size:clamp(2.3rem,5vw,4.3rem);line-height:1.03;font-weight:700;margin-top:1rem;max-width:18ch}
 .hero .lede{margin-top:1.3rem;font-size:1.15rem;max-width:54ch}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
 .beta{margin-top:1.4rem;font-size:.9rem;max-width:56ch}
@@ -505,7 +505,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
     const open = until.filter(t => t > Date.now());
     if (open.length) {
       const left = Math.max(0, Math.min(...open) - Date.now()), h = Math.floor(left / 3600000), m = Math.floor(left % 3600000 / 60000);
-      win.innerHTML = '<strong>KDA holders first:</strong> today\'s new report is KDA only for another ' + h + ' h ' + m + ' min, then USDC opens too.';
+      win.innerHTML = '<strong>KDA holders first:</strong> today\'s new report is KDA only for another ' + h + '\u00a0h ' + m + '\u00a0min, then USDC opens too.';
     } else if (until.length) {
       win.innerHTML = '<strong>Open now</strong> in USDC and KDA. KDA holders get each new report first, for its first 6 hours.';
     }
