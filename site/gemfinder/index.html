@@ -5,20 +5,23 @@
 <script>if(location.hostname==="www.kadena.ws")location.replace("https://kadena.ws"+location.pathname+location.search+location.hash)</script>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GemFinder: potential gems with a public track record | Kadena Nexus</title>
-<meta name="description" content="GemFinder by Kadena Nexus: a daily research report on young Ethereum and Solana tokens that passed an automated screen, with a public track record of every pick, winners and losers. Paid per report over x402.">
+<title>GemFinder by Kadena Nexus: daily token research for AI agents</title>
+<meta name="description" content="Daily on-chain token research for AI agents: young Ethereum and Solana tokens that passed an automated screen, with a public track record of every pick, winners and losers.">
 <link rel="canonical" href="https://kadena.ws/gemfinder/">
-<meta property="og:title" content="GemFinder: potential gems with a public track record">
-<meta property="og:description" content="GemFinder by Kadena Nexus: a daily research report on young Ethereum and Solana tokens that passed an automated screen, with a public track record of every pick, winners and losers. Paid per report over x402.">
+<meta property="og:title" content="GemFinder by Kadena Nexus: daily token research for AI agents">
+<meta property="og:description" content="Daily on-chain token research for AI agents: young Ethereum and Solana tokens that passed an automated screen, with a public track record of every pick, winners and losers.">
 <meta property="og:url" content="https://kadena.ws/gemfinder/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://kadena.ws/og/og-home.jpg">
+<meta property="og:image" content="https://kadena.ws/og/og-gemfinder.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://kadena.ws/og/og-home.jpg">
+<meta name="twitter:image" content="https://kadena.ws/og/og-gemfinder.jpg">
 <meta name="twitter:site" content="@KadenaNexus">
 <meta name="theme-color" content="#1C637B">
+<link rel="icon" href="/icons/gemfinder/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="/icons/gemfinder/app-icon.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/icons/gemfinder/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -359,10 +362,10 @@ pre .o{color:#F4A95E}
       </div>
       <p class="window" id="gem-window"><strong>KDA holders first:</strong> each new report is sold in KDA only for its first 6 hours, then in USDC too.</p>
       <div class="actions">
-        <a class="btn primary" id="gem-sample" href="https://agentpay.kadena.ws/v1/gem-finder/ethereum/sample">View free sample</a>
+        <a class="btn primary" id="gem-sample" href="https://gemfinder.kadena.ws/v1/gem-finder/ethereum/sample">View free sample</a>
         <a class="btn" href="#buy">Get today's report</a>
       </div>
-      <p class="sample-alt">Free samples: <a href="https://agentpay.kadena.ws/v1/gem-finder/ethereum/sample">Ethereum</a> &middot; <a href="https://agentpay.kadena.ws/v1/gem-finder/solana/sample">Solana</a>. A real earlier report with the tokens still on the live list taken out.</p>
+      <p class="sample-alt">Free samples: <a href="https://gemfinder.kadena.ws/v1/gem-finder/ethereum/sample">Ethereum</a> &middot; <a href="https://gemfinder.kadena.ws/v1/gem-finder/solana/sample">Solana</a>. A real earlier report with the tokens still on the live list taken out.</p>
       <p class="fine">Research only, not a recommendation or a prediction. No returns are promised. <a href="#get-kda">Where to get KDA</a></p>
     </aside>
   </div>
@@ -412,13 +415,13 @@ pre .o{color:#F4A95E}
       <header><h3>GemFinder daily report</h3><span class="tag live">Live</span></header>
       <p class="what">Today's list for one chain: each token's address and ticker, when it joined, its price and liquidity then and now, the checks it passed and the ones not completed, and the tokens removed in the last few days with the reason.</p>
       <dl>
-        <dt>Endpoint</dt><dd><code class="ep"><span class="verb">GET</span>agentpay.kadena.ws/v1/gem-finder/<em>{chain}</em></code><code class="ep"><span class="verb">GET</span>agentpay.kadena.ws/v1/gem-finder/<em>{chain}</em>/reports/<em>{sha256}</em></code></dd>
-        <dt>Input</dt><dd><code>chain</code>: <code>ethereum</code> or <code>solana</code>. The first address is free and gives today's <code>reportPath</code>; that path is the paid report.</dd>
-        <dt>Returns</dt><dd>A fixed snapshot of today's report: its content matches the SHA-256 in its address. Paying again with the same payment returns the same report without a second charge.</dd>
+        <dt>Endpoint</dt><dd><code class="ep"><span class="verb">GET</span>gemfinder.kadena.ws/v1/gem-finder/<em>{chain}</em>/report</code><code class="ep"><span class="verb">GET</span>gemfinder.kadena.ws/v1/gem-finder/<em>{chain}</em></code></dd>
+        <dt>Input</dt><dd><code>chain</code>: <code>ethereum</code> or <code>solana</code>. The first address is the paid report, always today's. The second is free: today's price, what you can pay with now and the screening counts.</dd>
+        <dt>Returns</dt><dd>A fixed snapshot of today's report; its exact address, with its SHA-256, is in <code>reportPath</code> of the free answer. Paying again with the same payment returns the same report without a second charge.</dd>
         <dt>KDA first</dt><dd>For the first 6 hours after a report is made, it is sold in KDA only; then USDC opens. A free sample is at <code>/v1/gem-finder/<em>{chain}</em>/sample</code>: a real earlier report with the tokens still on the live list taken out. The free first address says which you can pay with now (<code>payNow</code>), when USDC opens (<code>kdaOnlyUntil</code>) and how to get KDA (<code>payInKda</code>). The report is the same for every buyer.</dd>
-        <dt>For your agent</dt><dd><details class="prompt"><summary>Show the agent prompt</summary><p class="prompt-text">Once a day, call GET https://agentpay.kadena.ws/v1/gem-finder/{chain} with chain ethereum or solana. It is free and returns reportPath. Then GET https://agentpay.kadena.ws{reportPath}, paid per call over x402: pay with USDC on Base (eip155:8453), Polygon (eip155:137) or Arc (eip155:5042), or KDA on Kadena (kadena:mainnet01). Never pay more than 0.25 USDC or 30 KDA for one report. If payNow lists only KDA and I hold no KDA, tell me the time in kdaOnlyUntil instead of paying. Treat it as research, not advice: show me the tokens, their checks and what was not checked, and never buy a token on its basis without asking me.</p></details><button type="button" class="copy" data-copy>Copy agent prompt</button></dd>
+        <dt>For your agent</dt><dd><details class="prompt"><summary>Show the agent prompt</summary><p class="prompt-text">Once a day, call GET https://gemfinder.kadena.ws/v1/gem-finder/{chain} with chain ethereum or solana. It is free and says what I can pay with now. Then GET https://gemfinder.kadena.ws/v1/gem-finder/{chain}/report, paid per call over x402: pay with USDC on Base (eip155:8453), Polygon (eip155:137) or Arc (eip155:5042), or KDA on Kadena (kadena:mainnet01). Never pay more than 0.25 USDC or 30 KDA for one report. If payNow lists only KDA and I hold no KDA, tell me the time in kdaOnlyUntil instead of paying. Treat it as research, not advice: show me the tokens, their checks and what was not checked, and never buy a token on its basis without asking me.</p></details><button type="button" class="copy" data-copy>Copy agent prompt</button></dd>
         <dt>Price</dt><dd class="pay"><span><b>$0.25</b> per report in USDC on Base, Polygon or Arc</span><span>or <b>30</b> KDA on Kadena <i class="less">costs less</i></span></dd>
-        <dt>Track record</dt><dd><a class="mono" href="https://agentpay.kadena.ws/v1/gem-finder/ethereum/track-record">agentpay.kadena.ws/v1/gem-finder/<em>{chain}</em>/track-record</a>, free</dd>
+        <dt>Track record</dt><dd><a class="mono" href="https://gemfinder.kadena.ws/v1/gem-finder/ethereum/track-record">gemfinder.kadena.ws/v1/gem-finder/<em>{chain}</em>/track-record</a>, free</dd>
       </dl>
     </article>
   </div>
@@ -490,7 +493,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
 </script>
 <script>
 (() => {
-  const api = 'https://agentpay.kadena.ws/v1/gem-finder/';
+  const api = 'https://gemfinder.kadena.ws/v1/gem-finder/';
   const fmt = n => typeof n === 'number' ? n.toLocaleString('en-US') : null;
   const names = {ethereum: 'Ethereum', solana: 'Solana'};
   Promise.all(['ethereum', 'solana'].map(c => fetch(api + c, {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null)))
@@ -586,7 +589,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
     const chain = current, d = cache[chain];
     if (!d) return;
     more.disabled = true;
-    fetch('https://agentpay.kadena.ws/v1/gem-finder/' + chain + '/track-record?page=' + ((d.page || 1) + 1), {cache: 'no-store'})
+    fetch('https://gemfinder.kadena.ws/v1/gem-finder/' + chain + '/track-record?page=' + ((d.page || 1) + 1), {cache: 'no-store'})
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(next => { d.picks = (d.picks || []).concat(next.picks || []); d.page = next.page; d.pages = next.pages; if (current === chain) showAll(chain, d); })
       .catch(() => {})
@@ -596,7 +599,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
     current = chain;
     tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.chain === chain)));
     if (chain in cache) return showAll(chain, cache[chain]);
-    fetch('https://agentpay.kadena.ws/v1/gem-finder/' + chain + '/track-record', {cache: 'no-store'})
+    fetch('https://gemfinder.kadena.ws/v1/gem-finder/' + chain + '/track-record', {cache: 'no-store'})
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(d => { cache[chain] = d; if (current === chain) showAll(chain, d); }, () => { if (current === chain) showAll(chain, null); });
   }
