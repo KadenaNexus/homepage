@@ -275,7 +275,7 @@ pre .o{color:#F4A95E}
 .tr-tabs{display:flex;gap:.4rem;margin:.2rem 0 1rem}
 .tr-tabs button{font:600 .9rem/1 var(--body);border:1px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1rem;min-height:44px;cursor:pointer;color:var(--sand)}
 .tr-tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
-.tr-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem;margin:0 0 1rem}
+.tr-sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;margin:0 0 1rem}
 .tr-sum div{border:1px solid var(--line);border-radius:12px;padding:.65rem .8rem;background:#FAFCFC}
 .tr-sum small{display:block;font:600 .72rem/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--mist)}
 .tr-sum b{font:700 1.25rem/1.3 var(--display);color:var(--sand)}
@@ -289,6 +289,7 @@ pre .o{color:#F4A95E}
 .tr td.why{white-space:normal;min-width:15rem;color:var(--mist)}
 .tr a{color:var(--teal)}
 .note{font-size:.9rem;margin-top:.9rem;max-width:84ch}
+@media (max-width:1000px){.tr-sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.tr{padding-inline:1.1rem}.tr-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.tr-sum b{font-size:1.05rem}}
 </style>
 <script type="application/ld+json">
@@ -351,10 +352,10 @@ pre .o{color:#F4A95E}
       </div>
       <div class="tr-sum" id="gem-sum"></div>
       <div class="tr-scroll"><table>
-        <thead><tr><th scope="col">Pick</th><th scope="col">Listed</th><th scope="col">Days</th><th scope="col">Since listed</th><th scope="col">Best</th><th scope="col">Day 7</th><th scope="col">Day 30</th><th scope="col">Day 90</th><th scope="col">Status</th></tr></thead>
-        <tbody id="gem-rows"><tr><td colspan="9">Loading the track record.</td></tr></tbody>
+        <thead><tr><th scope="col">Pick</th><th scope="col">Listed</th><th scope="col">Days</th><th scope="col">Since listed</th><th scope="col">Best</th><th scope="col">Day 1</th><th scope="col">Day 3</th><th scope="col">Day 7</th><th scope="col">Day 30</th><th scope="col">Day 90</th><th scope="col">Day 180</th><th scope="col">Status</th></tr></thead>
+        <tbody id="gem-rows"><tr><td colspan="12">Loading the track record.</td></tr></tbody>
       </table></div>
-      <p class="note">Prices are recorded once a day from public market data, for 90 days after listing, also after a token is removed. Results compare the price on day 7, 30 and 90 with the price when listed; a token with no market left counts as &minus;100%. "Best" is the highest daily record, not the intraday high. Past results do not predict future results.</p>
+      <p class="note">Prices are recorded once a day from public market data, for 180 days after listing, also after a token is removed. Results compare the price on day 1, 3, 7, 30, 90 and 180 with the price when listed; a token with no market left counts as &minus;100%. "Best" is the highest daily record, not the intraday high. Past results do not predict future results.</p>
     </div>
   </div>
 </section>
@@ -468,18 +469,19 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
   const pct = v => v === null || v === undefined ? dash : (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(1) + '%';
   const cls = v => v === null || v === undefined || v === 0 ? '' : v > 0 ? 'up' : 'down';
   const el = (tag, text, className) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (className) e.className = className; return e; };
-  const result = r => r.status === 'pending' ? {t: 'pending', v: null} : r.status === 'no_data' ? {t: 'no data', v: null} : {t: pct(r.changePct), v: r.changePct};
+  const result = r => !r.status || r.status === 'pending' ? {t: 'pending', v: null} : r.status === 'no_data' ? {t: 'no data', v: null} : {t: pct(r.changePct), v: r.changePct};
   const tile = (label, value) => { const d = el('div'); d.append(el('small', label), el('b', value)); return d; };
-  const line = text => { const tr = el('tr'); const td = el('td', text); td.colSpan = 9; tr.append(td); rows.append(tr); };
+  const DAYS = ['1d', '3d', '7d', '30d', '90d', '180d'];
+  const line = text => { const tr = el('tr'); const td = el('td', text); td.colSpan = 12; tr.append(td); rows.append(tr); };
   function show(chain, data) {
     rows.textContent = ''; sum.textContent = '';
     if (!data) return line('The track record could not be read just now. Try again later.');
     const s = data.summary || {};
     sum.append(tile('Picks', String(s.picks ?? dash)), tile('On the list', String(s.live ?? dash)), tile('Ended', String(s.ended ?? dash)),
                tile('Removed for risk', typeof s.removedForRiskPct === 'number' ? s.removedForRiskPct.toFixed(1) + '%' : dash));
-    for (const h of ['7d', '30d', '90d']) {
+    for (const h of DAYS) {
       const r = s[h] || {};
-      sum.append(tile('Up after ' + h.replace('d', ' days'), r.picksMeasured ? r.upPct.toFixed(0) + '% of ' + r.picksMeasured + ', median ' + pct(r.medianChangePct) : 'not yet'));
+      sum.append(tile('Up after ' + (h === '1d' ? '1 day' : h.replace('d', ' days')), r.picksMeasured ? r.upPct.toFixed(0) + '% of ' + r.picksMeasured + ', median ' + pct(r.medianChangePct) : 'not yet'));
     }
     const picks = data.picks || [];
     if (!picks.length) return line('No picks yet.');
@@ -493,7 +495,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       } else name.textContent = p.pick;
       tr.append(name, el('td', p.listed || dash), el('td', String(p.daysListed ?? dash)),
                 el('td', pct(p.changeSinceListedPct), cls(p.changeSinceListedPct)), el('td', pct(p.bestChangePct), cls(p.bestChangePct)));
-      for (const h of ['7d', '30d', '90d']) { const r = result((p.results || {})[h] || {}); tr.append(el('td', r.t, cls(r.v))); }
+      for (const h of DAYS) { const r = result((p.results || {})[h] || {}); tr.append(el('td', r.t, cls(r.v))); }
       tr.append(p.listStatus === 'ended' ? el('td', 'Ended ' + (p.ended || '') + ': ' + (p.endReason || ''), 'why')
                                          : el('td', (p.tier === 'watching' ? 'On the list (watching)' : 'On the list') + ', name hidden', 'why'));
       rows.append(tr);
