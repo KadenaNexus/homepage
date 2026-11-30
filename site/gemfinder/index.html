@@ -299,11 +299,28 @@ pre .o{color:#F4A95E}
 .tr-tabs button{font:600 .9rem/1 var(--body);border:1px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1rem;min-height:44px;cursor:pointer;color:var(--sand)}
 .tr-tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
 .tr .more{margin-top:1rem}
-.weight{margin:.2rem 0 1.2rem;padding:.9rem 1.1rem;border:1px solid #C9DCE6;border-left:5px solid #1C637B;border-radius:12px;background:#EEF5F9;font-size:.95rem;color:var(--sand)}
-.weight.pos{background:#E3F1EC;border-color:#BFE0D3;border-left-color:#17624A}
-.weight.neg{background:#FBEDEA;border-color:#F0CFC8;border-left-color:#B4432F}
-.weight .lbl{display:block;font:600 .72rem/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--mist);margin-bottom:.25rem}
-.weight b{font-size:1.35rem}
+.tr-clock{display:flex;align-items:center;gap:.55rem;margin:-.2rem 0 .9rem;font-size:.9rem;color:var(--sand)}
+.tr-clock .dot{width:9px;height:9px;border-radius:50%;background:#1F9D6B;box-shadow:0 0 0 0 rgba(31,157,107,.5);animation:pulse 2.4s infinite}
+.tr-clock b{font-weight:700}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(31,157,107,0)}100%{box-shadow:0 0 0 0 rgba(31,157,107,0)}}
+@media (prefers-reduced-motion:reduce){.tr-clock .dot{animation:none}}
+.weight{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.2rem;align-items:center;margin:.2rem 0 1.2rem;padding:1.2rem 1.4rem;border-radius:16px;color:#E8F4F8;
+  background:radial-gradient(120% 140% at 0% 0%,#2C7C97 0%,#123A48 55%,#0C2A35 100%);box-shadow:0 12px 30px rgba(18,58,72,.18)}
+.weight::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.08) 50%,transparent 65%);pointer-events:none}
+.weight-gem{position:relative;width:64px;height:56px;filter:drop-shadow(0 6px 12px rgba(80,180,240,.35))}
+.weight-gem svg{width:64px;height:56px;display:block}
+.weight .spark{position:absolute;width:12px;height:12px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 3s infinite}
+.weight .s1{right:-6px;top:-4px}.weight .s2{left:-4px;bottom:2px;width:8px;height:8px;animation-delay:1.4s}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.weight .spark{animation:none}}
+.weight-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem}
+.weight-lbl{flex-basis:100%;font:600 .72rem/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#9CC7D6}
+.weight-num{font:700 2.4rem/1.05 var(--display);background:linear-gradient(180deg,#B8F5D8,#4FD39A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.weight.neg .weight-num{background:linear-gradient(180deg,#FFD0C6,#F27C63);-webkit-background-clip:text;background-clip:text}
+.weight.flat .weight-num{background:linear-gradient(180deg,#E8F4F8,#B9D3DC);-webkit-background-clip:text;background-clip:text}
+.weight-what{font-size:.98rem;color:#E8F4F8}
+.weight-fine{grid-column:1/-1;margin:.3rem 0 0;font-size:.8rem;color:#9CC7D6}
+@media (max-width:600px){.weight{grid-template-columns:1fr}.weight-num{font-size:2rem}}
 .tr-sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;margin:0 0 1rem}
 .tr-sum div{border:1px solid var(--line);border-radius:12px;padding:.65rem .8rem;background:#FAFCFC}
 .tr-sum small{display:block;font:600 .72rem/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--mist)}
@@ -383,8 +400,17 @@ pre .o{color:#F4A95E}
         <button type="button" role="tab" aria-selected="true" data-chain="ethereum">Ethereum</button>
         <button type="button" role="tab" aria-selected="false" data-chain="solana">Solana</button>
       </div>
+      <p class="tr-clock" id="gem-clock" hidden><i class="dot"></i><span id="gem-clock-text"></span></p>
       <div class="tr-sum" id="gem-sum"></div>
-      <p class="weight" id="gem-weight" hidden></p>
+      <div class="weight" id="gem-weight" hidden>
+        <span class="weight-gem"><svg viewBox="0 0 100 86" aria-hidden="true"><polygon points="3,30 27,6 33,30" fill="#BEECFF"/><polygon points="27,6 50,6 33,30" fill="#96DAFA"/><polygon points="50,6 67,30 33,30" fill="#CDF2FF"/><polygon points="50,6 73,6 67,30" fill="#8CD2F6"/><polygon points="73,6 97,30 67,30" fill="#78C4F0"/><polygon points="3,30 33,30 50,84" fill="#3E9AD6"/><polygon points="33,30 67,30 50,84" fill="#2676C4"/><polygon points="67,30 97,30 50,84" fill="#18569F"/><path d="M27 6h46M3 30h94M33 30l17 54 17-54M27 6l6 24M73 6l-6 24M50 6l-17 24M50 6l17 24" stroke="#EAF9FF" stroke-opacity=".55" stroke-width="1.2" fill="none"/></svg><i class="spark s1"></i><i class="spark s2"></i></span>
+        <div class="weight-main">
+          <span class="weight-lbl">Equal-weight list result &middot; all picks together</span>
+          <span class="weight-num" id="gem-weight-num"></span>
+          <span class="weight-what" id="gem-weight-what"></span>
+        </div>
+        <p class="weight-fine">If the same amount had gone into every pick at its listing price, losers included; before fees and slippage. Past results do not predict future results. Research, not a recommendation.</p>
+      </div>
       <div class="tr-scroll"><table>
         <thead><tr><th scope="col">Pick</th><th scope="col">Listed</th><th scope="col">Days</th><th scope="col">Since listed</th><th scope="col">Best</th><th scope="col">Day 1</th><th scope="col">Day 3</th><th scope="col">Day 7</th><th scope="col">Day 30</th><th scope="col">Day 90</th><th scope="col">Day 180</th><th scope="col">Status</th></tr></thead>
         <tbody id="gem-rows"><tr><td colspan="12">Loading the track record.</td></tr></tbody>
@@ -555,18 +581,28 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
     const s = data.summary || {};
     const weight = document.getElementById('gem-weight'), w = s.equalWeight;
     weight.hidden = !w;
-    weight.className = 'weight' + (w ? (w.averageChangePct > 0 ? ' pos' : w.averageChangePct < 0 ? ' neg' : '') : '');
+    weight.className = 'weight' + (w ? (w.averageChangePct > 0 ? ' pos' : w.averageChangePct < 0 ? ' neg' : ' flat') : '');
     if (w) {
       const d = x => new Date(x + 'T00:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
       const range = w.listedFrom === w.listedTo ? d(w.listedFrom) : d(w.listedFrom) + '\u2013' + d(w.listedTo);
-      weight.textContent = '';
-      weight.append(el('span', 'Equal-weight list result, all picks together', 'lbl'), el('b', pct(w.averageChangePct), cls(w.averageChangePct)),
-        el('span', ' across ' + w.picks + ' picks listed ' + range + ', held ' + w.averageDaysHeld + ' days on average (longest ' +
-          w.longestDaysHeld + ' days). If the same amount had gone into every pick at its listing price, losers included; before fees and slippage. Past results do not predict future results. Research, not a recommendation.'));
+      document.getElementById('gem-weight-num').textContent = pct(w.averageChangePct);
+      document.getElementById('gem-weight-what').textContent = 'across ' + w.picks + ' picks listed ' + range + ', held ' +
+        w.averageDaysHeld + ' days on average (longest ' + w.longestDaysHeld + ' days)';
     }
     const asof = document.getElementById('gem-asof');
     const at = data.pricesAsOf && Date.parse(data.pricesAsOf.replace('Z', ':00Z'));
     asof.textContent = at ? ' (prices as of ' + new Date(at).toISOString().slice(11, 16) + ' UTC)' : '';
+    const clock = document.getElementById('gem-clock');
+    clock.hidden = !at;
+    if (at) {
+      const t = x => new Date(x).toISOString().slice(11, 16) + ' UTC';
+      const local = x => new Date(x).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+      const next = at + 3600000;
+      const clockText = document.getElementById('gem-clock-text');
+      clockText.textContent = '';
+      clockText.append(el('span', 'Prices updated hourly. Last update '), el('b', t(at)), el('span', ' (' + local(at) + ' your time) \u00b7 next '),
+        el('b', next > Date.now() ? t(next) : 'due now'), el('span', next > Date.now() ? ' (' + local(next) + ' your time)' : ''));
+    }
     sum.append(tile('Picks', String(s.picks ?? dash)), tile('On the list', String(s.live ?? dash)), tile('Ended', String(s.ended ?? dash)),
                tile('Removed for risk', typeof s.removedForRiskPct === 'number' ? s.removedForRiskPct.toFixed(1) + '%' : dash));
     for (const h of DAYS) {
