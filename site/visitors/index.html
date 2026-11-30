@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visitors | Kadena Nexus</title>
+<meta name="description" content="Private daily visitor counts for kadena.ws, each subdomain and each page.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://kadena.ws/visitors/">
+<meta property="og:title" content="Kadena Nexus visitors">
+<meta property="og:image" content="https://kadena.ws/og/og-home.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1C637B">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Kadena Nexus visitors","url":"https://kadena.ws/visitors/","inLanguage":"en"}
+</script>
+<style>
+:root{
+  --ink:#FFFFFF; --panel:#F2F6F7; --line:#D6E0E4; --sand:#123A48; --mist:#4F6B76; --faint:#7D939C;
+  --teal:#1C637B; --views:#E2710A; --teal-soft:#A9CBD6; --hatch:#E4ECEF;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Helvetica Neue","Segoe UI",system-ui,sans-serif;
+  --wrap:min(1180px, 100% - 2rem);
+  box-sizing:border-box; color-scheme:light;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--ink);color:var(--mist);font:400 1rem/1.55 var(--body);-webkit-font-smoothing:antialiased;
+  padding-left:max(0px, env(safe-area-inset-left,0px));padding-right:max(0px, env(safe-area-inset-right,0px))}
+a{color:var(--teal)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--views);outline-offset:2px;border-radius:4px}
+.wrap{width:var(--wrap);margin-inline:auto}
+h1,h2{font-family:var(--display);color:var(--sand);margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;line-height:1.05}
+h2{font-size:1.2rem;font-weight:600}
+.top{border-bottom:1px solid var(--line);background:var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.75rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--sand);font:700 1.05rem/1 var(--display)}
+.brand img{width:28px;height:auto}
+.private{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:.4rem}
+.private::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--teal)}
+main{padding-block:1.75rem 3rem;display:grid;gap:1.75rem}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;flex-wrap:wrap}
+.head p{margin:.35rem 0 0}
+.updated{font-size:.9rem}
+.updated.stale{color:#B4530A}
+.crumb{font-size:.92rem;display:flex;gap:.35rem;flex-wrap:wrap;align-items:center;margin-top:.4rem}
+.crumb button{background:none;border:0;padding:0;color:var(--teal);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.crumb span[aria-current]{color:var(--sand);font-weight:600;overflow-wrap:anywhere}
+.controls{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+select{border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem;background:var(--ink);max-width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--ink);padding:.45rem .75rem;cursor:pointer;font-size:.92rem}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.kpi{background:var(--panel);border-radius:12px;padding:1rem 1.1rem;min-width:0}
+.kpi span{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.kpi b{display:block;font:700 clamp(1.6rem,3vw,2.1rem)/1.1 var(--display);color:var(--sand);margin-top:.35rem;font-variant-numeric:tabular-nums}
+.kpi small{display:block;font-size:.85rem;margin-top:.2rem}
+.up{color:var(--teal)} .down{color:#B4530A}
+.card{border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;flex-wrap:wrap;margin-bottom:.8rem}
+.legend{display:flex;gap:1rem;font-size:.88rem;flex-wrap:wrap}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
+.chart-box{position:relative}
+.chart-box svg{width:100%;height:auto;display:block;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--sand);color:#fff;border-radius:8px;padding:.45rem .6rem;font-size:.85rem;line-height:1.35;white-space:nowrap;transform:translate(-50%,-100%);display:none;z-index:2}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.5rem .55rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:600}
+tbody tr.link{cursor:pointer}
+tbody tr.link:hover{background:var(--panel)}
+td.name{max-width:22rem;overflow:hidden;text-overflow:ellipsis;color:var(--sand);font-weight:500}
+td.name button{all:unset;cursor:pointer}
+td.name button:focus-visible{outline:2px solid var(--views)}
+td.note{font-size:.82rem;color:var(--faint);text-align:left;white-space:normal;min-width:9rem}
+.spark{width:90px;height:22px}
+.bars{display:grid;gap:.45rem}
+.bar{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr) 3.5rem;gap:.6rem;align-items:center;font-size:.92rem}
+.bar .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sand)}
+.bar .track{height:.6rem;background:var(--panel);border-radius:4px;overflow:hidden}
+.bar .fill{height:100%;background:var(--teal);border-radius:4px}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+input[type=search]{border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem;min-width:0;width:14rem;max-width:100%}
+.btn{border:1px solid var(--line);background:var(--ink);border-radius:8px;padding:.4rem .7rem;cursor:pointer;font-size:.9rem}
+.btn:hover{border-color:var(--teal)}
+.muted{color:var(--faint);font-size:.9rem}
+.notes{font-size:.88rem;display:grid;gap:.4rem;max-width:70ch}
+.empty{padding:2rem;text-align:center;background:var(--panel);border-radius:12px}
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/nexus-mark.png" alt="" width="28" height="25">Kadena Nexus</a>
+  <span class="private">Private page</span>
+</div></header>
+
+<main class="wrap" id="app">
+  <div class="head">
+    <div>
+      <h1>Visitors</h1>
+      <nav class="crumb" id="crumb" aria-label="Scope"></nav>
+    </div>
+    <div class="controls">
+      <label class="muted" for="scope">Show</label>
+      <select id="scope"></select>
+      <div class="seg" id="range" role="group" aria-label="Date range">
+        <button type="button" data-r="7">7 days</button><button type="button" data-r="14">14 days</button><button type="button" data-r="30">30 days</button><button type="button" data-r="90">90 days</button><button type="button" data-r="0">All</button>
+      </div>
+    </div>
+  </div>
+  <p class="updated" id="updated">Loading…</p>
+
+  <section class="kpis" id="kpis" aria-label="Summary"></section>
+
+  <section class="card" aria-labelledby="chart-title">
+    <div class="card-head">
+      <h2 id="chart-title">Day by day</h2>
+      <div class="legend"><span><i style="background:var(--teal)"></i>Visitors</span><span><i style="background:var(--views)"></i>Page views</span><span><i style="background:var(--hatch)"></i>Not tracked</span></div>
+    </div>
+    <div class="chart-box" id="chart"></div>
+    <div class="tip" id="tip" role="status"></div>
+  </section>
+
+  <section class="card" id="sites-card" aria-labelledby="sites-title">
+    <div class="card-head"><h2 id="sites-title">Sites</h2><span class="muted" id="sites-sub"></span></div>
+    <div class="scroll"><table id="sites"></table></div>
+  </section>
+
+  <section class="card" id="pages-card" aria-labelledby="pages-title">
+    <div class="card-head">
+      <h2 id="pages-title">Pages</h2>
+      <div class="tools"><input type="search" id="q" placeholder="Filter pages" aria-label="Filter pages"></div>
+    </div>
+    <div class="scroll"><table id="pages"></table></div>
+    <p style="margin-top:.7rem"><button class="btn" id="more" type="button" hidden>Show all pages</button></p>
+  </section>
+
+  <div class="grid2" id="breakdowns">
+    <section class="card" id="countries-card" aria-labelledby="c-title">
+      <div class="card-head"><h2 id="c-title">Countries</h2><span class="muted">visits in range</span></div>
+      <div class="bars" id="countries"></div>
+    </section>
+    <section class="card" id="refs-card" aria-labelledby="r-title">
+      <div class="card-head"><h2 id="r-title">Came from</h2><span class="muted">visits in range</span></div>
+      <div class="bars" id="refs"></div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="days-title">
+    <div class="card-head"><h2 id="days-title">Daily numbers</h2><button class="btn" id="csv" type="button">Download CSV</button></div>
+    <div class="scroll"><table id="days"></table></div>
+  </section>
+
+  <section class="notes" aria-label="How visitors are counted">
+    <p><b>Visitor</b>: one device (IP address plus browser) on one day, counted once for the whole site, once per site and once per page. <b>Visits</b> in a range add up the daily visitors, so someone who came on three days counts three times.</p>
+    <p><b>Page view</b>: an HTML page that loaded. Bots, crawlers, link previews, scanners, scripts, API calls and files such as images are left out, and so are views of this page.</p>
+    <p>Days run in Riyadh time (UTC+3) and update every 30 minutes. Each finished day is kept permanently. <span id="since-note"></span></p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const fmt = n => n == null ? '–' : Math.round(n).toLocaleString('en-US');
+  const region = (() => { try { return new Intl.DisplayNames(['en'], {type: 'region'}); } catch (e) { return null; } })();
+  const cname = cc => cc === '??' ? 'Unknown' : (region ? (region.of(cc) || cc) : cc);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dayName = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC'});
+  const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+
+  let data = null, byDate = {}, showAll = false;
+  const state = {host: null, page: null, range: 30};
+
+  function readHash() {
+    const p = new URLSearchParams(location.hash.slice(1));
+    state.host = p.get('site') || null;
+    state.page = state.host && p.get('page') || null;
+    const r = parseInt(p.get('days'), 10);
+    if ([0, 7, 14, 30, 90].includes(r)) state.range = r;
+  }
+  function writeHash() {
+    const p = new URLSearchParams();
+    if (state.host) p.set('site', state.host);
+    if (state.page) p.set('page', state.page);
+    if (state.range !== 30) p.set('days', state.range);
+    const h = p.toString();
+    history.replaceState(null, '', h ? '#' + h : location.pathname);
+  }
+
+  function dates() {
+    if (!data.days.length) return [];
+    const first = data.days[0].date, last = data.today;
+    const start = state.range ? addDays(last, -(state.range - 1)) : first;
+    const out = [];
+    for (let d = start; d <= last; d = addDays(d, 1)) out.push(d);
+    return out;
+  }
+  function prevDates(list) {
+    if (!state.range) return [];
+    return list.map(d => addDays(d, -state.range));
+  }
+
+  // Visitors and views for one day in the current scope; null = not tracked that day.
+  function metric(date, host = state.host, page = state.page) {
+    const day = byDate[date];
+    if (!day) return date < (data.days[0] || {}).date ? null : {v: 0, p: 0};
+    if (!host) return {v: day.visitors, p: day.views};
+    if (day.source !== 'host') return null;
+    const s = day.sites[host];
+    if (!page) return s ? {v: s.visitors, p: s.views} : {v: 0, p: 0};
+    const pg = s && s.pages[page];
+    return pg ? {v: pg[0], p: pg[1]} : {v: 0, p: 0};
+  }
+  const sum = (list, f) => list.reduce((a, d) => { const m = f(d); return m ? {v: a.v + m.v, p: a.p + m.p, n: a.n + 1} : a; }, {v: 0, p: 0, n: 0});
+
+  function scopeLabel(host = state.host, page = state.page) {
+    if (!host) return 'Whole site';
+    if (!page) return host;
+    return host + (page === '/' ? '/' : page);
+  }
+
+  function renderCrumb() {
+    const parts = [];
+    parts.push(state.host ? '<button type="button" data-h="">Whole site</button>' : '<span aria-current="page">Whole site</span>');
+    if (state.host) {
+      parts.push('›');
+      parts.push(state.page ? `<button type="button" data-h="${esc(state.host)}">${esc(state.host)}</button>` : `<span aria-current="page">${esc(state.host)}</span>`);
+    }
+    if (state.page) { parts.push('›'); parts.push(`<span aria-current="page">${esc(state.page)}</span>`); }
+    $('crumb').innerHTML = parts.join(' ');
+  }
+
+  function renderScopeSelect(list) {
+    const totals = {};
+    list.forEach(d => { const day = byDate[d]; if (day && day.source === 'host') for (const [h, s] of Object.entries(day.sites)) totals[h] = (totals[h] || 0) + s.visitors; });
+    data.days.forEach(day => { if (day.source === 'host') for (const h of Object.keys(day.sites)) if (!(h in totals)) totals[h] = 0; });
+    const hosts = Object.keys(totals).sort((a, b) => (a === 'kadena.ws' ? -1 : b === 'kadena.ws' ? 1 : totals[b] - totals[a] || a.localeCompare(b)));
+    if (state.host && !hosts.includes(state.host)) hosts.push(state.host);
+    let html = '<option value="">Whole site</option>' + hosts.map(h => `<option value="${esc(h)}">${esc(h)}</option>`).join('');
+    if (state.page) html += `<option value="__page">${esc(scopeLabel())}</option>`;
+    $('scope').innerHTML = html;
+    $('scope').value = state.page ? '__page' : (state.host || '');
+    return {hosts, totals};
+  }
+
+  function renderKpis(list) {
+    const today = data.today, yest = addDays(today, -1);
+    const full = list.filter(d => d !== today);
+    const cur = sum(full, d => metric(d));
+    const prev = sum(prevDates(full), d => metric(d));
+    const avg = cur.n ? cur.v / cur.n : null;
+    const pavg = prev.n ? prev.v / prev.n : null;
+    const t = metric(today), y = metric(yest);
+    const total = sum(list, d => metric(d));
+    let change = '';
+    if (avg != null && pavg) {
+      const pct = (avg - pavg) / pavg * 100;
+      change = `<small class="${pct >= 0 ? 'up' : 'down'}">${pct >= 0 ? '▲' : '▼'} ${Math.abs(pct).toFixed(0)}% vs previous ${state.range} days</small>`;
+    } else change = `<small>${cur.n} full day${cur.n === 1 ? '' : 's'} in range</small>`;
+    $('kpis').innerHTML = `
+      <div class="kpi"><span>Today so far</span><b>${t ? fmt(t.v) : '–'}</b><small>${t ? fmt(t.p) + ' page views' : 'not tracked'}</small></div>
+      <div class="kpi"><span>Yesterday</span><b>${y ? fmt(y.v) : '–'}</b><small>${y ? fmt(y.p) + ' page views' : 'not tracked'}</small></div>
+      <div class="kpi"><span>Average per day</span><b>${avg == null ? '–' : fmt(avg)}</b>${change}</div>
+      <div class="kpi"><span>Page views in range</span><b>${fmt(total.p)}</b><small>${fmt(total.v)} visits</small></div>`;
+  }
+
+  function renderChart(list) {
+    const W = Math.max(300, Math.round($('chart').clientWidth || 1000)), H = W < 600 ? 220 : 280, L = 44, R = 10, T = 14, B = 30;
+    const ms = list.map(d => metric(d));
+    const max = Math.max(1, ...ms.filter(Boolean).map(m => Math.max(m.v, m.p)));
+    const step = Math.pow(10, Math.floor(Math.log10(max)));
+    const nice = [1, 2, 2.5, 5, 10].map(k => k * step).find(v => max / v <= 5) || max;
+    const top = Math.ceil(max / nice) * nice;
+    const y = v => T + (H - T - B) * (1 - v / top);
+    const bw = (W - L - R) / Math.max(list.length, 1);
+    let g = '';
+    for (let v = 0; v <= top + 1e-9; v += nice) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--faint)">${fmt(v)}</text>`;
+    const every = Math.ceil(list.length / Math.max(2, Math.floor(W / 90)));
+    let bars = '', pts = [], labels = '';
+    list.forEach((d, i) => {
+      const x = L + i * bw, m = ms[i], w = Math.max(bw * 0.62, 1), bx = x + (bw - w) / 2;
+      if (!m) bars += `<rect x="${bx}" y="${T}" width="${w}" height="${H - T - B}" fill="var(--hatch)" rx="2"/>`;
+      else {
+        bars += `<rect x="${bx}" y="${y(m.v)}" width="${w}" height="${Math.max(y(0) - y(m.v), m.v ? 1 : 0)}" fill="${d === data.today ? 'var(--teal-soft)' : 'var(--teal)'}" rx="2"/>`;
+        pts.push([x + bw / 2, y(m.p)]);
+      }
+      if (i % every === 0 || i === list.length - 1) labels += `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--faint)">${new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'})}</text>`;
+      bars += `<rect class="hit" data-i="${i}" x="${x}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent"/>`;
+    });
+    const line = pts.length > 1 ? `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="var(--views)" stroke-width="2.25" stroke-linejoin="round" pointer-events="none"/>` : '';
+    const dots = pts.length <= 31 ? pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--views)" pointer-events="none"/>`).join('') : '';
+    $('chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily visitors and page views for ${esc(scopeLabel())}">${g}${bars}${line}${dots}${labels}</svg>`;
+    const tip = $('tip'), box = $('chart');
+    box.querySelectorAll('.hit').forEach(r => {
+      const show = () => {
+        const i = +r.dataset.i, d = list[i], m = ms[i], day = byDate[d] || {};
+        let note = d === data.today ? 'today so far' : '';
+        if (!m) note = 'not tracked yet';
+        else if (state.host && day.sites_from) note = `tracked from ${day.sites_from}`;
+        else if (day.source === 'estimate') note = 'estimated';
+        tip.innerHTML = `<b>${dayName(d)}</b><br>${m ? fmt(m.v) + ' visitors · ' + fmt(m.p) + ' views' : ''}${note ? '<br><span style="opacity:.8">' + note + '</span>' : ''}`;
+        const sb = box.getBoundingClientRect(), rb = r.getBoundingClientRect();
+        tip.style.left = Math.min(Math.max(rb.left - sb.left + rb.width / 2, 70), sb.width - 70) + 'px';
+        tip.style.top = (box.offsetTop + 6) + 'px';
+        tip.style.display = 'block';
+      };
+      r.addEventListener('mouseenter', show);
+      r.addEventListener('click', show);
+    });
+    box.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  }
+
+  function spark(vals) {
+    const w = 90, h = 22, max = Math.max(1, ...vals.map(v => v || 0));
+    const pts = vals.map((v, i) => `${(i / Math.max(vals.length - 1, 1)) * w},${h - 2 - ((v || 0) / max) * (h - 4)}`).join(' ');
+    return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(--teal)" stroke-width="1.6"/></svg>`;
+  }
+
+  function renderSites(list, hosts) {
+    const card = $('sites-card');
+    card.hidden = !!state.host;
+    if (state.host) return;
+    const tracked = list.filter(d => byDate[d] && byDate[d].source === 'host');
+    $('sites-sub').textContent = tracked.length ? `${tracked.length} tracked day${tracked.length === 1 ? '' : 's'} in range` : '';
+    if (!tracked.length) { $('sites').innerHTML = `<tbody><tr><td class="muted">Per-site numbers start on ${esc(data.host_tracking_since ? dayName(data.host_tracking_since) : 'the day the new log is installed')}.</td></tr></tbody>`; return; }
+    const rows = hosts.map(h => {
+      const s = sum(tracked, d => metric(d, h, null));
+      const t = metric(data.today, h, null);
+      return {h, s, t, sp: list.map(d => (metric(d, h, null) || {}).v)};
+    }).filter(r => r.s.p > 0).sort((a, b) => b.s.v - a.s.v);
+    const whole = sum(tracked, d => metric(d, null, null));
+    $('sites').innerHTML = `<thead><tr><th scope="col">Site</th><th scope="col">Today</th><th scope="col">Visits</th><th scope="col">Avg / day</th><th scope="col">Page views</th><th scope="col">Share</th><th scope="col">Trend</th></tr></thead><tbody>` +
+      rows.map(r => `<tr class="link" data-h="${esc(r.h)}"><td class="name"><button type="button" data-h="${esc(r.h)}">${esc(r.h)}</button></td><td>${r.t ? fmt(r.t.v) : '–'}</td><td>${fmt(r.s.v)}</td><td>${fmt(r.s.v / Math.max(r.s.n, 1))}</td><td>${fmt(r.s.p)}</td><td>${whole.p ? (r.s.p / whole.p * 100).toFixed(0) + '%' : '–'}</td><td>${spark(r.sp)}</td></tr>`).join('') + '</tbody>';
+  }
+
+  function renderPages(list) {
+    const card = $('pages-card');
+    card.hidden = !!state.page;
+    if (state.page) return;
+    const tracked = list.filter(d => byDate[d] && byDate[d].source === 'host');
+    const rows = {};
+    tracked.forEach(d => {
+      const day = byDate[d];
+      for (const [h, s] of Object.entries(day.sites)) {
+        if (state.host && h !== state.host) continue;
+        for (const [p, [v, pv]] of Object.entries(s.pages)) {
+          const k = h + '\u0000' + p;
+          const r = rows[k] || (rows[k] = {h, p, v: 0, pv: 0, today: 0, by: {}});
+          r.v += v; r.pv += pv; r.by[d] = v;
+          if (d === data.today) r.today = pv;
+        }
+      }
+    });
+    const q = $('q').value.trim().toLowerCase();
+    let all = Object.values(rows).filter(r => !q || (r.h + r.p).toLowerCase().includes(q)).sort((a, b) => b.pv - a.pv || b.v - a.v);
+    const limit = showAll ? all.length : 25;
+    $('more').hidden = all.length <= 25 || showAll;
+    $('more').textContent = `Show all ${all.length} pages`;
+    if (!tracked.length) { $('pages').innerHTML = `<tbody><tr><td class="muted">Per-page numbers start on ${esc(data.host_tracking_since ? dayName(data.host_tracking_since) : 'the day the new log is installed')}.</td></tr></tbody>`; return; }
+    if (!all.length) { $('pages').innerHTML = '<tbody><tr><td class="muted">No pages match.</td></tr></tbody>'; return; }
+    $('pages').innerHTML = `<thead><tr><th scope="col">Page</th><th scope="col">Today</th><th scope="col">Page views</th><th scope="col">Visits</th><th scope="col">Trend</th></tr></thead><tbody>` +
+      all.slice(0, limit).map(r => {
+        const label = state.host ? r.p : (r.h === 'kadena.ws' ? 'kadena.ws' + (r.p === '/' ? '' : r.p) : r.h + (r.p === '/' ? '' : r.p));
+        const clickable = r.p !== '(other pages)';
+        return `<tr${clickable ? ` class="link" data-h="${esc(r.h)}" data-p="${esc(r.p)}"` : ''}><td class="name" title="${esc(r.h + r.p)}">${clickable ? `<button type="button" data-h="${esc(r.h)}" data-p="${esc(r.p)}">${esc(label)}</button>` : esc(label)}</td><td>${fmt(r.today)}</td><td>${fmt(r.pv)}</td><td>${fmt(r.v)}</td><td>${spark(list.map(d => r.by[d] || 0))}</td></tr>`;
+      }).join('') + '</tbody>';
+  }
+
+  function renderBars(el, counts, label) {
+    const items = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 10);
+    if (!items.length) { el.innerHTML = '<p class="muted">Nothing recorded in this range.</p>'; return; }
+    const max = items[0][1];
+    el.innerHTML = items.map(([k, n]) => `<div class="bar"><span class="lbl" title="${esc(label(k))}">${esc(label(k))}</span><span class="track"><span class="fill" style="display:block;width:${(n / max * 100).toFixed(1)}%"></span></span><span class="n">${fmt(n)}</span></div>`).join('');
+  }
+
+  function renderBreakdowns(list) {
+    const show = !state.page;
+    $('breakdowns').hidden = !show;
+    if (!show) return;
+    const cc = {}, rf = {};
+    list.forEach(d => {
+      const day = byDate[d]; if (!day) return;
+      const src = state.host ? (day.source === 'host' && day.sites[state.host]) : day;
+      if (!src) return;
+      for (const [k, n] of Object.entries(src.countries || {})) cc[k] = (cc[k] || 0) + n;
+      for (const [k, n] of Object.entries(src.referrers || {})) rf[k] = (rf[k] || 0) + n;
+    });
+    renderBars($('countries'), cc, cname);
+    const refName = k => ({google: 'Google search', bing: 'Bing search', telegram: 'Telegram', gmail: 'Gmail'}[k] || k);
+    renderBars($('refs'), rf, refName);
+  }
+
+  function dayNote(d) {
+    const day = byDate[d];
+    const notes = [];
+    if (d === data.today) notes.push('today so far');
+    if (!day) return notes.concat(metric(d) ? ['no visits recorded'] : ['before tracking']).join(' · ');
+    if (day.source === 'estimate') notes.push(state.host ? 'per-site numbers not recorded' : 'estimated from the old server log');
+    if (day.from) notes.push(`log starts at ${day.from}`);
+    if (day.sites_from) notes.push(state.host ? `tracked from ${day.sites_from}` : `sites and pages from ${day.sites_from}`);
+    return notes.join(' · ');
+  }
+
+  function topPageOf(d) {
+    const day = byDate[d]; if (!day || day.source !== 'host') return '';
+    let best = null;
+    for (const [h, s] of Object.entries(day.sites)) {
+      if (state.host && h !== state.host) continue;
+      for (const [p, [, pv]] of Object.entries(s.pages)) if (p !== '(other pages)' && (!best || pv > best[2])) best = [h, p, pv];
+    }
+    return best ? (state.host ? best[1] : best[0] + (best[1] === '/' ? '' : best[1])) : '';
+  }
+
+  function renderDays(list) {
+    const first = (data.days[0] || {}).date;
+    const rows = list.filter(d => first && d >= first).reverse();
+    const showTop = !state.page;
+    $('days').innerHTML = `<thead><tr><th scope="col">Day</th><th scope="col">Visitors</th><th scope="col">Page views</th><th scope="col">Views / visitor</th>${showTop ? '<th scope="col" style="text-align:left">Most viewed</th>' : ''}<th scope="col" style="text-align:left">Note</th></tr></thead><tbody>` +
+      rows.map(d => { const m = metric(d); return `<tr><td>${dayName(d)}</td><td>${m ? fmt(m.v) : '–'}</td><td>${m ? fmt(m.p) : '–'}</td><td>${m && m.v ? (m.p / m.v).toFixed(1) : '–'}</td>${showTop ? `<td class="note" style="color:var(--sand)">${esc(topPageOf(d))}</td>` : ''}<td class="note">${esc(dayNote(d))}</td></tr>`; }).join('') + '</tbody>';
+  }
+
+  function render() {
+    writeHash();
+    const list = dates();
+    [...$('range').children].forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.r === state.range)));
+    renderCrumb();
+    const {hosts} = renderScopeSelect(list);
+    $('chart-title').textContent = 'Day by day: ' + scopeLabel();
+    renderKpis(list);
+    renderChart(list);
+    renderSites(list, hosts);
+    renderPages(list);
+    renderBreakdowns(list);
+    renderDays(list);
+  }
+
+  function go(host, page) { state.host = host || null; state.page = host && page || null; showAll = false; $('q').value = ''; render(); window.scrollTo({top: 0, behavior: 'smooth'}); }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-h]');
+    if (t && (t.closest('#crumb') || t.closest('table'))) go(t.dataset.h, t.dataset.p);
+  });
+  $('scope').addEventListener('change', e => { if (e.target.value !== '__page') go(e.target.value, null); });
+  $('range').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.range = +b.dataset.r; render(); } });
+  $('q').addEventListener('input', () => { showAll = false; renderPages(dates()); });
+  $('more').addEventListener('click', () => { showAll = true; renderPages(dates()); });
+  $('csv').addEventListener('click', () => {
+    const list = dates();
+    const lines = [['date', 'scope', 'visitors', 'page_views', 'note'].join(',')];
+    list.forEach(d => { const m = metric(d); lines.push([d, '"' + scopeLabel().replace(/"/g, '""') + '"', m ? m.v : '', m ? m.p : '', '"' + dayNote(d) + '"'].join(',')); });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([lines.join('\n') + '\n'], {type: 'text/csv'}));
+    a.download = `kadena-visitors-${scopeLabel().replace(/[^A-Za-z0-9.-]+/g, '_')}-${data.today}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (data) renderChart(dates()); }, 150); });
+  window.addEventListener('hashchange', () => { readHash(); if (data) render(); });
+
+  readHash();
+  fetch('data.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    data = d; byDate = {};
+    d.days.forEach(x => { byDate[x.date] = x; });
+    const gen = new Date(d.generated);
+    const ageMin = (Date.now() - gen) / 60000;
+    const el = $('updated');
+    el.textContent = `Updated ${gen.toLocaleString('en-US', {timeZone: 'Asia/Riyadh', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'})} Riyadh time` + (ageMin > 90 ? ' · not updated in the last 90 minutes, check the kadena-visitors timer on the server' : '');
+    if (ageMin > 90) el.classList.add('stale');
+    $('since-note').textContent = d.host_tracking_since
+      ? `Sites and pages are counted from ${dayName(d.host_tracking_since)}; earlier days show whole-site estimates from the old server log, which did not record the site name.`
+      : 'Sites and pages are counted from the day the new server log is installed.';
+    if (!d.days.length) { $('app').insertAdjacentHTML('beforeend', '<p class="empty">No visits recorded yet.</p>'); }
+    render();
+  }).catch(() => {
+    $('updated').textContent = '';
+    $('kpis').innerHTML = '<div class="empty" style="grid-column:1/-1">No data yet. The numbers appear within 30 minutes of running the server setup (deploy/visitors/install.sh).</div>';
+  });
+})();
+</script>
+</body>
+</html>

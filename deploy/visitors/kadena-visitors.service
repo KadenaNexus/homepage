@@ -1,0 +1,15 @@
+[Unit]
+Description=Kadena Nexus visitor counts for kadena.ws/visitors
+After=nginx.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /opt/kadena-visitors/visitors_stats.py
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+PrivateNetwork=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/kadena-visitors
