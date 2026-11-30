@@ -1,0 +1,10 @@
+[Unit]
+Description=Update kadena.ws/visitors every 30 minutes
+
+[Timer]
+OnBootSec=5min
+OnCalendar=*:07,37
+Persistent=true
+
+[Install]
+WantedBy=timers.target
