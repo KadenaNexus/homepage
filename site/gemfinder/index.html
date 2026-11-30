@@ -384,7 +384,7 @@ pre .o{color:#F4A95E}
         <tbody id="gem-rows"><tr><td colspan="12">Loading the track record.</td></tr></tbody>
       </table></div>
       <button type="button" class="btn more" id="gem-more" hidden>Show older picks</button>
-      <p class="note">Prices are recorded once a day from public market data, for 180 days after listing, also after a token is removed. Results compare the price on day 1, 3, 7, 30, 90 and 180 with the price when listed; a token with no market left counts as &minus;100%. "Best" is the highest daily record, not the intraday high. Past results do not predict future results.</p>
+      <p class="note">"Since listed" and "Best" are updated every hour<span id="gem-asof"></span>. Results on day 1, 3, 7, 30, 90 and 180 use one price a day, recorded for 180 days after listing, also after a token is removed, and compare it with the price when listed; a token with no market left counts as &minus;100%. "Best" is the highest of the daily and hourly prices, not the intraday high. Past results do not predict future results.</p>
     </div>
   </div>
 </section>
@@ -547,6 +547,9 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
     rows.textContent = ''; sum.textContent = '';
     if (!data) return line('The track record could not be read just now. Try again later.');
     const s = data.summary || {};
+    const asof = document.getElementById('gem-asof');
+    const at = data.pricesAsOf && Date.parse(data.pricesAsOf.replace('Z', ':00Z'));
+    asof.textContent = at ? ' (prices as of ' + new Date(at).toISOString().slice(11, 16) + ' UTC)' : '';
     sum.append(tile('Picks', String(s.picks ?? dash)), tile('On the list', String(s.live ?? dash)), tile('Ended', String(s.ended ?? dash)),
                tile('Removed for risk', typeof s.removedForRiskPct === 'number' ? s.removedForRiskPct.toFixed(1) + '%' : dash));
     for (const h of DAYS) {
