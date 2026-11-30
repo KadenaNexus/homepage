@@ -20,6 +20,15 @@ Definitions:
              Counted once per scope: once for the whole site, once per
              subdomain, once per page. Only counts are stored; no IP address,
              user agent or hash is written to disk.
+  real-browser check (method 2)
+             a visitor counts only if, on the same day, the same IP and
+             browser also loaded something a real browser loads after the
+             page: a script, style, image, font or data request (an API or
+             JSON call from the page's JavaScript). Bots that pretend to be
+             Chrome or Safari usually fetch only the HTML. Favicons, robots.txt,
+             sitemaps and link-preview images do not count as proof, because
+             scanners fetch those too. Visitors left out this way are reported
+             as "unconfirmed".
 
 Days are in Riyadh time (UTC+3). A day is frozen once it has ended, so its
 numbers stay after the raw logs rotate away (about 14 days on Ubuntu).
@@ -44,6 +53,7 @@ TZ = dt.timezone(dt.timedelta(hours=3), "Asia/Riyadh")
 NOW = dt.datetime.fromisoformat(os.environ["KV_NOW"]) if os.environ.get("KV_NOW") else dt.datetime.now(dt.timezone.utc)
 GRACE = dt.timedelta(minutes=20)  # let late lines land before a day is frozen
 ROOT_DOMAIN = "kadena.ws"
+METHOD = 2  # bump when the counting rules change; days still in the logs are recounted
 TOP_PAGES = 80
 TOP_LIST = 20
 
@@ -72,6 +82,11 @@ SKIP_PREFIXES = ("/api/", "/v1/", "/v1", "/_next/", "/assets/", "/static/", "/so
                  "/health", "/metrics", "/.well-known/")
 COMBINED_RE = re.compile(
     r'^(\S+) \S+ \S+ \[([^\]]+)\] "(\S+) (\S+)[^"]*" (\d{3}) \S+ "((?:[^"\\]|\\.)*)" "((?:[^"\\]|\\.)*)"'
+)
+WEAK_SIGNAL_RE = re.compile(
+    r"^/(favicon[^/]*|apple-touch-icon[^/]*|robots\.txt|sitemap[^/]*|ads\.txt|security\.txt|humans\.txt|"
+    r"browserconfig\.xml|site\.webmanifest|manifest\.json)$|^/og/|^/\.well-known/",
+    re.I,
 )
 REFERRER_ALIASES = {"t.co": "x.com", "twitter.com": "x.com", "mobile.twitter.com": "x.com",
                     "m.facebook.com": "facebook.com", "l.facebook.com": "facebook.com",
@@ -179,6 +194,24 @@ def is_page_view(rec, host_aware):
     return rec["status"] in (200, 304)
 
 
+def is_browser_signal(rec, host_aware):
+    """A follow-up request that real browsers make and HTML-only bots skip."""
+    if rec["method"] not in ("GET", "POST") or rec["status"] >= 400:
+        return False
+    if BOT_RE.search(rec["ua"] or "-"):
+        return False
+    path = urlsplit(rec["uri"]).path or "/"
+    if WEAK_SIGNAL_RE.search(path) or JUNK_PATH_RE.search(path.replace(".json", "")):
+        return False
+    if ASSET_RE.search(path) or path.endswith(".json"):
+        return True
+    if path.startswith(SKIP_PREFIXES) or path in ("/v1", "/api"):
+        return True
+    if host_aware and rec["status"] == 200 and rec["ctype"] and not rec["ctype"].startswith("text/html"):
+        return True
+    return False
+
+
 def referrer_domain(ref, own_host):
     if not ref or ref == "-":
         return None
@@ -271,7 +304,9 @@ def top(counter, n):
 
 def collect(paths, parse, host_aware, wanted_days, geo):
     """Aggregate page views for the given days from one log source."""
-    days = defaultdict(DayAgg)
+    signals = defaultdict(set)   # day -> visitor keys that passed the real-browser check
+    events = defaultdict(list)   # day -> page views (key, ip, host, path, referrer)
+    bot_hits = Counter()
     for path in paths:
         for line in read_lines(path):
             rec = parse(line)
@@ -285,19 +320,31 @@ def collect(paths, parse, host_aware, wanted_days, geo):
                 host = norm_host(rec["host"])
                 if not host:
                     continue
+            key = (rec["ip"], rec["ua"])
             if not is_page_view(rec, host_aware):
-                if rec["method"] == "GET" and BOT_RE.search(rec["ua"] or "-"):
-                    days[day].bot_hits += 1
+                if is_browser_signal(rec, host_aware):
+                    signals[day].add(key)
+                elif rec["method"] == "GET" and BOT_RE.search(rec["ua"] or "-"):
+                    bot_hits[day] += 1
                 continue
             path_n = norm_path(rec["uri"])
             if host == ROOT_DOMAIN and (path_n == "/visitors" or path_n.startswith("/visitors/")):
                 continue  # the owner's own dashboard
-            agg = days[day]
-            key = (rec["ip"], rec["ua"])
+            events[day].append((key, rec["ip"], host, path_n, referrer_domain(rec["ref"], host)))
+
+    days = defaultdict(DayAgg)
+    unconfirmed = defaultdict(set)
+    for day, evs in events.items():
+        agg = days[day]
+        agg.bot_hits = bot_hits[day]
+        ok = signals[day]
+        for key, ip, host, path_n, ref in evs:
+            if key not in ok:
+                unconfirmed[day].add(key)
+                continue
             agg.views += 1
             agg.visitors.add(key)
-            agg.ips[key] = rec["ip"]
-            ref = referrer_domain(rec["ref"], host)
+            agg.ips[key] = ip
             if ref:
                 agg.ref_vis[ref].add(key)
             if host:
@@ -321,6 +368,8 @@ def collect(paths, parse, host_aware, wanted_days, geo):
             "visitors": len(agg.visitors),
             "views": agg.views,
             "bot_hits": agg.bot_hits,
+            "unconfirmed": len(unconfirmed[day] - agg.visitors),
+            "method": METHOD,
             "countries": top(countries, TOP_LIST),
             "referrers": top(Counter({r: len(v) for r, v in agg.ref_vis.items()}), TOP_LIST),
             "sites": {},
@@ -361,7 +410,7 @@ def main():
     todo = set()
     for d in candidates:
         stored = load_day(d)
-        if not (stored and stored.get("final")):
+        if not (stored and stored.get("final") and stored.get("method") == METHOD):
             todo.add(d)
 
     per_source = {}
@@ -392,14 +441,14 @@ def main():
             # First day of host-aware logging: whole-site totals come from the full-day
             # combined log; the per-site and per-page breakdown starts at rec["from"].
             rec["sites_from"] = rec.pop("from")
-            for k in ("visitors", "views", "countries", "referrers", "bot_hits"):
+            for k in ("visitors", "views", "countries", "referrers", "bot_hits", "unconfirmed"):
                 rec[k] = est[k]
             rec["totals_estimated"] = True
         results[d] = rec
 
     for d, rec in results.items():
         stored = load_day(d)
-        if stored and not stored.get("final"):
+        if stored and not stored.get("final") and stored.get("method") == METHOD:
             # Never let a later run lose data because older lines rotated away.
             if stored.get("source") == "host" and rec["source"] != "host":
                 continue
