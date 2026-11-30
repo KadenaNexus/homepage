@@ -302,6 +302,28 @@ pre .o{color:#F4A95E}
 .tr-tabs button{font:600 .9rem/1 var(--body);border:1px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1rem;min-height:44px;cursor:pointer;color:var(--sand)}
 .tr-tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
 .tr .more{margin-top:1rem}
+.tr-clock{display:flex;align-items:center;gap:.55rem;margin:-.2rem 0 .9rem;font-size:.9rem;color:var(--sand)}
+.tr-clock .dot{width:9px;height:9px;border-radius:50%;background:#1F9D6B;box-shadow:0 0 0 0 rgba(31,157,107,.5);animation:pulse 2.4s infinite}
+.tr-clock b{font-weight:700}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(31,157,107,0)}100%{box-shadow:0 0 0 0 rgba(31,157,107,0)}}
+@media (prefers-reduced-motion:reduce){.tr-clock .dot{animation:none}}
+.weight{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.2rem;align-items:center;margin:.2rem 0 1.2rem;padding:1.2rem 1.4rem;border-radius:16px;color:#E8F4F8;
+  background:radial-gradient(120% 140% at 0% 0%,#2C7C97 0%,#123A48 55%,#0C2A35 100%);box-shadow:0 12px 30px rgba(18,58,72,.18)}
+.weight::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.08) 50%,transparent 65%);pointer-events:none}
+.weight-gem{position:relative;width:64px;height:56px;filter:drop-shadow(0 6px 12px rgba(80,180,240,.35))}
+.weight-gem svg{width:64px;height:56px;display:block}
+.weight .spark{position:absolute;width:12px;height:12px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 3s infinite}
+.weight .s1{right:-6px;top:-4px}.weight .s2{left:-4px;bottom:2px;width:8px;height:8px;animation-delay:1.4s}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.weight .spark{animation:none}}
+.weight-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem}
+.weight-lbl{flex-basis:100%;font:600 .72rem/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#9CC7D6}
+.weight-num{font:700 2.4rem/1.05 var(--display);background:linear-gradient(180deg,#B8F5D8,#4FD39A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.weight.neg .weight-num{background:linear-gradient(180deg,#FFD0C6,#F27C63);-webkit-background-clip:text;background-clip:text}
+.weight.flat .weight-num{background:linear-gradient(180deg,#E8F4F8,#B9D3DC);-webkit-background-clip:text;background-clip:text}
+.weight-what{font-size:.98rem;color:#E8F4F8}
+.weight-fine{grid-column:1/-1;margin:.3rem 0 0;font-size:.8rem;color:#9CC7D6}
+@media (max-width:600px){.weight{grid-template-columns:1fr}.weight-num{font-size:2rem}}
 .tr-sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;margin:0 0 1rem}
 .tr-sum div{border:1px solid var(--line);border-radius:12px;padding:.65rem .8rem;background:#FAFCFC}
 .tr-sum small{display:block;font:600 .72rem/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--mist)}
@@ -381,13 +403,23 @@ pre .o{color:#F4A95E}
         <button type="button" role="tab" aria-selected="true" data-chain="ethereum">Ethereum</button>
         <button type="button" role="tab" aria-selected="false" data-chain="solana">Solana</button>
       </div>
+      <p class="tr-clock" id="gem-clock" hidden><i class="dot"></i><span id="gem-clock-text"></span></p>
       <div class="tr-sum" id="gem-sum"></div>
+      <div class="weight" id="gem-weight" hidden>
+        <span class="weight-gem"><svg viewBox="0 0 100 86" aria-hidden="true"><polygon points="3,30 27,6 33,30" fill="#BEECFF"/><polygon points="27,6 50,6 33,30" fill="#96DAFA"/><polygon points="50,6 67,30 33,30" fill="#CDF2FF"/><polygon points="50,6 73,6 67,30" fill="#8CD2F6"/><polygon points="73,6 97,30 67,30" fill="#78C4F0"/><polygon points="3,30 33,30 50,84" fill="#3E9AD6"/><polygon points="33,30 67,30 50,84" fill="#2676C4"/><polygon points="67,30 97,30 50,84" fill="#18569F"/><path d="M27 6h46M3 30h94M33 30l17 54 17-54M27 6l6 24M73 6l-6 24M50 6l-17 24M50 6l17 24" stroke="#EAF9FF" stroke-opacity=".55" stroke-width="1.2" fill="none"/></svg><i class="spark s1"></i><i class="spark s2"></i></span>
+        <div class="weight-main">
+          <span class="weight-lbl">Equal-weight list result &middot; all picks together</span>
+          <span class="weight-num" id="gem-weight-num"></span>
+          <span class="weight-what" id="gem-weight-what"></span>
+        </div>
+        <p class="weight-fine">If the same amount had gone into every pick at its listing price, losers included; before fees and slippage. Past results do not predict future results. Research, not a recommendation.</p>
+      </div>
       <div class="tr-scroll"><table>
         <thead><tr><th scope="col">Pick</th><th scope="col">Listed</th><th scope="col">Days</th><th scope="col">Since listed</th><th scope="col">Best</th><th scope="col">Day 1</th><th scope="col">Day 3</th><th scope="col">Day 7</th><th scope="col">Day 30</th><th scope="col">Day 90</th><th scope="col">Day 180</th><th scope="col">Status</th></tr></thead>
         <tbody id="gem-rows"><tr><td colspan="12">Loading the track record.</td></tr></tbody>
       </table></div>
       <button type="button" class="btn more" id="gem-more" hidden>Show older picks</button>
-      <p class="note">Prices are recorded once a day from public market data, for 180 days after listing, also after a token is removed. Results compare the price on day 1, 3, 7, 30, 90 and 180 with the price when listed; a token with no market left counts as &minus;100%. "Best" is the highest daily record, not the intraday high. Past results do not predict future results.</p>
+      <p class="note">"Since listed" and "Best" are updated every hour<span id="gem-asof"></span>. Results on day 1, 3, 7, 30, 90 and 180 use one price a day, recorded for 180 days after listing, also after a token is removed, and compare it with the price when listed; a token with no market left counts as &minus;100%. "Best" is the highest of the daily and hourly prices, not the intraday high. Past results do not predict future results.</p>
     </div>
   </div>
 </section>
@@ -397,12 +429,14 @@ pre .o{color:#F4A95E}
     <span class="eyebrow">The screen</span>
     <h2>What a token has to pass</h2>
     <div class="steps">
-      <article><h3>Can it be sold?</h3><p>A test sale is quoted, buy and sell taxes and the cost of selling must stay under 10%, and an ordinary transfer must work.</p></article>
-      <article><h3>Who controls it?</h3><p>No owner power to mint, pause or block transfers, no upgradeable contract, and top holders under 50% where that can be measured.</p></article>
-      <article><h3>Is the market real?</h3><p>Enough liquidity and real sellers, not mostly wash trading, within an age and size range where research is useful.</p></article>
+      <article><h3>Can it be sold?</h3><p>Not a honeypot, buy, sell and transfer taxes of 10% or less, and a $100 or $500 buy-then-sell may not lose more than 10% (a live Jupiter quote on Solana, calculated from the pool on Ethereum).</p></article>
+      <article><h3>Who controls it?</h3><p>No owner power to mint, pause or block transfers, and no upgradeable contract. On both chains also: at least 300 holders, the largest holders (not counting pools, lockers and burned tokens) under 40% together and under 20% each, and at least 90% of the pool's liquidity locked or burned.</p></article>
+      <article><h3>Is it early, with a real market?</h3><p>A pool between 1 and 30 days old, at least $25,000 of liquidity, and a fully diluted value between $50,000 and $25 million. The top 5 on each chain make the day's list.</p></article>
     </div>
-    <p class="note"><strong>How the list works.</strong> A token stays on the list for up to 90 days while it keeps passing daily re-checks, and is removed when it stops. A failed contract check or mostly wash trading removes it at once, with the reason shown, and so does liquidity falling below half of its level when listed. Every token on the sold list is also re-checked hourly.</p>
+    <p class="note"><strong>How the list works.</strong> A token stays on the list for up to 90 days while it keeps passing daily re-checks, and is removed when it stops. A failed contract or holder check removes it at once, with the reason shown, and so does liquidity falling below half of its level when listed. The day's featured tokens are also re-checked every hour: if one fails, it is taken out of that day's report and the rest stays on sale.</p>
     <p class="note">"Watching" means a token passed with some checks not completed; the report names those checks. Today every pick on Ethereum and Solana is "watching". The screen does not check the team, the project or its future, and nothing it finds is proof that a token is free of risk.</p>
+    <p class="note"><strong>Getting better over time.</strong> Every pick is tracked in public and we review the results. When a pick goes wrong, we tighten the rules for every future pick: after one Ethereum pick was sold off by a single wallet holding most of its supply, we added the holder and liquidity-lock checks to both chains.</p>
+    <p style="margin-top:1.2rem"><a class="btn primary" href="/gemfinder/how-we-select/">How we select our gems: every rule, step by step</a></p>
   </div>
 </section>
 
@@ -518,16 +552,15 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       if (!s) continue;
       const bits = [];
       if (fmt(s.poolsTracked)) bits.push('<b>' + fmt(s.poolsTracked) + '</b> pools tracked');
-      if (fmt(s.tokensSeen)) bits.push('<b>' + fmt(s.tokensSeen) + '</b> tokens seen');
-      if (fmt(s.tokensScreened)) bits.push('<b>' + fmt(s.tokensScreened) + '</b> checked in depth');
+      if (fmt(s.tokensSeen)) bits.push('<b>' + fmt(s.tokensSeen) + '</b> tokens screened today');
       if (bits.length) parts.push(names[chain] + ': ' + bits.join(', '));
       (s.sources || []).forEach(x => sources.add(x));
     }
     if (!parts.length) return;
     const box = document.getElementById('gem-screened');
-    box.innerHTML = 'Based on today\'s screen of pools created in the last 30 days. ' + parts.join('. ') + '.' +
+    box.innerHTML = '<strong>We do the screening for you.</strong> Every hour we collect new pools on Ethereum and Solana, and every day we run each young token through the same strict checks. ' + parts.join('. ') + '. Only the few that pass every check make the list: up to 5 per chain, so up to 10 picks a day, updated daily.' +
       (sources.size ? ' Sources: ' + [...sources].map(x => x.replace(/[<>&]/g, '')).join(', ') + '.' : '') +
-      ' <a href="' + api + 'ethereum">Live counts</a>';
+      ' <a href="/gemfinder/how-we-select/">How we select our gems</a>';
     box.hidden = false;
   });
 })();
@@ -551,6 +584,30 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
     rows.textContent = ''; sum.textContent = '';
     if (!data) return line('The track record could not be read just now. Try again later.');
     const s = data.summary || {};
+    const weight = document.getElementById('gem-weight'), w = s.equalWeight;
+    weight.hidden = !w;
+    weight.className = 'weight' + (w ? (w.averageChangePct > 0 ? ' pos' : w.averageChangePct < 0 ? ' neg' : ' flat') : '');
+    if (w) {
+      const d = x => new Date(x + 'T00:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
+      const range = w.listedFrom === w.listedTo ? d(w.listedFrom) : d(w.listedFrom) + '\u2013' + d(w.listedTo);
+      document.getElementById('gem-weight-num').textContent = pct(w.averageChangePct);
+      document.getElementById('gem-weight-what').textContent = 'across ' + w.picks + ' picks listed ' + range + ', held ' +
+        w.averageDaysHeld + ' days on average (longest ' + w.longestDaysHeld + ' days)';
+    }
+    const asof = document.getElementById('gem-asof');
+    const at = data.pricesAsOf && Date.parse(data.pricesAsOf.replace('Z', ':00Z'));
+    asof.textContent = at ? ' (prices as of ' + new Date(at).toISOString().slice(11, 16) + ' UTC)' : '';
+    const clock = document.getElementById('gem-clock');
+    clock.hidden = !at;
+    if (at) {
+      const t = x => new Date(x).toISOString().slice(11, 16) + ' UTC';
+      const local = x => new Date(x).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+      const next = at + 3600000;
+      const clockText = document.getElementById('gem-clock-text');
+      clockText.textContent = '';
+      clockText.append(el('span', 'Prices updated hourly. Last update '), el('b', t(at)), el('span', ' (' + local(at) + ' your time) \u00b7 next '),
+        el('b', next > Date.now() ? t(next) : 'due now'), el('span', next > Date.now() ? ' (' + local(next) + ' your time)' : ''));
+    }
     sum.append(tile('Picks', String(s.picks ?? dash)), tile('On the list', String(s.live ?? dash)), tile('Ended', String(s.ended ?? dash)),
                tile('Removed for risk', typeof s.removedForRiskPct === 'number' ? s.removedForRiskPct.toFixed(1) + '%' : dash));
     for (const h of DAYS) {
