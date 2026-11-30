@@ -390,7 +390,7 @@ pre .o{color:#F4A95E}
     <a class="back" href="/gemfinder/">&larr; Back to GemFinder</a>
     <span class="eyebrow" style="display:block;margin-top:1.2rem">How we select our gems</span>
     <h1>Thousands of new pools in, a handful of picks out</h1>
-    <p class="lede">Every hour, GemFinder collects new pools on Ethereum and Solana. Once a day it runs every young token through the same fixed rules, and only the few that pass all of them make the list: up to 5 per chain, so up to 10 a day. Some days fewer pass, and we don't fill the list with tokens that failed.</p>
+    <p class="lede">Every hour, GemFinder collects new pools on Ethereum and Solana. Once a day it runs every young token through the same fixed rules, and only the few that pass all of them make the list: up to 5 per chain, so up to 10 a day. Some days fewer pass, and we don't fill the list with tokens that failed. New picks are highlighted for 7 days, and the best of them earn a place in each chain's Top 20.</p>
     <div class="funnel" id="sel-funnel" aria-live="polite">
       <div><b id="f-pools">&ndash;</b><small>pools tracked (pools created in the last 30 days)</small></div>
       <div><b id="f-seen">&ndash;</b><small>tokens screened in today's scan</small></div>
@@ -474,6 +474,9 @@ pre .o{color:#F4A95E}
         <li><b>Every day:</b> each listed token goes through the rules again. Failing a risk check removes it at once, with the reason shown, and it cannot come back for 30 days.</li>
         <li>Liquidity falling to <b>under half of its level when listed</b> removes a token at once.</li>
         <li>A token not confirmed for <b>3 daily scans in a row</b> is removed.</li>
+        <li><b>New picks get a 7-day trial</b>, marked "New". After it, best result first, each one joins the <b>Top 20</b> if there is room, or takes the place of the weakest Top 20 pick if it did better since listing. Otherwise it leaves the list.</li>
+        <li>Each chain keeps <b>at most 20 proven picks</b>, best result first. A Top 20 pick that stays <b>below its listing price every day for 3 weeks</b> is dropped.</li>
+        <li>A pick that leaves for its results cannot come back for 30 days, and like every pick it stays in the track record with the reason.</li>
         <li>A token stays on the list for up to <b>90 days</b>. Its price is recorded for <b>180 days</b> after listing, even after it is removed, so the <a href="/gemfinder/#record">track record</a> shows every pick, winners and losers.</li>
       </ul>
     </div>
