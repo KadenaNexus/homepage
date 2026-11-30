@@ -299,8 +299,11 @@ pre .o{color:#F4A95E}
 .tr-tabs button{font:600 .9rem/1 var(--body);border:1px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1rem;min-height:44px;cursor:pointer;color:var(--sand)}
 .tr-tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
 .tr .more{margin-top:1rem}
-.weight{margin:.2rem 0 1.2rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;background:#FAFCFC;font-size:.95rem}
-.weight b{font-size:1.15rem}
+.weight{margin:.2rem 0 1.2rem;padding:.9rem 1.1rem;border:1px solid #C9DCE6;border-left:5px solid #1C637B;border-radius:12px;background:#EEF5F9;font-size:.95rem;color:var(--sand)}
+.weight.pos{background:#E3F1EC;border-color:#BFE0D3;border-left-color:#17624A}
+.weight.neg{background:#FBEDEA;border-color:#F0CFC8;border-left-color:#B4432F}
+.weight .lbl{display:block;font:600 .72rem/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--mist);margin-bottom:.25rem}
+.weight b{font-size:1.35rem}
 .tr-sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;margin:0 0 1rem}
 .tr-sum div{border:1px solid var(--line);border-radius:12px;padding:.65rem .8rem;background:#FAFCFC}
 .tr-sum small{display:block;font:600 .72rem/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--mist)}
@@ -552,11 +555,12 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
     const s = data.summary || {};
     const weight = document.getElementById('gem-weight'), w = s.equalWeight;
     weight.hidden = !w;
+    weight.className = 'weight' + (w ? (w.averageChangePct > 0 ? ' pos' : w.averageChangePct < 0 ? ' neg' : '') : '');
     if (w) {
       const d = x => new Date(x + 'T00:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
       const range = w.listedFrom === w.listedTo ? d(w.listedFrom) : d(w.listedFrom) + '\u2013' + d(w.listedTo);
       weight.textContent = '';
-      weight.append(el('span', 'Equal-weight list result: '), el('b', pct(w.averageChangePct), cls(w.averageChangePct)),
+      weight.append(el('span', 'Equal-weight list result, all picks together', 'lbl'), el('b', pct(w.averageChangePct), cls(w.averageChangePct)),
         el('span', ' across ' + w.picks + ' picks listed ' + range + ', held ' + w.averageDaysHeld + ' days on average (longest ' +
           w.longestDaysHeld + ' days). If the same amount had gone into every pick at its listing price, losers included; before fees and slippage. Past results do not predict future results. Research, not a recommendation.'));
     }
