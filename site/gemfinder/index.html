@@ -515,8 +515,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       if (!s) continue;
       const bits = [];
       if (fmt(s.poolsTracked)) bits.push('<b>' + fmt(s.poolsTracked) + '</b> pools tracked');
-      if (fmt(s.tokensSeen)) bits.push('<b>' + fmt(s.tokensSeen) + '</b> tokens seen');
-      if (fmt(s.tokensScreened)) bits.push('<b>' + fmt(s.tokensScreened) + '</b> checked in depth');
+      if (fmt(s.tokensSeen)) bits.push('<b>' + fmt(s.tokensSeen) + '</b> tokens screened today');
       if (bits.length) parts.push(names[chain] + ': ' + bits.join(', '));
       (s.sources || []).forEach(x => sources.add(x));
     }
