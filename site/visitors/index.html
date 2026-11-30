@@ -165,6 +165,7 @@ input[type=search]{border:1px solid var(--line);border-radius:8px;padding:.4rem 
   <section class="notes" aria-label="How visitors are counted">
     <p><b>Visitor</b>: one device (IP address plus browser) on one day, counted once for the whole site, once per site and once per page. <b>Visits</b> in a range add up the daily visitors, so someone who came on three days counts three times.</p>
     <p><b>Page view</b>: an HTML page that loaded. Bots, crawlers, link previews, scanners, scripts, API calls and files such as images are left out, and so are views of this page.</p>
+    <p><b>Real-browser check</b>: a visitor counts only if the same device also loaded the page's scripts, styles, images or live data that day. Bots that pretend to be Chrome or Safari usually fetch only the HTML; they appear under <b>Left out</b>. A returning visitor whose browser had everything cached and made no live data call can be missed, so the counts lean slightly low.</p>
     <p>Days run in Riyadh time (UTC+3) and update every 30 minutes. Each finished day is kept permanently. <span id="since-note"></span></p>
   </section>
 </main>
@@ -426,8 +427,8 @@ input[type=search]{border:1px solid var(--line);border-radius:8px;padding:.4rem 
     const first = (data.days[0] || {}).date;
     const rows = list.filter(d => first && d >= first).reverse();
     const showTop = !state.page;
-    $('days').innerHTML = `<thead><tr><th scope="col">Day</th><th scope="col">Visitors</th><th scope="col">Page views</th><th scope="col">Views / visitor</th>${showTop ? '<th scope="col" style="text-align:left">Most viewed</th>' : ''}<th scope="col" style="text-align:left">Note</th></tr></thead><tbody>` +
-      rows.map(d => { const m = metric(d); return `<tr><td>${dayName(d)}</td><td>${m ? fmt(m.v) : '–'}</td><td>${m ? fmt(m.p) : '–'}</td><td>${m && m.v ? (m.p / m.v).toFixed(1) : '–'}</td>${showTop ? `<td class="note" style="color:var(--sand)">${esc(topPageOf(d))}</td>` : ''}<td class="note">${esc(dayNote(d))}</td></tr>`; }).join('') + '</tbody>';
+    $('days').innerHTML = `<thead><tr><th scope="col">Day</th><th scope="col">Visitors</th><th scope="col">Page views</th><th scope="col">Views / visitor</th>${state.host ? '' : '<th scope="col" title="Looked like a browser but loaded nothing else: likely bots">Left out</th>'}${showTop ? '<th scope="col" style="text-align:left">Most viewed</th>' : ''}<th scope="col" style="text-align:left">Note</th></tr></thead><tbody>` +
+      rows.map(d => { const m = metric(d); return `<tr><td>${dayName(d)}</td><td>${m ? fmt(m.v) : '–'}</td><td>${m ? fmt(m.p) : '–'}</td><td>${m && m.v ? (m.p / m.v).toFixed(1) : '–'}</td>${state.host ? '' : `<td class="muted">${byDate[d] && byDate[d].unconfirmed != null ? fmt(byDate[d].unconfirmed) : '–'}</td>`}${showTop ? `<td class="note" style="color:var(--sand)">${esc(topPageOf(d))}</td>` : ''}<td class="note">${esc(dayNote(d))}</td></tr>`; }).join('') + '</tbody>';
   }
 
   function render() {
