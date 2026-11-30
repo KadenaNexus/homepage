@@ -333,6 +333,13 @@ pre .o{color:#F4A95E}
 .tr td{color:var(--sand)}
 .tr td.up{color:#17624A}.tr td.down{color:#A23B2A}
 .tr td.why{white-space:normal;min-width:15rem;color:var(--mist)}
+.badge{display:inline-block;margin-right:.4rem;padding:.12rem .5rem;border-radius:999px;font:700 .72rem/1.4 var(--body);letter-spacing:.03em;vertical-align:1px}
+.badge.top{background:linear-gradient(180deg,#FFE9A8,#F4C64E);color:#5A3B00}
+.badge.new{background:#DDF5EA;color:#17624A;border:1px solid #9FD9BF}
+.tr tr.is-top td:first-child{box-shadow:inset 3px 0 0 #F4C64E}
+.tr tr.is-new td:first-child{box-shadow:inset 3px 0 0 #4FB98A}
+.weight-top{grid-column:1/-1;margin:.2rem 0 0;font-size:.9rem;color:#E8F4F8}
+.weight-top b{color:#FFE08A}
 .tr a{color:var(--teal)}
 .note{font-size:.9rem;margin-top:.9rem;max-width:84ch}
 @media (max-width:1000px){.tr-sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -409,6 +416,7 @@ pre .o{color:#F4A95E}
           <span class="weight-num" id="gem-weight-num"></span>
           <span class="weight-what" id="gem-weight-what"></span>
         </div>
+        <p class="weight-top" id="gem-weight-top" hidden></p>
         <p class="weight-fine">If the same amount had gone into every pick at its listing price, losers included; before fees and slippage. Past results do not predict future results. Research, not a recommendation.</p>
       </div>
       <div class="tr-scroll"><table>
@@ -430,6 +438,7 @@ pre .o{color:#F4A95E}
       <article><h3>Who controls it?</h3><p>No owner power to mint, pause or block transfers, and no upgradeable contract. On both chains also: at least 300 holders, the largest holders (not counting pools, lockers and burned tokens) under 40% together and under 20% each, and at least 90% of the pool's liquidity locked or burned.</p></article>
       <article><h3>Is it early, with a real market?</h3><p>A pool between 1 and 30 days old, at least $25,000 of liquidity, and a fully diluted value between $50,000 and $25 million. The top 5 on each chain make the day's list.</p></article>
     </div>
+    <p class="note"><strong>New picks and the Top 20.</strong> Each day's new picks are marked <span class="badge new">New</span> for their first 7 days. Then, best result first, each one joins the <span class="badge top">Top 20</span> if there is room, or takes the place of the weakest Top 20 pick if it did better since listing; otherwise it leaves the list. A Top 20 pick that stays below its listing price every day for 3 weeks is dropped. Each chain keeps at most 20 proven picks, best result first. Every pick that leaves stays in the track record with the reason.</p>
     <p class="note"><strong>How the list works.</strong> A token stays on the list for up to 90 days while it keeps passing daily re-checks, and is removed when it stops. A failed contract or holder check removes it at once, with the reason shown, and so does liquidity falling below half of its level when listed. The day's featured tokens are also re-checked every hour: if one fails, it is taken out of that day's report and the rest stays on sale.</p>
     <p class="note">"Watching" means a token passed with some checks not completed; the report names those checks. Today every pick on Ethereum and Solana is "watching". The screen does not check the team, the project or its future, and nothing it finds is proof that a token is free of risk.</p>
     <p class="note"><strong>Getting better over time.</strong> Every pick is tracked in public and we review the results. When a pick goes wrong, we tighten the rules for every future pick: after one Ethereum pick was sold off by a single wallet holding most of its supply, we added the holder and liquidity-lock checks to both chains.</p>
@@ -591,6 +600,13 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       document.getElementById('gem-weight-what').textContent = 'across ' + w.picks + ' picks listed ' + range + ', held ' +
         w.averageDaysHeld + ' days on average (longest ' + w.longestDaysHeld + ' days)';
     }
+    const tw = s.topEqualWeight, topLine = document.getElementById('gem-weight-top');
+    topLine.hidden = !(w && tw);
+    if (w && tw) {
+      topLine.textContent = '';
+      topLine.append(el('span', 'Current Top 20 only: '), el('b', pct(tw.averageChangePct)), el('span', ' across ' + tw.picks +
+        ' picks. It leaves out picks that did not make it or were dropped, so the all-picks result above is the fair measure.'));
+    }
     const asof = document.getElementById('gem-asof');
     const at = data.pricesAsOf && Date.parse(data.pricesAsOf.replace('Z', ':00Z'));
     asof.textContent = at ? ' (prices as of ' + new Date(at).toISOString().slice(11, 16) + ' UTC)' : '';
@@ -605,22 +621,32 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       clockText.append(el('span', 'Prices updated hourly. Last update '), el('b', t(at)), el('span', ' (' + local(at) + ' your time) \u00b7 next '),
         el('b', next > Date.now() ? t(next) : 'due now'), el('span', next > Date.now() ? ' (' + local(next) + ' your time)' : ''));
     }
-    sum.append(tile('Picks', String(s.picks ?? dash)), tile('On the list', String(s.live ?? dash)), tile('Ended', String(s.ended ?? dash)),
+    const staged = typeof s.top === 'number';
+    sum.append(staged ? tile('Top 20', s.top + ' of ' + (s.topSize || 20)) : tile('Picks', String(s.picks ?? dash)),
+               staged ? tile('New (7-day trial)', String(s.new)) : tile('On the list', String(s.live ?? dash)), tile('Ended', String(s.ended ?? dash)),
                tile('Removed for risk', typeof s.removedForRiskPct === 'number' ? s.removedForRiskPct.toFixed(1) + '%' : dash));
     for (const h of DAYS) {
       const r = s[h] || {};
       sum.append(tile('Up after ' + (h === '1d' ? '1 day' : h.replace('d', ' days')), r.picksMeasured ? r.upPct.toFixed(0) + '% of ' + r.picksMeasured + ', median ' + pct(r.medianChangePct) : 'not yet'));
     }
-    const picks = data.picks || [];
+    const order = p => p.listStatus !== 'ended' && p.stage === 'top' ? 0 : p.listStatus !== 'ended' && p.stage === 'new' ? 1 : p.listStatus !== 'ended' ? 2 : 3;
+    const num = v => typeof v === 'number' ? v : -1e9;
+    const picks = (data.picks || []).slice().sort((a, b) => order(a) - order(b) ||
+      (order(a) === 0 ? num(b.changeSinceListedPct) - num(a.changeSinceListedPct) : (b.pickNumber || 0) - (a.pickNumber || 0)));
     if (!picks.length) return line('No picks yet.');
+    let rank = 0;
+    const short = x => new Date(x + 'T00:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
     for (const p of picks) {
       const tr = el('tr'), name = el('td');
+      const live = p.listStatus !== 'ended';
+      if (live && p.stage === 'top') { rank += 1; tr.className = 'is-top'; name.append(el('span', 'Top 20 \u00b7 #' + rank, 'badge top')); }
+      if (live && p.stage === 'new') { tr.className = 'is-new'; name.append(el('span', 'New', 'badge new')); }
       if (p.listStatus === 'ended' && p.address) {
         name.append(el('span', (p.symbol || p.pick) + ' '));
         const a = el('a', p.address.slice(0, 6) + '\u2026' + p.address.slice(-4));
         a.href = scan[chain] + encodeURIComponent(p.address); a.rel = 'noopener'; a.target = '_blank';
         name.append(a);
-      } else name.textContent = p.pick;
+      } else name.append(document.createTextNode(p.pick));
       tr.append(name, el('td', p.listed || dash), el('td', String(p.daysListed ?? dash)),
                 el('td', pct(p.changeSinceListedPct), cls(p.changeSinceListedPct)), el('td', pct(p.bestChangePct), cls(p.bestChangePct)));
       for (const h of DAYS) {
@@ -628,8 +654,10 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
         if (raw.measuredOn) td.title = 'Price of ' + raw.measuredOn;
         tr.append(td);
       }
-      tr.append(p.listStatus === 'ended' ? el('td', 'Ended ' + (p.ended || '') + ': ' + (p.endReason || ''), 'why')
-                                         : el('td', (p.tier === 'watching' ? 'On the list (watching)' : 'On the list') + ', name hidden', 'why'));
+      const where = p.stage === 'top' ? 'In the Top 20' + (p.topSince ? ' since ' + short(p.topSince) : '')
+                  : p.stage === 'new' ? 'New, 7-day trial' + (p.newUntil ? ' until ' + short(p.newUntil) : '') : 'On the list';
+      tr.append(!live ? el('td', 'Ended ' + (p.ended || '') + ': ' + (p.endReason || ''), 'why')
+                      : el('td', where + (p.tier === 'watching' ? ' (watching)' : '') + ', name hidden', 'why'));
       rows.append(tr);
     }
   }
