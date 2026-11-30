@@ -426,12 +426,14 @@ pre .o{color:#F4A95E}
     <span class="eyebrow">The screen</span>
     <h2>What a token has to pass</h2>
     <div class="steps">
-      <article><h3>Can it be sold?</h3><p>A test sale is quoted, buy and sell taxes and the cost of selling must stay under 10%, and an ordinary transfer must work.</p></article>
+      <article><h3>Can it be sold?</h3><p>Not a honeypot, buy, sell and transfer taxes of 10% or less, and a $100 or $500 buy-then-sell may not lose more than 10% (a live Jupiter quote on Solana, calculated from the pool on Ethereum).</p></article>
       <article><h3>Who controls it?</h3><p>No owner power to mint, pause or block transfers, and no upgradeable contract. On both chains also: at least 300 holders, the largest holders (not counting pools, lockers and burned tokens) under 40% together and under 20% each, and at least 90% of the pool's liquidity locked or burned.</p></article>
-      <article><h3>Is the market real?</h3><p>Enough liquidity and real sellers, not mostly wash trading, within an age and size range where research is useful.</p></article>
+      <article><h3>Is it early, with a real market?</h3><p>A pool between 1 and 30 days old, at least $25,000 of liquidity, and a fully diluted value between $50,000 and $25 million. The top 5 on each chain make the day's list.</p></article>
     </div>
-    <p class="note"><strong>How the list works.</strong> A token stays on the list for up to 90 days while it keeps passing daily re-checks, and is removed when it stops. A failed contract check or mostly wash trading removes it at once, with the reason shown, and so does liquidity falling below half of its level when listed. The day's featured tokens are also re-checked every hour: if one fails, it is taken out of that day's report and the rest stays on sale.</p>
+    <p class="note"><strong>How the list works.</strong> A token stays on the list for up to 90 days while it keeps passing daily re-checks, and is removed when it stops. A failed contract or holder check removes it at once, with the reason shown, and so does liquidity falling below half of its level when listed. The day's featured tokens are also re-checked every hour: if one fails, it is taken out of that day's report and the rest stays on sale.</p>
     <p class="note">"Watching" means a token passed with some checks not completed; the report names those checks. Today every pick on Ethereum and Solana is "watching". The screen does not check the team, the project or its future, and nothing it finds is proof that a token is free of risk.</p>
+    <p class="note"><strong>Getting better over time.</strong> Every pick is tracked in public and we review the results. When a pick goes wrong, we tighten the rules for every future pick: after one Ethereum pick was sold off by a single wallet holding most of its supply, we added the holder and liquidity-lock checks to both chains.</p>
+    <p style="margin-top:1.2rem"><a class="btn primary" href="/gemfinder/how-we-select/">How we select our gems: every rule, step by step</a></p>
   </div>
 </section>
 
@@ -553,9 +555,9 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
     }
     if (!parts.length) return;
     const box = document.getElementById('gem-screened');
-    box.innerHTML = 'Based on today\'s screen of pools created in the last 30 days. ' + parts.join('. ') + '.' +
+    box.innerHTML = '<strong>We do the screening for you.</strong> Every hour we collect new pools on Ethereum and Solana, and every day we run each young token through the same strict checks. ' + parts.join('. ') + '. Only the few that pass every check make the list: up to 5 per chain, so up to 10 picks a day, updated daily.' +
       (sources.size ? ' Sources: ' + [...sources].map(x => x.replace(/[<>&]/g, '')).join(', ') + '.' : '') +
-      ' <a href="' + api + 'ethereum">Live counts</a>';
+      ' <a href="/gemfinder/how-we-select/">How we select our gems</a>';
     box.hidden = false;
   });
 })();
