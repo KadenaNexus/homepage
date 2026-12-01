@@ -461,8 +461,13 @@ pre .o{color:#F4A95E}
       <span class="eyebrow">Step 5</span>
       <h2>Rank and pick</h2>
       <ul class="rules">
-        <li>Tokens that pass every check are ranked by <b>how deep their liquidity is compared with their value</b> and <b>how cheap they are to sell</b>, then by liquidity.</li>
-        <li>The <b>top 5 on each chain</b> go into that day's report and onto the live list.</li>
+        <li>The safety checks above decide whether a token can be listed. Among the tokens that pass, a score out of 100 decides which come first:
+          <b>holder growth</b> since the day before (35), <b>buying pressure</b>, the share of buyers among the day's traders (25),
+          <b>trading activity</b> against the pool's size (15, with no credit for extreme volume that points to bots),
+          <b>room to grow</b>, favoring smaller tokens (15), and <b>liquidity depth</b> against value (10).</li>
+        <li>A token already up more than 100% in a day is not added that day: buying after a spike usually means buying the top.</li>
+        <li>The <b>top 5 on each chain</b> go into that day's report and onto the live list. A pick already on the list stays confirmed as long as it passes the checks.</li>
+        <li>Every scanned token's signals are recorded with its price, so we can check over time which signals really came before the biggest gains, and adjust the weights.</li>
       </ul>
     </div>
 
