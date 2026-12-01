@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How GemFinder selects its picks | Kadena Nexus</title>
-<meta name="description" content="Exactly how GemFinder screens new Ethereum and Solana tokens every day: where tokens come from, the contract, holder and liquidity checks, how picks are ranked and re-checked, and what is not checked.">
+<meta name="description" content="Exactly how GemFinder screens new Ethereum and Solana tokens every 6 hours: where tokens come from, the contract, holder and liquidity checks, how picks are ranked and re-checked, and what is not checked.">
 <link rel="canonical" href="https://kadena.ws/gemfinder/how-we-select/">
 <meta property="og:title" content="How GemFinder selects its picks">
-<meta property="og:description" content="Exactly how GemFinder screens new Ethereum and Solana tokens every day: where tokens come from, the contract, holder and liquidity checks, how picks are ranked and re-checked, and what is not checked.">
+<meta property="og:description" content="Exactly how GemFinder screens new Ethereum and Solana tokens every 6 hours: where tokens come from, the contract, holder and liquidity checks, how picks are ranked and re-checked, and what is not checked.">
 <meta property="og:url" content="https://kadena.ws/gemfinder/how-we-select/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kadena.ws/og/og-home.jpg">
@@ -359,7 +359,7 @@ pre .o{color:#F4A95E}
 @media (max-width:760px){.funnel{grid-template-columns:repeat(2,minmax(0,1fr))}.chainrow{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"How GemFinder selects its picks","url":"https://kadena.ws/gemfinder/how-we-select/","description":"Exactly how GemFinder screens new Ethereum and Solana tokens every day: where tokens come from, the contract, holder and liquidity checks, how picks are ranked and re-checked, and what is not checked.","publisher":{"@type":"Organization","name":"Kadena Nexus","url":"https://kadena.ws/"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"How GemFinder selects its picks","url":"https://kadena.ws/gemfinder/how-we-select/","description":"Exactly how GemFinder screens new Ethereum and Solana tokens every 6 hours: where tokens come from, the contract, holder and liquidity checks, how picks are ranked and re-checked, and what is not checked.","publisher":{"@type":"Organization","name":"Kadena Nexus","url":"https://kadena.ws/"}}
 </script>
 </head>
 <body>
@@ -390,7 +390,7 @@ pre .o{color:#F4A95E}
     <a class="back" href="/gemfinder/">&larr; Back to GemFinder</a>
     <span class="eyebrow" style="display:block;margin-top:1.2rem">How we select our gems</span>
     <h1>Thousands of new pools in, a handful of picks out</h1>
-    <p class="lede">Every hour, GemFinder collects new pools on Ethereum and Solana. Once a day it runs every young token through the same fixed rules, and only the few that pass all of them make the list: up to 5 per chain, so up to 10 a day. Some days fewer pass, and we don't fill the list with tokens that failed. New picks are highlighted for 7 days, and the best of them earn a place in each chain's Top 20.</p>
+    <p class="lede">Every hour, GemFinder collects new and heavily traded pools on Ethereum and Solana. Every 6 hours it runs every young token through the same fixed rules, and only the few that pass all of them make the list: up to 5 per chain, so up to 10 a day. Some days fewer pass, and we don't fill the list with tokens that failed. New picks are highlighted for 7 days, and the best of them earn a place in each chain's Top 20.</p>
     <div class="funnel" id="sel-funnel" aria-live="polite">
       <div><b id="f-pools">&ndash;</b><small>pools tracked (pools created in the last 30 days)</small></div>
       <div><b id="f-seen">&ndash;</b><small>tokens screened in today's scan</small></div>
@@ -407,13 +407,13 @@ pre .o{color:#F4A95E}
     <div class="stage">
       <span class="eyebrow">Step 1</span>
       <h2>Find young tokens with a real market</h2>
-      <p>We collect new, trending and top pools from GeckoTerminal every hour and keep each one for 30 days. Once a day, a token is screened only if its pool meets all of these:</p>
+      <p>We collect new pools from GeckoTerminal every 15 minutes, the most traded pools every hour, and trending and top pools every 6 hours, and keep each one for 30 days. Every 6 hours, a token is screened only if its pool meets all of these:</p>
       <ul class="rules">
         <li>The pool is <b>at least 1 day and at most 30 days old</b>. A day lets the launch dust settle; after 30 days it is no longer early.</li>
         <li><b>At least $25,000 of liquidity</b> in the pool, so a small trade does not move the price wildly.</li>
         <li>A fully diluted value (FDV) <b>between $50,000 and $25 million</b>: big enough to be real, small enough to still have room to grow.</li>
       </ul>
-      <p>From these, the 50 deepest pools on each chain go forward, and the deepest ones get the full checks below.</p>
+      <p>From these, the 50 deepest pools on each chain go forward, plus the most traded others (30 on Solana, 20 on Ethereum) and every token already on the list. All of them get the holder and liquidity checks below.</p>
     </div>
 
     <div class="stage">
@@ -466,7 +466,7 @@ pre .o{color:#F4A95E}
           <b>trading activity</b> against the pool's size (15, with no credit for extreme volume that points to bots),
           <b>room to grow</b>, favoring smaller tokens (15), and <b>liquidity depth</b> against value (10).</li>
         <li>A token already up more than 100% in a day is not added that day: buying after a spike usually means buying the top.</li>
-        <li>The <b>top 5 on each chain</b> go into that day's report and onto the live list. A pick already on the list stays confirmed as long as it passes the checks.</li>
+        <li>Each scan adds the strongest passing tokens to the live list, <b>at most 5 new picks per chain per day</b> over all scans, so a good token gets in within hours. A pick already on the list stays confirmed as long as it passes the checks.</li>
         <li>Every scanned token's signals are recorded with its price, so we can check over time which signals really came before the biggest gains, and adjust the weights.</li>
       </ul>
     </div>
@@ -476,9 +476,9 @@ pre .o{color:#F4A95E}
       <h2>Keep checking after a token is listed</h2>
       <ul class="rules">
         <li><b>Every hour:</b> prices are updated, and the day's featured tokens are re-checked. A contract problem, or liquidity falling under half of its earlier level or under $50,000, takes that token out of the report.</li>
-        <li><b>Every day:</b> each listed token goes through the rules again. Failing a risk check removes it at once, with the reason shown, and it cannot come back for 30 days.</li>
+        <li><b>Every 6 hours:</b> each listed token goes through the rules again. Failing a risk check removes it at once, with the reason shown, and it cannot come back for 30 days.</li>
         <li>Liquidity falling to <b>under half of its level when listed</b> removes a token at once.</li>
-        <li>A token not confirmed for <b>3 daily scans in a row</b> is removed.</li>
+        <li>A token not confirmed on <b>3 days in a row</b> is removed.</li>
         <li><b>New picks get a 7-day trial</b>, marked "New". After it, best result first, each one joins the <b>Top 20</b> if there is room, or takes the place of the weakest Top 20 pick if it did better since listing. Otherwise it leaves the list.</li>
         <li>Each chain keeps <b>at most 20 proven picks</b>, best result first. A Top 20 pick that stays <b>below its listing price every day for 3 weeks</b> is dropped.</li>
         <li>A pick that leaves for its results cannot come back for 30 days, and like every pick it stays in the track record with the reason.</li>
