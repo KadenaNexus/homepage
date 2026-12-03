@@ -413,7 +413,7 @@ details summary{cursor:pointer;font-weight:600}
       <h2 id="check">Check it yourself</h2>
       <ul>
         <li>Gas per transfer: the <code>gas</code> field of any simple <code>coin.transfer</code> result, on any explorer.</li>
-        <li>Test transactions: every run lists its test accounts with a link to <a href="https://denascan.com">Denascan</a>, and each run from Nov 14, 2026 publishes every request key with its chain, block height and result, so anyone can look up each transaction (also on <a href="https://explorer.chainweb-community.org/mainnet">the community explorer</a>).</li>
+        <li>Test transactions: every run lists its test accounts with a link to <a href="https://kadenascan.com">KadenaScan</a>, and each run from Nov 14, 2026 publishes every request key with its chain, block height and result, so anyone can look up each transaction (also on <a href="https://explorer.chainweb-community.org/mainnet">the community explorer</a>).</li>
       </ul>
 
       <h2>Sources</h2>
@@ -512,10 +512,10 @@ details summary{cursor:pointer;font-weight:600}
     }).join('');
     if (st.state !== 'running') txt.textContent = 'Testing finished';
     const kr = document.getElementById('pow-kadena-row'); if (kr) { window.__powSort && window.__powSort(); }
-    const acct = (x) => '<a href="https://denascan.com/account/' + encodeURIComponent(x) + '">' + esc(x.slice(0, 10)) + '…</a>';
+    const acct = (x) => '<a href="https://kadenascan.com/account/' + encodeURIComponent(x) + '">' + esc(x.slice(0, 10)) + '…</a>';
     const last = runs[runs.length - 1];
     const keyLinks = shown.filter((r) => r.requests_file).map((r) => '<a href="data/' + encodeURIComponent(r.requests_file) + '">test ' + label(r.run) + '</a>').join(', ');
-    if (last && last.accounts) document.getElementById('accts').innerHTML = 'sender ' + acct(last.accounts[0]) + ' and receiver ' + acct(last.accounts[1]) + ' on Denascan' + (keyLinks ? '; every request key: ' + keyLinks : '');
+    if (last && last.accounts) document.getElementById('accts').innerHTML = 'sender ' + acct(last.accounts[0]) + ' and receiver ' + acct(last.accounts[1]) + ' on KadenaScan' + (keyLinks ? '; every request key: ' + keyLinks : '');
   }).catch(() => {});
 })();
 </script>

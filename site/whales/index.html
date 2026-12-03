@@ -276,7 +276,7 @@ footer a:hover{color:var(--sand)}
     <div class="head">
       <div>
         <h2>How many whales</h2>
-        <p>Wallets by total balance across all 20 chains, counted once a day. These counts include exchange wallets and DEX pools. For today's list of the largest accounts, see the <a href="https://denascan.com/richlist" style="color:var(--teal)">DenaScan rich list</a>.</p>
+        <p>Wallets by total balance across all 20 chains, counted once a day. These counts include exchange wallets and DEX pools. For today's list of the largest accounts, see the <a href="https://kadenascan.com/accounts" style="color:var(--teal)">KadenaScan rich list</a>.</p>
       </div>
     </div>
     <div class="tiles" style="margin-top:0">
@@ -307,7 +307,7 @@ footer a:hover{color:var(--sand)}
       <p><b>Exchange names.</b> Only exchanges whose wallets the exchange itself ties to it are named: a deposit address the exchange issued sweeping into the wallet, or a withdrawal the exchange made. Today that is <b>Gate</b>, the only centralized exchange still trading KDA, and <b>CoinEx</b>, which is shutting down (withdrawals end December 22, 2026). Wallets that likely belong to other exchanges, all of which have stopped trading KDA, show as <b>Other exchange</b>; we track them because KDA still moves in and out (late withdrawals, deposits sent to old addresses). DEX pools and other contracts are named from on-chain contract data. Everything else shows as an unknown wallet with its address. Private individuals are never named. Spotted a wrong or missing label? Tell us on <a href="https://t.me/KadenaNexus">Telegram</a>.</p>
       <p><b>Inside one exchange.</b> When an exchange sweeps a customer deposit address into its own hot wallet, the move appears in the feed marked "internal" and is not posted or counted.</p>
       <p><b>On X.</b> Each move of 100K+ KDA posts as it happens, up to six a day. A summary posts every evening at 21:00 Riyadh time, and a weekly digest on Fridays. Platform-share alerts are never capped.</p>
-      <p>Account and transaction links open on <a href="https://denascan.com/">DenaScan</a>. This page reports what happened on chain. It is not financial advice, and an exchange deposit is not proof that anyone is selling.</p>
+      <p>Account and transaction links open on <a href="https://kadenascan.com/">KadenaScan</a>. This page reports what happened on chain. It is not financial advice, and an exchange deposit is not proof that anyone is selling.</p>
     </div>
   </div>
 </section>
@@ -349,7 +349,7 @@ footer a:hover{color:var(--sand)}
   const fmt = (n) => Math.round(n).toLocaleString('en-US');
   const compact = (n) => { const a = Math.abs(n); if (a >= 1e6) return (n / 1e6).toFixed(a >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + 'M'; if (a >= 1e3) return Math.round(n / 1e3) + 'K'; return String(Math.round(n)); };
   const short = (a) => !a ? '?' : /^k:[0-9a-f]{64}$/.test(a) ? `k:${a.slice(2, 6)}…${a.slice(-4)}` : a.length > 16 ? `${a.slice(0, 10)}…${a.slice(-4)}` : a;
-  const acct = (a, label) => `<a href="https://denascan.com/account/${encodeURIComponent(a)}" title="${esc(a)}">${esc(label || 'unknown wallet ' + short(a))}</a>`;
+  const acct = (a, label) => `<a href="https://kadenascan.com/account/${encodeURIComponent(a)}" title="${esc(a)}">${esc(label || 'unknown wallet ' + short(a))}</a>`;
   const sym = (t) => { if (!t) return '?'; const l = t.split('.').pop(); return l === 'coin' ? 'KDA' : /^[a-z]+$/.test(l) ? l.toUpperCase() : l; };
   const tok = (n) => n >= 100 ? fmt(n) : n >= 1 ? n.toFixed(2) : Number(n).toPrecision(3);
   const ago = (ms) => { const s = (Date.now() - ms) / 1000; if (s < 90) return 'just now'; if (s < 3600) return Math.round(s / 60) + ' min ago'; if (s < 86400) return Math.round(s / 3600) + ' h ago'; return new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
@@ -368,7 +368,7 @@ footer a:hover{color:var(--sand)}
   function row(i) {
     const usd = i.usd ? `<small>~$${fmt(i.usd)}</small>` : '';
     const chain = i.toChain != null && i.toChain !== i.chain ? `chain ${i.chain} → ${i.toChain}` : `chain ${i.chain}`;
-    const tx = i.requestKey ? `<a href="https://denascan.com/transactions/${encodeURIComponent(i.requestKey)}">tx ${esc(i.requestKey.slice(0, 6))}…</a>` : '';
+    const tx = i.requestKey ? `<a href="https://kadenascan.com/transactions/${encodeURIComponent(i.requestKey)}">tx ${esc(i.requestKey.slice(0, 6))}…</a>` : '';
     let tags = '', what = '', sub = [];
     if (i.type === 'move') {
       if (i.amount >= 1e6) tags += '<span class="tag hot">1M+</span>';

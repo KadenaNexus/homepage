@@ -1,5 +1,5 @@
 // Text for posts and the page. Pure functions, unit-tested.
-// Alerts end with a DenaScan link to the transaction (Saudi.KDA's choice, Oct 2026: on X's
+// Alerts end with a KadenaScan link to the transaction (Saudi.KDA's choice, Oct 2026: on X's
 // pay-per-use API a post with a link costs about $0.20 instead of $0.015). Summaries stay link-free.
 
 export function shortAccount(a) {
@@ -68,7 +68,7 @@ export function whales(amount, t) {
   return '🐋';
 }
 
-export const txUrl = (rk) => `https://denascan.com/transactions/${encodeURIComponent(rk)}`;
+export const txUrl = (rk) => `https://kadenascan.com/transactions/${encodeURIComponent(rk)}`;
 // Alert detail lines lead with an icon, like the summaries: 🔹 From · 🔸 To · 👤 Trader/Wallet · ⛓ Chain
 const chainText = (it) => (it.toChain != null && it.toChain !== it.chain ? `⛓ Chain ${it.chain} → ${it.toChain}` : `⛓ Chain ${it.chain}`);
 

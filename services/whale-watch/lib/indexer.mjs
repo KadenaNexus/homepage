@@ -1,15 +1,20 @@
-// Read-only helpers on the public Kadena GraphQL indexer. Used for history the
-// node cannot answer quickly: when a wallet was last active, and holder counts.
-// Every caller treats a failure here as "unknown" and carries on.
+// Read-only helpers for history the node cannot answer quickly: when a wallet was
+// last active, and holder counts. Every caller treats a failure here as "unknown"
+// and carries on.
+//
+// KadenaScan (our own explorer) is asked first. It keeps about 90 days of history,
+// so a wallet it has no record of is then looked up on the deep-history indexer,
+// which is the only place that can say a wallet has been quiet for a year.
 
 export class Indexer {
-  constructor(url, { timeoutMs = 30000 } = {}) {
-    this.url = url;
+  constructor(url, { timeoutMs = 30000, kadenascan = '' } = {}) {
+    this.url = url; // deep-history indexer (GraphQL)
+    this.kadenascan = String(kadenascan || '').replace(/\/+$/, '');
     this.timeoutMs = timeoutMs;
   }
 
-  async q(query, variables = {}) {
-    const res = await fetch(this.url, {
+  async post(url, query, variables) {
+    const res = await fetch(url, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ query, variables }),
@@ -21,12 +26,26 @@ export class Indexer {
     return d.data;
   }
 
+  q(query, variables = {}) { return this.post(this.url, query, variables); }
+
+  // Most recent earlier transfer of the account. KadenaScan answers when the wallet
+  // was active in the last 90 days or so; otherwise the deep-history indexer decides.
+  async lastActivityBefore(account, beforeMs, excludeRequestKey) {
+    if (this.kadenascan) {
+      try {
+        const t = await this.lastActivityOn(`${this.kadenascan}/api/public/graphql`, account, beforeMs, excludeRequestKey);
+        if (t) return t;
+      } catch { /* fall through to the deep-history indexer */ }
+    }
+    return this.lastActivityOn(this.url, account, beforeMs, excludeRequestKey);
+  }
+
   // Time (ms) of the account's most recent KDA transfer before `beforeMs`, ignoring
   // `excludeRequestKey`. null when the account has no earlier activity in the indexer.
-  async lastActivityBefore(account, beforeMs, excludeRequestKey) {
+  async lastActivityOn(url, account, beforeMs, excludeRequestKey) {
     let after = null;
     for (let page = 0; page < 6; page++) {
-      const d = await this.q(
+      const d = await this.post(url,
         `query($a:String!,$after:String){transfers(accountName:$a,fungibleName:"coin",first:50,after:$after){pageInfo{hasNextPage endCursor} edges{node{creationTime requestKey}}}}`,
         { a: account, after },
       );
@@ -41,8 +60,28 @@ export class Indexer {
     return undefined; // too busy to tell: not dormant
   }
 
+  // The KadenaScan rich list: every balance read from the chain on all 20 chains.
+  // Returns null when it cannot answer for this threshold.
+  async holdersFromKadenaScan(minBalance) {
+    const res = await fetch(`${this.kadenascan}/api/richlist`, { signal: AbortSignal.timeout(this.timeoutMs) });
+    if (!res.ok) throw new Error(`rich list HTTP ${res.status}`);
+    const d = await res.json();
+    const rows = Array.isArray(d.rows) ? d.rows : [];
+    if (!d.ready || rows.length < 100) return null;
+    const all = rows.map((r) => ({ account: r.account, balance: Number(r.total) })).sort((x, y) => y.balance - x.balance);
+    // The list is cut at a fixed length. Trust it only if it reaches below the threshold.
+    if (!(all[all.length - 1].balance < minBalance)) return null;
+    return all.filter((h) => h.balance >= minBalance);
+  }
+
   // Holders with at least `minBalance` KDA, largest first (balances summed across chains).
   async holdersAbove(minBalance, maxPages = 30) {
+    if (this.kadenascan) {
+      try {
+        const own = await this.holdersFromKadenaScan(minBalance);
+        if (own) return own;
+      } catch { /* fall through to the indexer */ }
+    }
     const out = [];
     let after = null;
     for (let page = 0; page < maxPages; page++) {

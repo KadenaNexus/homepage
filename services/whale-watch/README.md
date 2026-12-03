@@ -7,7 +7,7 @@ Reads every block on all 20 Kadena chains and reports large KDA activity:
 - **Platform share**: the 87,344,000 KDA in frozen `PS_C*` allocations is re-read every hour; any release, transfer or drop is alerted at once and never capped.
 - **Flags**: "dormant wallet woke up" when the sender had no transactions for 365+ days (with its last active date), and receiver crossing 1M KDA.
 - **Exchange flows**: every transfer to or from a labelled exchange wallet, any size.
-- **Holder counts**: wallets with 100K+, 1M+, 10M+ KDA once a day (from the public indexer).
+- **Holder counts**: wallets with 100K+, 1M+, 10M+ KDA once a day (from the KadenaScan rich list, with the public indexer as backup).
 
 It writes `feed.json`, `stats.json` and `status.json` into `/var/www/kadena.ws/whales/data/` for **kadena.ws/whales** (the page is `site/whales/index.html`, deployed by the normal kadena.ws workflow, which never touches `data/`), and posts to X.
 
@@ -20,7 +20,7 @@ It writes `feed.json`, `stats.json` and `status.json` into `/var/www/kadena.ws/w
 | Daily summary | 21:00 Riyadh. |
 | Weekly digest | Friday 21:00 Riyadh, instead of that day's summary. |
 
-Each alert ends with a DenaScan link to its transaction (`https://denascan.com/transactions/<request key>`). On X's pay-per-use API a post with a link costs about $0.20, against about $0.015 for a plain one, so alerts cost about $0.20 each: roughly $6–15 a month at 1–2 alerts a day, at most about $36 if the 6-a-day cap is reached every day. Daily and weekly summaries carry no link and stay at about $0.015.
+Each alert ends with a KadenaScan link to its transaction (`https://kadenascan.com/transactions/<request key>`). On X's pay-per-use API a post with a link costs about $0.20, against about $0.015 for a plain one, so alerts cost about $0.20 each: roughly $6–15 a month at 1–2 alerts a day, at most about $36 if the 6-a-day cap is reached every day. Daily and weekly summaries carry no link and stay at about $0.015.
 
 Dry mode (the default) writes every post to `posts.jsonl` (on Actions: kadena.ws/whales/data/watcher/posts.jsonl) and sends nothing. Switch to `live` only after the bot account and keys are ready.
 

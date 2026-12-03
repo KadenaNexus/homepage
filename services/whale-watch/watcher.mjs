@@ -25,6 +25,8 @@ const arg = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1
 
 export const CONFIG = {
   nodes: (env.NODE_URLS || 'https://api.chainweb-community.org').split(',').map((s) => s.trim()).filter(Boolean),
+  // KadenaScan is asked first; INDEXER_URL is the deep-history indexer behind it.
+  kadenascan: env.KADENASCAN_URL ?? 'https://kadenascan.com',
   indexer: env.INDEXER_URL || 'https://graphql.chaddex.com/graphql',
   dataDir: env.DATA_DIR || path.join(HERE, 'data'),
   publicDir: env.PUBLIC_DIR || path.join(HERE, 'public-data'),
@@ -88,7 +90,7 @@ export class Watcher {
     this.pools = new Set(this.state.pools);
     this.loadLabels();
     this.cw = deps.chainweb || new Chainweb(cfg.nodes, { log });
-    this.ix = deps.indexer || new Indexer(cfg.indexer);
+    this.ix = deps.indexer || new Indexer(cfg.indexer, { kadenascan: cfg.kadenascan });
     this.x = deps.poster || new XPoster({
       mode: cfg.postMode, dataDir: cfg.dataDir, log,
       keys: { consumerKey: env.X_API_KEY, consumerSecret: env.X_API_SECRET, token: env.X_ACCESS_TOKEN, tokenSecret: env.X_ACCESS_SECRET },
