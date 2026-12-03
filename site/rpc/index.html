@@ -356,7 +356,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;ove
         <dt>Pact API (per chain)</dt><dd><code>https://api.chainweb-community.org/chainweb/0.0/mainnet01/chain/{chain}/pact/api/v1</code></dd>
         <dt>Node info</dt><dd><code>https://api.chainweb-community.org/info</code></dd>
         <dt>Current block heights (cut)</dt><dd><code>https://api.chainweb-community.org/chainweb/0.0/mainnet01/cut</code></dd>
-        <dt>GraphQL indexer</dt><dd><code>https://graphql.chaddex.com/graphql/v0</code></dd>
+        <dt>GraphQL indexer</dt><dd><code>https://kadenascan.com/api/public/graphql</code></dd>
         <dt>Latest node software</dt><dd><span data-auto="node-release">chainweb-node 3.2.1 (August 2026)</span></dd>
       </dl>
 
@@ -366,7 +366,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;ove
       <h3>Saudi Kadena node</h3>
       <p><code>node.kadena.ws</code> is the Kadena Nexus node in Jeddah. It answers <code>/info</code> and <code>/chainweb/0.0/mainnet01/cut</code> from any website (CORS is open), which makes it handy for checking block heights and node status from a browser. It does not expose the Pact API; send transactions and queries to the Community Edition API above.</p>
       <h3>GraphQL indexer</h3>
-      <p>For history, such as an account's transfers or blocks over time, a node is the wrong tool: it answers about the current state. The chaddex GraphQL indexer at <code>graphql.chaddex.com/graphql/v0</code> serves blocks, transactions and transfers. Block explorers such as <a href="https://denascan.com/">DenaScan</a> and the <a href="https://explorer.chainweb-community.org/mainnet">Kadena explorer</a> show the same data in a browser.</p>
+      <p>For history, such as an account's transfers or blocks over time, a node is the wrong tool: it answers about the current state. The KadenaScan GraphQL indexer at <code>kadenascan.com/api/public/graphql</code> serves blocks, transactions and transfers for about the last 90 days. It is read-only, open to any website, and limited to 120 requests a minute per address. For older history, the chaddex indexer at <code>graphql.chaddex.com/graphql/v0</code> answers the same queries. Block explorers such as <a href="https://kadenascan.com/">KadenaScan</a> and the <a href="https://explorer.chainweb-community.org/mainnet">Kadena explorer</a> show the same data in a browser.</p>
 
       <h2>Examples</h2>
       <h3>Current height of every chain</h3>

@@ -80,7 +80,7 @@ test('watcher: posts the 999,746 move once, with the exchange label, under 280 c
   assert.match(t, /999,746 \$KDA \(~\$10,797\) withdrawn from Example Exchange/);
   assert.match(t, /^🐋🐋 /m);
   assert.match(t, /\n🔸 To: unknown wallet k:a143…/);
-  assert.match(t, /\nhttps:\/\/denascan\.com\/transactions\/[A-Za-z0-9_-]{43}$/); // alerts end with the DenaScan tx link
+  assert.match(t, /\nhttps:\/\/kadenascan\.com\/transactions\/[A-Za-z0-9_-]{43}$/); // alerts end with the KadenaScan tx link
   assert.equal((t.match(/https?:/g) || []).length, 1);
   assert.ok(F.weightedLength(t) <= 280);
   // exchange outflow counted
@@ -405,7 +405,7 @@ test('alert layout matches the summaries (Oct 26 CoinEx repeat)', () => {
     '🔹 From: CoinEx (closed)',
     '🔸 To: unknown wallet k:175d…00a3', '',
     '⛓ Chain 0',
-    'https://denascan.com/transactions/b5RvcxjKN70RxhUwz61NmX7e6U_FGcyti_EXrWav5-A',
+    'https://kadenascan.com/transactions/b5RvcxjKN70RxhUwz61NmX7e6U_FGcyti_EXrWav5-A',
   ].join('\n'));
   assert.ok(F.weightedLength(t) <= 280);
 });
