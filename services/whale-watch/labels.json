@@ -266,8 +266,8 @@
    "name": "Gate",
    "type": "exchange",
    "confidence": "confirmed",
-   "role": "hot wallet (chain 1)",
-   "source": "Confirmed Oct 20, 2026 in both directions by a Gate account holder: the KDA deposit address Gate issued to them sweeps into this wallet (10 sweeps, 462,830 KDA, Jun–Oct 2026), and their Gate withdrawal of 133,088.843 KDA on Oct 8, 2026 was paid from this wallet. Consistent with: shortest pause at the Nov 2025 fork (last tx Nov 9 00:41 UTC, next Nov 11 03:55 UTC) after Gate said KDA would continue as normal (gate.com/announcements/article/47871); deposits from ~150 distinct wallets per month, swept from all chains to chain 1."
+   "role": "former hot wallet (until Nov 26, 2026)",
+   "source": "Confirmed Oct 20, 2026 in both directions by a Gate account holder: the KDA deposit address Gate issued to them sweeps into this wallet (10 sweeps, 462,830 KDA, Jun–Oct 2026), and their Gate withdrawal of 133,088.843 KDA on Oct 8, 2026 was paid from this wallet. Consistent with: shortest pause at the Nov 2025 fork (last tx Nov 9 00:41 UTC, next Nov 11 03:55 UTC) after Gate said KDA would continue as normal (gate.com/announcements/article/47871); deposits from ~150 distinct wallets per month, swept from all chains to chain 1. On Nov 26, 2026 Gate moved its daily KDA work to k:9fe89c…6c2f: this wallet sent 13.67M KDA there, received 9.11M KDA back, and has not moved since. It still holds about 22.3M KDA."
   },
   "k:7cfe3761add000c3e711fdd3316d625365ab7b9ed97a8a814acabff0359d8e10": {
    "name": "CoinEx",
@@ -308,13 +308,11 @@
    "statusSource": "OKX halted KDA deposits in Oct 2025, stopped spot trading Oct 26, 2025 and closed withdrawals Jan 22, 2026 (Decrypt, Oct 22, 2025)."
   },
   "k:9b067c38335f6a066bf4343f7be035d444274a48e1a794270b000c3aa37db320": {
-   "name": "OKX",
+   "name": "Gate",
    "type": "exchange",
    "confidence": "likely",
-   "role": "storage wallet",
-   "source": "OKX (likely), relabelled from Binance on Oct 24, 2026. Decisive check: customer payouts from the hot wallet k:bfcfdd…bede9 ran straight through Binance's KDA withdrawal deadline (Jan 12, 2026: 35 that day, 102 on Jan 14) and stopped at OKX's (Jan 22, 2026: 23 on Jan 21, 10 on Jan 22, 1 on Jan 23). The June 2022 pause used earlier was a network-wide upgrade that every exchange paused for, so it cannot tell exchanges apart. The Kadena developers' list named this wallet Binance; that looks like a mix-up. Received its 36.93M KDA from the hot wallet on May 14–15, 2026. Earlier evidence: Received its entire 36.93M KDA in 5 transfers on May 14–15, 2026 from the Binance hot wallet k:bfcfdd…bede9, after Binance had closed KDA withdrawals; inactive since.",
-   "status": "delisted",
-   "statusSource": "OKX halted KDA deposits in Oct 2025, stopped spot trading Oct 26, 2025 and closed withdrawals Jan 22, 2026 (Decrypt, Oct 22, 2025)."
+   "role": "deposit address (chain 2)",
+   "source": "A deposit address at Gate: on May 15, 2026 it forwarded a 1,000 KDA test deposit to the confirmed Gate hot wallet k:0d584a…2fb0. Later that day it received 36.93M KDA in four transfers from another exchange's wallet (k:bfcfdd…ede9), which has stayed here since. The KDA belongs to whoever made the deposit, held at Gate. Gate has not confirmed this address itself."
   },
   "k:fff462ff0ac6562bfa8fe861c59bbe15499618a0890190ea566f9da8c80fce60": {
    "name": "OKX",
@@ -406,6 +404,34 @@
    "source": "Listed in the exchange-wallet list shared by Kadena community developers (Oct 2026).",
    "status": "delisted",
    "statusSource": "Per Kadena Nexus (Saudi.KDA), Oct 21, 2026: Gate is the only centralized exchange still trading KDA."
+  },
+  "k:6abb394afd6d4dfc0f1c3cad6294971a7f045216eb0c00d8ceeecc03bffbda3e": {
+   "name": "Gate",
+   "type": "exchange",
+   "confidence": "likely",
+   "role": "deposit address",
+   "source": "A deposit address at Gate: everything it has ever sent, 2.57M KDA in 14 transfers from Sep 2024 to Oct 2025, went to the confirmed Gate hot wallet k:0d584a…2fb0. It was filled only from other exchanges' wallets (16.37M KDA, Sep 2024 to Nov 2025), so it looks like one Gate customer moving KDA in from other exchanges. The KDA still here belongs to that customer, held at Gate. Gate has not confirmed this address itself."
+  },
+  "k:3a7a742d943f1f5f43f17e627769bb0d0664f1fe8c0db146dab7f02813f16455": {
+   "name": "Gate",
+   "type": "exchange",
+   "confidence": "likely",
+   "role": "deposit address",
+   "source": "A deposit address at Gate: everything it has ever sent, 13.64M KDA in 20 transfers from Sep 2024 to Nov 2025, went to the confirmed Gate hot wallet k:0d584a…2fb0. It received 23.08M KDA, from another exchange's wallet and from two private wallets that also receive withdrawals from Gate, so it looks like one Gate customer's address. The KDA still here belongs to that customer, held at Gate. Gate has not confirmed this address itself."
+  },
+  "k:8d3e8c6f69ed119505a16879799e03627240d0e7e2114408073f8224f018171d": {
+   "name": "Gate",
+   "type": "exchange",
+   "confidence": "likely",
+   "role": "deposit address",
+   "source": "A deposit address at Gate: everything it has ever sent, 1.83M KDA in 7 transfers from Feb to Nov 2025, went to the confirmed Gate hot wallet k:0d584a…2fb0. All 6.83M KDA it received came from one private wallet that also receives withdrawals from Gate, so it looks like one Gate customer's address. The KDA still here belongs to that customer, held at Gate. Gate has not confirmed this address itself."
+  },
+  "k:9fe89c0f4bc7d238d584c32595b10299728a476d19b6a2ccb3216015d44d6c2f": {
+   "name": "Gate",
+   "type": "exchange",
+   "confidence": "likely",
+   "role": "hot wallet (since Nov 26, 2026)",
+   "source": "Took over from the confirmed Gate hot wallet k:0d584a…2fb0 on Nov 26, 2026. That day the old wallet sent two small tests and then 13.67M KDA here, and 9.11M KDA went back. From Nov 27, 2026 the daily sweeps of Gate deposit addresses arrive here instead of at the old wallet, and withdrawals are paid from here. Gate has not confirmed this wallet itself."
   }
  }
 }
