@@ -481,7 +481,7 @@ pre .o{color:#F4A95E}
       <ul class="rules">
         <li><b>Every hour:</b> prices are updated, and the day's featured tokens are re-checked. A contract problem, or liquidity falling under half of its earlier level or under $50,000, takes that token out of the report.</li>
         <li><b>Every 6 hours:</b> each listed token goes through the rules again. Failing a risk check removes it at once, with the reason shown, and it cannot come back for 30 days.</li>
-        <li>Liquidity falling to <b>under half of its level when listed</b> removes a token at once.</li>
+        <li>Its price and pool value falling to <b>under half of their level when listed</b> removes a token at once, and it is not listed again for 30 days. In a trading pool, the value falls with the price as holders sell into it; nobody has to withdraw the liquidity.</li>
         <li>A token not confirmed on <b>3 days in a row</b> is removed.</li>
         <li><b>New picks get a 7-day trial</b>, marked "New". After it, best result first, each one joins the <b>Top 20</b> if there is room, or takes the place of the weakest Top 20 pick if it did better since listing. Otherwise it leaves the list.</li>
         <li>Each chain keeps <b>at most 20 proven picks</b>, best result first. A Top 20 pick that stays <b>below its listing price every day for 3 weeks</b> is dropped.</li>
