@@ -390,12 +390,12 @@ pre .o{color:#F4A95E}
     <a class="back" href="/gemfinder/">&larr; Back to GemFinder</a>
     <span class="eyebrow" style="display:block;margin-top:1.2rem">How we select our gems</span>
     <h1>Thousands of new pools in, a handful of picks out</h1>
-    <p class="lede">Every hour, GemFinder collects new and heavily traded pools on Ethereum and Solana. Every 6 hours it runs every young token through the same fixed rules, and only the few that pass all of them make the list: up to 5 per chain, so up to 10 a day. Some days fewer pass, and we don't fill the list with tokens that failed. New picks are highlighted for 7 days, and the best of them earn a place in each chain's Top 20.</p>
+    <p class="lede">Every hour, GemFinder collects new and heavily traded pools on Ethereum and Solana. Every 6 hours it runs every young token through the same fixed rules, and only tokens that pass all of them make the list. There is no daily quota: some days nothing passes, and an empty day is a normal result. We would rather list nothing than list a token that failed a check. New picks are highlighted for 7 days, and the best of them earn a place in each chain's Top 20.</p>
     <div class="funnel" id="sel-funnel" aria-live="polite">
       <div><b id="f-pools">&ndash;</b><small>pools tracked (pools created in the last 30 days)</small></div>
       <div><b id="f-seen">&ndash;</b><small>tokens screened in today's scan</small></div>
       <div><b id="f-deep">&ndash;</b><small>tokens given the full contract, holder and liquidity checks</small></div>
-      <div><b>up to 10</b><small>picks a day, 5 per chain</small></div>
+      <div><b>no quota</b><small>picks only when tokens pass every check; zero is a normal day</small></div>
     </div>
     <p class="note" id="f-note" style="margin-top:.8rem">Live counts from today's scan, Ethereum and Solana together.</p>
   </div>
@@ -467,7 +467,10 @@ pre .o{color:#F4A95E}
           <b>trading activity</b> against the pool's size (15, with no credit for extreme volume that points to bots),
           <b>room to grow</b>, favoring smaller tokens (15), and <b>liquidity depth</b> against value (10).</li>
         <li>A token already up more than 100% in a day is not added that day: buying after a spike usually means buying the top.</li>
-        <li>Each scan adds the strongest passing tokens to the live list, <b>at most 5 new picks per chain per day</b> over all scans, so a good token gets in within hours. A pick already on the list stays confirmed as long as it passes the checks.</li>
+        <li>A token whose price is <b>30% or more above its lowest price of the last 24 hours</b> is not listed that day, and neither is one whose 24-hour price range cannot be read. In our first week, 12 of the 13 picks listed after such a run-up lost money.</li>
+        <li>On Solana, <b>one pick per creator wallet in 30 days</b>. A wallet that launches token after token is a warning sign.</li>
+        <li>A token removed because its liquidity collapsed is <b>not listed again for 30 days</b>.</li>
+        <li>Each scan adds the strongest passing tokens to the live list, <b>at most 5 new picks per chain per day</b> over all scans, with <b>no minimum</b>. A pick already on the list stays confirmed as long as it passes the checks.</li>
         <li>Every scanned token's signals are recorded with its price, so we can check over time which signals really came before the biggest gains, and adjust the weights.</li>
       </ul>
     </div>
@@ -490,7 +493,8 @@ pre .o{color:#F4A95E}
     <div class="stage">
       <span class="eyebrow">Getting better over time</span>
       <h2>We learn from every pick</h2>
-      <p>Every pick is tracked in public, and we review the results. When a pick goes wrong, we find out why and tighten the rules for every future pick. For example, after one Ethereum pick was sold off by a single wallet that held most of its supply, we added the holder and liquidity-lock checks in Step 3 to both chains. Changes are made by people reviewing the record, not by a model that changes itself.</p>
+      <p>Every pick is tracked in public, and we review the results. When a pick goes wrong, we find out why and tighten the rules for every future pick. For example, after one Ethereum pick was sold off by a single wallet that held most of its supply, we added the holder and liquidity-lock checks in Step 3 to both chains.</p>
+      <p>In early December we reviewed every losing pick of the first week. Most had already jumped 30% or more from their daily low when they were listed; two came from the same creator wallet; and two came back on the list after their liquidity had collapsed. We added three rules in Step 5: the run-up limit, one pick per creator wallet, and no relisting for 30 days after a liquidity collapse. We also dropped any daily target: fewer, better-checked picks matter more than a full list. Changes are made by people reviewing the record, not by a model that changes itself.</p>
     </div>
 
     <div class="stage">

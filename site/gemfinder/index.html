@@ -565,7 +565,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
     }
     if (!parts.length) return;
     const box = document.getElementById('gem-screened');
-    box.innerHTML = '<strong>We do the screening for you.</strong> Every hour we collect new and heavily traded pools on Ethereum and Solana, and every 6 hours we run each young token through the same strict checks. ' + parts.join('. ') + '. Only the few that pass every check make the list: up to 5 per chain, so up to 10 picks a day, updated daily.' +
+    box.innerHTML = '<strong>We do the screening for you.</strong> Every hour we collect new and heavily traded pools on Ethereum and Solana, and every 6 hours we run each young token through the same strict checks. ' + parts.join('. ') + '. Only tokens that pass every check make the list. There is no daily quota: some days nothing passes, and that is a normal result.' +
       (sources.size ? ' Sources: ' + [...sources].map(x => x.replace(/[<>&]/g, '')).join(', ') + '.' : '') +
       ' <a href="/gemfinder/how-we-select/">How we select our gems</a>';
     box.hidden = false;
