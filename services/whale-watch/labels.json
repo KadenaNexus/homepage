@@ -290,22 +290,22 @@
    "closesOn": "2026-12-22"
   },
   "k:bfcfdd740857ab6be8d6acce80f9fef6c0ad99e46c9b6e2dc24e0fe2850bede9": {
-   "name": "OKX",
+   "name": "Binance",
    "type": "exchange",
    "confidence": "likely",
    "role": "hot wallet (chain 2)",
-   "source": "OKX (likely), relabelled from Binance on Oct 24, 2026. Decisive check: customer payouts from the hot wallet k:bfcfdd…bede9 ran straight through Binance's KDA withdrawal deadline (Jan 12, 2026: 35 that day, 102 on Jan 14) and stopped at OKX's (Jan 22, 2026: 23 on Jan 21, 10 on Jan 22, 1 on Jan 23). The June 2022 pause used earlier was a network-wide upgrade that every exchange paused for, so it cannot tell exchanges apart. The Kadena developers' list named this wallet Binance; that looks like a mix-up. Earlier evidence: Listed in the exchange-wallet list shared by Kadena community developers (Oct 2026). Checked on chain: at Binance's June 2022 KDA upgrade (suspension announced for about 23:00 UTC June 15, 2022) this wallet, sending about 100 tx a day, stopped at 22:48 UTC and resumed at 06:59 UTC June 16; its only pause over 3 hours that week. Paid withdrawals to 1,705 wallets Nov 2025 to Jan 2026 after Binance delisted KDA. Earlier labelled OKX (likely) here; that was wrong. Marked likely on Oct 21, 2026: no deposit address or withdrawal issued by the exchange ties this wallet to it yet.",
+   "source": "Binance (likely), relabelled from OKX on Dec 5, 2026. On May 15, 2026 the hot wallet k:bfcfdd…bede9 sent 36,934,893 KDA to the Gate deposit address k:9b067c…b320. The Binance OTC deal locker, opened Jun 19, 2026, holds a principal of 36,723,000 KDA, within 0.6% of that amount, and the Kadena community developer who arranged the deal names Binance as the seller and as the owner of that deposit. This also agrees with the Kadena developers' exchange-wallet list (Oct 2026), which named these wallets Binance. Evidence against, kept on record: customer payouts from the hot wallet continued after Binance's announced withdrawal deadline (Jan 12, 2026: 35 that day, 102 on Jan 14) and stopped on Jan 22 to 23, 2026, the day OKX closed withdrawals; that timing was the reason for the OKX label of Oct 24, 2026. Likely only: no deposit address or withdrawal issued by the exchange ties these wallets to it yet. Paid withdrawals to 1,705 wallets Nov 2025 to Jan 2026.",
    "status": "delisted",
-   "statusSource": "OKX halted KDA deposits in Oct 2025, stopped spot trading Oct 26, 2025 and closed withdrawals Jan 22, 2026 (Decrypt, Oct 22, 2025)."
+   "statusSource": "Binance ended KDA spot trading on Nov 12, 2025, stopped crediting deposits on Nov 13, 2025 and set Jan 12, 2026 as its withdrawal deadline (Binance delisting announcement, Oct 2025)."
   },
   "k:576b785aefc55c122cdf682c2654a2fcda3df368c8fc50c73dcd6eb49b63f666": {
-   "name": "OKX",
+   "name": "Binance",
    "type": "exchange",
    "confidence": "likely",
    "role": "deposit sweep wallet",
-   "source": "OKX (likely), relabelled from Binance on Oct 24, 2026. Decisive check: customer payouts from the hot wallet k:bfcfdd…bede9 ran straight through Binance's KDA withdrawal deadline (Jan 12, 2026: 35 that day, 102 on Jan 14) and stopped at OKX's (Jan 22, 2026: 23 on Jan 21, 10 on Jan 22, 1 on Jan 23). The June 2022 pause used earlier was a network-wide upgrade that every exchange paused for, so it cannot tell exchanges apart. The Kadena developers' list named this wallet Binance; that looks like a mix-up. This wallet collects customer deposit addresses twice a day (about 00:04 and 12:04 UTC) and forwards to the hot wallet; in Oct 2026 the deposits are mining-pool payouts still sent to old deposit addresses. Earlier evidence: Sole funder of the Binance hot wallet k:bfcfdd…bede9 (48.7M KDA in 1,204 transfers).",
+   "source": "Binance (likely), relabelled from OKX on Dec 5, 2026. On May 15, 2026 the hot wallet k:bfcfdd…bede9 sent 36,934,893 KDA to the Gate deposit address k:9b067c…b320. The Binance OTC deal locker, opened Jun 19, 2026, holds a principal of 36,723,000 KDA, within 0.6% of that amount, and the Kadena community developer who arranged the deal names Binance as the seller and as the owner of that deposit. This also agrees with the Kadena developers' exchange-wallet list (Oct 2026), which named these wallets Binance. Evidence against, kept on record: customer payouts from the hot wallet continued after Binance's announced withdrawal deadline (Jan 12, 2026: 35 that day, 102 on Jan 14) and stopped on Jan 22 to 23, 2026, the day OKX closed withdrawals; that timing was the reason for the OKX label of Oct 24, 2026. Likely only: no deposit address or withdrawal issued by the exchange ties these wallets to it yet. This wallet collects customer deposit addresses twice a day (about 00:04 and 12:04 UTC) and forwards to the hot wallet; it is the sole funder of k:bfcfdd…bede9 (48.7M KDA in 1,204 transfers).",
    "status": "delisted",
-   "statusSource": "OKX halted KDA deposits in Oct 2025, stopped spot trading Oct 26, 2025 and closed withdrawals Jan 22, 2026 (Decrypt, Oct 22, 2025)."
+   "statusSource": "Binance ended KDA spot trading on Nov 12, 2025, stopped crediting deposits on Nov 13, 2025 and set Jan 12, 2026 as its withdrawal deadline (Binance delisting announcement, Oct 2025)."
   },
   "k:9b067c38335f6a066bf4343f7be035d444274a48e1a794270b000c3aa37db320": {
    "name": "Gate",
@@ -315,13 +315,13 @@
    "source": "A deposit address at Gate: on May 15, 2026 it forwarded a 1,000 KDA test deposit to the confirmed Gate hot wallet k:0d584a…2fb0. Later that day it received 36.93M KDA in four transfers from another exchange's wallet (k:bfcfdd…ede9), which has stayed here since. The KDA belongs to whoever made the deposit, held at Gate. Gate has not confirmed this address itself."
   },
   "k:fff462ff0ac6562bfa8fe861c59bbe15499618a0890190ea566f9da8c80fce60": {
-   "name": "OKX",
+   "name": "Binance",
    "type": "exchange",
    "confidence": "likely",
    "role": "former hot wallet",
-   "source": "Listed in the exchange-wallet list shared by Kadena community developers (Oct 2026). Active Dec 2021 to May 2025; empty since.",
+   "source": "Binance (likely), relabelled from OKX on Dec 5, 2026. On May 15, 2026 the hot wallet k:bfcfdd…bede9 sent 36,934,893 KDA to the Gate deposit address k:9b067c…b320. The Binance OTC deal locker, opened Jun 19, 2026, holds a principal of 36,723,000 KDA, within 0.6% of that amount, and the Kadena community developer who arranged the deal names Binance as the seller and as the owner of that deposit. This also agrees with the Kadena developers' exchange-wallet list (Oct 2026), which named these wallets Binance. Evidence against, kept on record: customer payouts from the hot wallet continued after Binance's announced withdrawal deadline (Jan 12, 2026: 35 that day, 102 on Jan 14) and stopped on Jan 22 to 23, 2026, the day OKX closed withdrawals; that timing was the reason for the OKX label of Oct 24, 2026. Likely only: no deposit address or withdrawal issued by the exchange ties these wallets to it yet. Listed with the two wallets above in the developers' list. Active Dec 2021 to May 2025; empty since.",
    "status": "delisted",
-   "statusSource": "OKX halted KDA deposits in Oct 2025, stopped spot trading Oct 26, 2025 and closed withdrawals Jan 22, 2026 (Decrypt, Oct 22, 2025)."
+   "statusSource": "Binance ended KDA spot trading on Nov 12, 2025, stopped crediting deposits on Nov 13, 2025 and set Jan 12, 2026 as its withdrawal deadline (Binance delisting announcement, Oct 2025)."
   },
   "k:620203468aab890d81ca84a7d565e2f19becf210ac7f0b869eec3f093b7a1e14": {
    "name": "KuCoin",

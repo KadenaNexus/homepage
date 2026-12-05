@@ -232,7 +232,7 @@ test('names carry delisted / closed and likely tags', () => {
   const labels = JSON.parse(fs.readFileSync(new URL('../labels.json', import.meta.url), 'utf8')).accounts;
   const ex = Object.values(labels).filter((l) => l.type === 'exchange');
   assert.deepEqual([...new Set(ex.filter((l) => l.confidence === 'confirmed').map((l) => l.name))].sort(), ['CoinEx', 'Gate']);
-  for (const n of ['Binance.US', 'KuCoin', 'OKX', 'Bybit', 'Coinmetro']) assert.ok(ex.filter((l) => l.name === n).every((l) => l.status === 'delisted'), n);
+  for (const n of ['Binance.US', 'KuCoin', 'Binance', 'Bybit', 'Coinmetro']) assert.ok(ex.filter((l) => l.name === n).every((l) => l.status === 'delisted'), n);
   for (const n of ['CoinEx', 'TradeOgre']) assert.ok(ex.filter((l) => l.name === n).every((l) => l.status === 'closed'), n);
 });
 
@@ -299,8 +299,8 @@ test('summaries name Gate and group every other exchange', () => {
   const weekly = F.weeklyPost({ from: '2026-10-18', to: '2026-10-24', moves: 0, flowIn: 140672, flowOut: 1782, exchanges: ex });
   assert.match(weekly, /🏦 Exchanges, this week\nGate: 140K KDA deposited\nOther exchanges: 1K KDA withdrawn\nNet: 139K more KDA deposited than withdrawn$/);
   const L = JSON.parse(fs.readFileSync(new URL('../labels.json', import.meta.url), 'utf8')).accounts;
-  assert.equal(L['k:bfcfdd740857ab6be8d6acce80f9fef6c0ad99e46c9b6e2dc24e0fe2850bede9'].name, 'OKX');
-  assert.ok(!Object.values(L).some((l) => l.name === 'Binance'), 'no wallet is labelled Binance any more');
+  assert.equal(L['k:bfcfdd740857ab6be8d6acce80f9fef6c0ad99e46c9b6e2dc24e0fe2850bede9'].name, 'Binance');
+  assert.ok(!Object.values(L).some((l) => l.name === 'OKX'), 'no wallet is labelled OKX any more');
   const mexc = { name: 'MEXC', type: 'exchange', confidence: 'likely', status: 'withdrawals only' };
   const MX = 'k:' + '6'.repeat(64), U = 'k:' + '7'.repeat(64);
   const t = F.movePost({ chain: 2, toChain: 2, requestKey: 'vWiX6xDWQ7EMcM0YbgKRO1tBXEDRVnNneJkfUXkQ20g', amount: 150000, from: MX, to: U }, { labelOf: (a) => (a === MX ? mexc : null), price: 0.0106, thresholds: { big: 5e5, huge: 1e6 } });
