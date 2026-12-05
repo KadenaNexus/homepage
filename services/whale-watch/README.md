@@ -35,7 +35,7 @@ Dry mode (the default) writes every post to `posts.jsonl` (on Actions: kadena.ws
 
 **Closing exchanges.** A label can carry `closesOn` (the day withdrawals stop). Until then the watcher reads the KDA left in that exchange's labelled wallets every hour; the daily summary adds "⏳ CoinEx closes Dec 22: 3.24M KDA still remaining on the exchange", and the page shows it under Exchange flows.
 
-The wallets first listed as Binance (hot k:bfcfdd…bede9, sweep k:576b78…f666, storage k:9b067c…d320 with 36.9M) were relabelled OKX on Oct 24, 2026: their customer payouts ran through Binance's withdrawal deadline (Jan 12, 2026) and stopped at OKX's (Jan 22, 2026).
+The wallets first listed as Binance (hot k:bfcfdd…bede9, sweep k:576b78…f666, storage k:9b067c…d320 with 36.9M) were relabelled OKX on Oct 24, 2026: their customer payouts ran through Binance's withdrawal deadline (Jan 12, 2026) and stopped at OKX's (Jan 22, 2026). On Dec 5, 2026 the hot and sweep wallets and the former hot wallet k:fff462…ce60 went back to Binance (likely): the 36.9M KDA that the hot wallet sent to the Gate deposit address k:9b067c on May 15, 2026 matches the Binance OTC deal locker (36.72M KDA, Jun 19, 2026), and the developer who arranged that deal names Binance. The payout timing above is kept in the label source as evidence against.
 
 Wallets are never labelled from behaviour alone, and private individuals are never named.
 
