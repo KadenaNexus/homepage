@@ -295,14 +295,17 @@ footer a:hover{color:var(--sand)}
  "@graph": [
   {"@type": "Organization", "@id": "https://kadena.ws/#org", "name": "Kadena Nexus", "url": "https://kadena.ws/", "logo": "https://kadena.ws/logo-kadena-nexus.png",
     "sameAs": ["https://x.com/KadenaNexus", "https://t.me/KadenaNexus", "https://github.com/KadenaNexus"]},
-  {"@type": "CollectionPage", "name": "Nexus Research", "url": "https://kadena.ws/research/", "inLanguage": "en", "dateModified": "2026-11-15",
+  {"@type": "CollectionPage", "name": "Nexus Research", "url": "https://kadena.ws/research/", "inLanguage": "en", "dateModified": "2026-12-06",
     "description": "Nexus Research is the home for Kadena Nexus experiments and findings: mainnet benchmarks, Chainweb scaling, security and network economics, each with its method, limits and data you can check on chain.",
     "publisher": {"@id": "https://kadena.ws/#org"},
     "mainEntity": {"@type": "ItemList", "itemListElement": [
       {"@type": "ListItem", "position": 1, "url": "https://kadena.ws/tps/", "name": "NR-001: Kadena mainnet stress test, from 5 to 1,000 TPS"},
-      {"@type": "ListItem", "position": 2, "url": "https://kadena.ws/reports/", "name": "Kadena network reports"},
-      {"@type": "ListItem", "position": 3, "url": "https://kadena.ws/tokenomics/", "name": "KDA tokenomics, read from mainnet"},
-      {"@type": "ListItem", "position": 4, "url": "https://quantum.kadena.ws/", "name": "Quantum-Safe Kadena progress tracker"}
+      {"@type": "ListItem", "position": 2, "url": "https://quantumvault.kadena.ws/technical/", "name": "NR-011: Kadena Quantum Vault, hash-based one-time signatures checked in Pact"},
+      {"@type": "ListItem", "position": 3, "url": "https://kadena.ws/agentpay/", "name": "NR-007: Kadena AgentPay AI, agent payments in KDA over x402"},
+      {"@type": "ListItem", "position": 4, "url": "https://quantumvault.kadena.ws/", "name": "Kadena Quantum Vault devnet demo"},
+      {"@type": "ListItem", "position": 5, "url": "https://kadena.ws/reports/", "name": "Kadena network reports"},
+      {"@type": "ListItem", "position": 6, "url": "https://kadena.ws/tokenomics/", "name": "KDA tokenomics, read from mainnet"},
+      {"@type": "ListItem", "position": 7, "url": "https://quantum.kadena.ws/", "name": "Quantum-Safe Kadena progress tracker"}
     ]}},
   {"@type": "BreadcrumbList", "itemListElement": [
       {"@type": "ListItem", "position": 1, "name": "Kadena Nexus", "item": "https://kadena.ws/"},
@@ -348,8 +351,8 @@ footer a:hover{color:var(--sand)}
             <p class="lede">Real-world experiments, reproducible benchmarks and independent research on Kadena.</p>
           </div>
           <nav class="areas" aria-label="Research areas">
-            <a href="#nr-007"><b>DeFi and applications</b><span>Agent payments, DEX liquidity, bridges and cross-chain transfers</span><i class="st plan">1 in progress · 1 planned</i></a>
-            <a href="https://quantum.kadena.ws/"><b>Security and privacy</b><span>Pact contract safety, wallet security and post-quantum research</span><i class="st live">Live tracker</i></a>
+            <a href="#nr-007"><b>DeFi and applications</b><span>Agent payments, DEX liquidity, bridges and cross-chain transfers</span><i class="st done">1 published · 1 planned</i></a>
+            <a href="#nr-011"><b>Security and privacy</b><span>Kadena Quantum Vault, Pact contract safety, wallet security and post-quantum research</span><i class="st done">1 published · live tracker</i></a>
             <a href="#nr-001"><b>Chainweb and scaling</b><span>Block capacity, propagation and adding chains</span><i class="st done">1 published · 3 planned</i></a>
             <a href="#nr-005"><b>Mining and network economics</b><span>Mining distribution, fees, token supply and incentives</span><i class="st plan">1 planned · live data</i></a>
           </nav>
@@ -365,12 +368,18 @@ footer a:hover{color:var(--sand)}
 
   <section aria-labelledby="featured">
     <div class="wrap">
-      <div class="h-row"><h2 id="featured">Featured study</h2><span class="pill date">November 2026</span></div>
+      <div class="h-row"><h2 id="featured">Featured studies</h2><span class="pill date">November – December 2026</span></div>
       <a class="feature" href="/tps/">
         <span class="id"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7 13.5l3-3 2.5 2.5L17 8.5"/></svg>Network performance / NR-001</span>
         <h3>Kadena mainnet stress test: from 5 to 1,000 TPS</h3>
         <p>Six measured test runs across 20 Chainweb chains. Full-block capacity, block times, orphaned blocks and how the network recovered.</p>
         <span class="foot"><span class="pill done">Completed</span><span class="more">Read study ↗</span></span>
+      </a>
+      <a class="feature" href="https://quantumvault.kadena.ws/technical/">
+        <span class="id"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg>Security and privacy / NR-011</span>
+        <h3>Kadena Quantum Vault: a quantum-resistant KDA vault with no hard fork</h3>
+        <p>A locked Pact contract that releases KDA only with a Winternitz one-time signature (Blake2b-256), checked inside the contract. On the Nexus devnet, 33 of 33 checks passed, withdrawals used 11,267 to 13,516 gas, and a signature is 2,144 bytes. Test network results; a mainnet pilot is next, pending review.</p>
+        <span class="foot"><span class="pill done">Devnet results</span><span class="more">Read the technical note ↗</span></span>
       </a>
     </div>
   </section>
@@ -380,15 +389,8 @@ footer a:hover{color:var(--sand)}
       <h2 id="published">Published studies</h2>
       <ol class="ledger">
         <li id="nr-001"><span class="id">NR-001</span><div><h3><a href="/tps/">Kadena mainnet throughput and saturation study</a></h3><p>How many transactions per second Kadena processes today, tested from 5 to 1,000 TPS, and where the limit comes from.</p><p class="meta">Benchmarks and experiments · November 14, 2026 · Mainnet</p><p class="links"><a href="/tps/">Read study</a><a href="/tps/#check">View data</a></p></div><span class="pill done">Completed</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <section aria-labelledby="progress">
-    <div class="wrap">
-      <h2 id="progress">Research in progress</h2>
-      <ol class="ledger">
-        <li id="nr-007"><span class="id">NR-007</span><div><h3><a href="/agentpay/">Kadena AgentPay AI: agent payments in KDA over x402</a></h3><p>Whether an AI agent can buy data and compute in KDA over x402, the open standard for payments over HTTP, with the owner's spending limits enforced by a Pact contract. First results on the <a href="/research/devnet/">Nexus devnet</a>: a 0.01 KDA purchase was paid and delivered in 18.1 seconds using 532 gas, and payments above the owner's limit or to a seller the owner had not approved were refused by the chain. These are test network results, not mainnet activity.</p><p class="meta">DeFi and applications · First devnet results November 17, 2026 · Private network</p><p class="links"><a href="/agentpay/">About AgentPay AI</a><a href="/agentpay/#results">Devnet results</a></p></div><span class="pill prio">Priority</span></li>
+        <li id="nr-011"><span class="id">NR-011</span><div><h3><a href="https://quantumvault.kadena.ws/technical/">Kadena Quantum Vault: hash-based one-time signatures checked in Pact</a></h3><p>Whether KDA can be protected from a future quantum computer today, with no hard fork: a locked Pact contract that releases funds only with a Winternitz one-time signature (w = 16, 67 chains, Blake2b-256), where each withdrawal names the next key. On the <a href="/research/devnet/">Nexus devnet</a>: 33 of 33 checks passed, withdrawals used 11,267 to 13,516 gas, a signature is 2,144 bytes and a browser withdrawal was 4,443 bytes; an over-limit withdrawal failed and left the vault unchanged. Test network results, not mainnet activity; outside review comes before a mainnet pilot.</p><p class="meta">Security and privacy · December 6, 2026 · Private network</p><p class="links"><a href="https://quantumvault.kadena.ws/technical/">Read study</a><a href="https://quantumvault.kadena.ws/">Try the devnet demo</a><a href="https://github.com/KadenaNexus/quantum-vault">Code</a></p></div><span class="pill done">Devnet results</span></li>
+        <li id="nr-007"><span class="id">NR-007</span><div><h3><a href="/agentpay/">Kadena AgentPay AI: agent payments in KDA over x402</a></h3><p>Whether an AI agent can buy data and compute in KDA over x402, the open standard for payments over HTTP, with the owner's spending limits enforced by a Pact contract. First results on the <a href="/research/devnet/">Nexus devnet</a>: a 0.01 KDA purchase was paid and delivered in 18.1 seconds using 532 gas, and payments above the owner's limit or to a seller the owner had not approved were refused by the chain. These are test network results, not mainnet activity.</p><p class="meta">DeFi and applications · First devnet results November 17, 2026 · Private network</p><p class="links"><a href="/agentpay/">About AgentPay AI</a><a href="/agentpay/#results">Devnet results</a></p></div><span class="pill done">Devnet results</span></li>
       </ol>
     </div>
   </section>
