@@ -353,7 +353,7 @@ footer a:hover{color:var(--sand)}
           <nav class="areas" aria-label="Research areas">
             <a href="#nr-007"><b>DeFi and applications</b><span>Agent payments, DEX liquidity, bridges and cross-chain transfers</span><i class="st done">1 published · 1 planned</i></a>
             <a href="#nr-011"><b>Security and privacy</b><span>Kadena Quantum Vault, Pact contract safety, wallet security and post-quantum research</span><i class="st done">1 published · live tracker</i></a>
-            <a href="#nr-001"><b>Chainweb and scaling</b><span>Block capacity, propagation and adding chains</span><i class="st done">1 published · 3 planned</i></a>
+            <a href="#nr-012"><b>Chainweb and scaling</b><span>Chainweb Revolution, block capacity, propagation and adding chains</span><i class="st done">1 published · 5 planned</i></a>
             <a href="#nr-005"><b>Mining and network economics</b><span>Mining distribution, fees, token supply and incentives</span><i class="st plan">1 planned · live data</i></a>
           </nav>
         </div>
@@ -398,10 +398,13 @@ footer a:hover{color:var(--sand)}
   <section aria-labelledby="planned">
     <div class="wrap">
       <h2 id="planned">Planned research</h2>
+      <p class="sub">KDA Community Edition has announced <a href="https://medium.com/@communitykadena/chainweb-revolution-end-game-for-kadena-road-to-the-future-24449c280591">Chainweb Revolution</a>, a rewrite of the node software that separates consensus from execution, so a node can run some chains instead of all of them. A compatible public release is planned first. Our planned studies now measure the network before and after that release.</p>
       <ul class="plan-list">
-        <li id="nr-002"><span class="id">NR-002</span><span class="pt"><b>Block gas limit scaling</b> – whether a higher block gas limit lifts sustained throughput, tested first on the <a href="/research/devnet/">Nexus devnet</a>. <em class="env">Private network</em></span></li>
-        <li id="nr-003"><span class="id">NR-003</span><span class="pt"><b>Chainweb horizontal scaling</b> – modeling 20, 40, 60 and 100-chain configurations. <em class="env">Modeling</em></span></li>
-        <li id="nr-004"><span class="id">NR-004</span><span class="pt"><b>Block propagation and confirmation latency</b> – how load affects block intervals, orphaned blocks and confirmation times. <em class="env">Mainnet</em></span></li>
+        <li id="nr-012"><span class="id">NR-012</span><span class="pt"><b>Chainweb Revolution node benchmark</b> – CPU, memory, disk and sync time for the Revolution build against Chainweb 3.2.1, running all 20 chains and running a subset, on the same Kadena Nexus node hardware. <em class="env">Mainnet node</em></span></li>
+        <li id="nr-013"><span class="id">NR-013</span><span class="pt"><b>Kadena Nexus contracts on Revolution</b> – whether our live Pact contracts (AgentPay AI, Receipt Proof, Kadena Garden mining and the Quantum Vault) behave the same on the Revolution build, tested on the <a href="/research/devnet/">Nexus devnet</a> before the network switches. <em class="env">Private network</em></span></li>
+        <li id="nr-003"><span class="id">NR-003</span><span class="pt"><b>Adding chains after Revolution</b> – once nodes can run a subset of chains, what 40, 60 and 100 chains would cost each node, and what it means for how many nodes check each chain's execution. <em class="env">Modeling</em></span></li>
+        <li id="nr-002"><span class="id">NR-002</span><span class="pt"><b>Block gas limit scaling</b> – whether a higher block gas limit lifts sustained throughput, tested on the <a href="/research/devnet/">Nexus devnet</a> on the current node software and again on the Revolution build. <em class="env">Private network</em></span></li>
+        <li id="nr-004"><span class="id">NR-004</span><span class="pt"><b>Block propagation and confirmation latency</b> – how load affects block intervals, orphaned blocks and confirmation times, measured before and after the network moves to Revolution. <em class="env">Mainnet</em></span></li>
         <li id="nr-005"><span class="id">NR-005</span><span class="pt"><b>Mining distribution on Chainweb</b> – how hashrate is spread across pools and solo miners, from public block data. <em class="env">Mainnet</em></span></li>
         <li id="nr-006"><span class="id">NR-006</span><span class="pt"><b>Cross-chain transfer reliability</b> – over 30 days of mainnet transfers, how many are still incomplete after 10 minutes, one hour and 24 hours, and why. <em class="env">Mainnet</em></span></li>
       </ul>
