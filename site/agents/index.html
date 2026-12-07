@@ -259,6 +259,8 @@ pre .o{color:#F4A95E}
 .recent li span:first-child{color:var(--sand);font-weight:600}
 .listed{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;width:100%;padding-top:1rem;border-top:1px solid var(--line)}
 .listed span{color:var(--sand);font-weight:600}
+.listed .badge{display:inline-flex;align-items:center}
+.listed .badge img{height:28px;width:auto;display:block}
 @media (prefers-reduced-motion:reduce){.rp-card,.rp-chip,.rp-blk,.rp-bar i,.rp-badge,.rp-conf{transition:none}}
 @media (max-width:980px){.rp-flow,.rp-conf,.live .grid2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.rp-stage{padding-inline:1.1rem}}
@@ -653,7 +655,7 @@ pre .o{color:#F4A95E}
           <a href="https://agentpay.kadena.ws/v1/usage">Usage counts</a>
           <a href="https://agentpay.kadena.ws/v1/sample/early-warnings">A free sample</a>
         </div>
-        <p class="sub" style="font-size:.95rem">Also listed where agents look for tools: Agentic Market, x402scan and PayAPI Market (links at the foot of this page).</p>
+        <p class="sub" style="font-size:.95rem">Also listed where agents look for tools: Agentic Market, x402scan, PayAPI Market and x402-list, which checks our tools around the clock and publishes their uptime (links at the foot of this page).</p>
       </div>
       <pre aria-label="Example exchange"><span class="c"># 1. ask</span>
 GET https://agentpay.kadena.ws/v1/early-warnings/base
@@ -780,7 +782,7 @@ console.log(res.status, await res.json());</pre>
       <a href="/partnership/">Partnership</a>
       <a href="/privacy-policy">Privacy policy</a>
     </nav>
-    <p class="listed"><span>Our tools are also listed on</span><a href="https://agentic.market/">Agentic Market</a><a href="https://www.x402scan.com/">x402scan</a><a href="https://payapi.market/api/kadena-nexus">PayAPI Market</a></p>
+    <p class="listed"><span>Our tools are also listed on</span><a href="https://agentic.market/">Agentic Market</a><a href="https://www.x402scan.com/">x402scan</a><a href="https://payapi.market/api/kadena-nexus">PayAPI Market</a><a href="https://x402-list.com/services/kadena-nexus">x402-list</a><a class="badge" href="https://x402-list.com/services/kadena-nexus?utm_source=badge&amp;utm_medium=referral&amp;utm_campaign=embed" title="Live status and uptime, checked by x402-list"><img src="https://x402-list.com/badge/kadena-nexus.svg" alt="Kadena Nexus listed on x402-list, live status" height="28" loading="lazy"></a></p>
   </div>
 </footer>
 <script>
