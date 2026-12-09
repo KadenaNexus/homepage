@@ -467,7 +467,7 @@ pre .o{color:#F4A95E}
           <b>trading activity</b> against the pool's size (15, with no credit for extreme volume that points to bots),
           <b>room to grow</b>, favoring smaller tokens (15), and <b>liquidity depth</b> against value (10).</li>
         <li>A token already up more than 100% in a day is not added that day: buying after a spike usually means buying the top.</li>
-        <li>A token whose price is <b>30% or more above its lowest price of the last 24 hours</b> is not listed that day, and neither is one whose 24-hour price range cannot be read. In our first week, 12 of the 13 picks listed after such a run-up lost money.</li>
+        <li>A token whose price is <b>30% or more above its lowest price of the last 24 hours</b> is not listed that day, and neither is one whose 24-hour price range cannot be read. Tokens that have just jumped tend to fall back soon after.</li>
         <li>On Solana, <b>one pick per creator wallet in 30 days</b>. A wallet that launches token after token is a warning sign.</li>
         <li>A token removed because its liquidity collapsed is <b>not listed again for 30 days</b>.</li>
         <li>Each scan adds the strongest passing tokens to the live list, <b>at most 5 new picks per chain per day</b> over all scans, with <b>no minimum</b>. A pick already on the list stays confirmed as long as it passes the checks.</li>
@@ -485,16 +485,17 @@ pre .o{color:#F4A95E}
         <li>A token not confirmed on <b>3 days in a row</b> is removed.</li>
         <li><b>New picks get a 7-day trial</b>, marked "New". After it, best result first, each one joins the <b>Top 20</b> if there is room, or takes the place of the weakest Top 20 pick if it did better since listing. Otherwise it leaves the list.</li>
         <li>Each chain keeps <b>at most 20 proven picks</b>, best result first. A Top 20 pick that stays <b>below its listing price every day for 3 weeks</b> is dropped.</li>
-        <li>A pick that leaves for its results cannot come back for 30 days, and like every pick it stays in the track record with the reason.</li>
-        <li>A token stays on the list for up to <b>90 days</b>. Its price is recorded for <b>180 days</b> after listing, even after it is removed, so the <a href="/gemfinder/#record">track record</a> shows every pick, winners and losers.</li>
+        <li>A pick that leaves for its results cannot come back for 30 days. Every pick that leaves is shown in the report for 3 days with the reason.</li>
+        <li>A token stays on the list for up to <b>90 days</b>. Its price is recorded for <b>180 days</b> after listing, even after it is removed, so we can review how the rules work.</li>
       </ul>
     </div>
 
     <div class="stage">
       <span class="eyebrow">Getting better over time</span>
       <h2>We learn from every pick</h2>
-      <p>Every pick is tracked in public, and we review the results. When a pick goes wrong, we find out why and tighten the rules for every future pick. For example, after one Ethereum pick was sold off by a single wallet that held most of its supply, we added the holder and liquidity-lock checks in Step 3 to both chains.</p>
+      <p>We record every pick and review how the rules work. When a pick goes wrong, we find out why and tighten the rules for every future pick. For example, after one Ethereum pick was sold off by a single wallet that held most of its supply, we added the holder and liquidity-lock checks in Step 3 to both chains.</p>
       <p>In early December we reviewed every losing pick of the first week. Most had already jumped 30% or more from their daily low when they were listed; two came from the same creator wallet; and two came back on the list after their liquidity had collapsed. We added three rules in Step 5: the run-up limit, one pick per creator wallet, and no relisting for 30 days after a liquidity collapse. We also dropped any daily target: fewer, better-checked picks matter more than a full list. Changes are made by people reviewing the record, not by a model that changes itself.</p>
+      <p>In December 2026 the list started again, empty, under the rules on this page. It grows only as tokens pass them and shrinks as the removal rules apply. We do not publish results.</p>
     </div>
 
     <div class="stage">
@@ -505,7 +506,7 @@ pre .o{color:#F4A95E}
         <li>The token's own age: we see when its pool was created, not when the token was made.</li>
         <li>The creator's past tokens, and whether trading is real or mostly wash trading.</li>
       </ul>
-      <p>Passing the screen is not proof that a token is free of risk. GemFinder is research, not a recommendation or a prediction, and no returns are promised. Past results do not predict future results.</p>
+      <p>Passing the screen is not proof that a token is free of risk. GemFinder is research, not a recommendation or a prediction, and no returns are promised.</p>
       <a class="back" href="/gemfinder/">&larr; Back to GemFinder</a>
     </div>
 

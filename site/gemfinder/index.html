@@ -5,11 +5,11 @@
 <script>if(location.hostname==="www.kadena.ws")location.replace("https://kadena.ws"+location.pathname+location.search+location.hash)</script>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GemFinder: potential gems with a public track record | Kadena Nexus</title>
-<meta name="description" content="GemFinder by Kadena Nexus: a research report, updated every 6 hours, on young Ethereum and Solana tokens that passed an automated screen, with a public track record of every pick, winners and losers. Paid per report over x402.">
+<title>GemFinder: on-chain token research for AI agents | Kadena Nexus</title>
+<meta name="description" content="GemFinder by Kadena Nexus: a research report, updated every 6 hours, on young Ethereum and Solana tokens that passed an automated screen, with every selection and removal rule published. Paid per report over x402.">
 <link rel="canonical" href="https://kadena.ws/gemfinder/">
-<meta property="og:title" content="GemFinder: potential gems with a public track record">
-<meta property="og:description" content="GemFinder by Kadena Nexus: a research report, updated every 6 hours, on young Ethereum and Solana tokens that passed an automated screen, with a public track record of every pick, winners and losers. Paid per report over x402.">
+<meta property="og:title" content="GemFinder: on-chain token research for AI agents">
+<meta property="og:description" content="GemFinder by Kadena Nexus: a research report, updated every 6 hours, on young Ethereum and Solana tokens that passed an automated screen, with every selection and removal rule published. Paid per report over x402.">
 <meta property="og:url" content="https://kadena.ws/gemfinder/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kadena.ws/og/og-home.jpg">
@@ -347,7 +347,7 @@ pre .o{color:#F4A95E}
 @media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.tr{padding-inline:1.1rem}.tr-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.tr-sum b{font-size:1.05rem}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"GemFinder: potential gems with a public track record","url":"https://kadena.ws/gemfinder/","description":"A research report, updated every 6 hours, on young Ethereum and Solana tokens that passed an automated screen, with a public track record of every pick. Research, not a recommendation.","publisher":{"@type":"Organization","name":"Kadena Nexus","url":"https://kadena.ws/"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"GemFinder: on-chain token research for AI agents","url":"https://kadena.ws/gemfinder/","description":"A research report, updated every 6 hours, on young Ethereum and Solana tokens that passed an automated screen, with every selection and removal rule published. Research, not a recommendation.","publisher":{"@type":"Organization","name":"Kadena Nexus","url":"https://kadena.ws/"}}
 </script>
 </head>
 <body>
@@ -377,10 +377,10 @@ pre .o{color:#F4A95E}
   <div class="wrap">
     <div>
       <div class="brand"><span class="gem-stage" aria-hidden="true"><span class="gem"><i class="c" style="--i:0"></i><i class="c" style="--i:1"></i><i class="c" style="--i:2"></i><i class="c" style="--i:3"></i><i class="c" style="--i:4"></i><i class="c" style="--i:5"></i><i class="c" style="--i:6"></i><i class="c" style="--i:7"></i><i class="t"></i><i class="p" style="--i:0"></i><i class="p" style="--i:1"></i><i class="p" style="--i:2"></i><i class="p" style="--i:3"></i><i class="p" style="--i:4"></i><i class="p" style="--i:5"></i><i class="p" style="--i:6"></i><i class="p" style="--i:7"></i></span></span><span class="brand-name">GemFinder</span></div>
-      <h1>Discover early. Verify the track record.</h1>
-      <p class="lede">On-chain token research for AI agents, updated every 6 hours, with transparent performance tracking and automated risk screening.</p>
+      <h1>Discover early. Know every rule.</h1>
+      <p class="lede">On-chain token research for AI agents, updated every 6 hours: automated risk screening, with every rule for joining and leaving the list published below.</p>
       <p class="screened" id="gem-screened" hidden></p>
-      <div class="chips"><span class="chip">Ethereum</span><span class="chip">Solana</span><span class="chip">Updated every 6 hours</span><span class="chip">Every pick on record</span></div>
+      <div class="chips"><span class="chip">Ethereum</span><span class="chip">Solana</span><span class="chip">Updated every 6 hours</span><span class="chip">Every rule published</span></div>
     </div>
     <aside class="offer" aria-label="Price">
       <div class="prices">
@@ -398,38 +398,6 @@ pre .o{color:#F4A95E}
   </div>
 </section>
 
-<section class="gf" id="record">
-  <div class="wrap">
-    <span class="eyebrow">Track record</span>
-    <h2>Every pick, winners and losers</h2>
-    <p class="sub">Names are hidden while a token is on the live list, which is what the paid report is for, and shown once it leaves. Read live from the service.</p>
-    <div class="tr" id="gem-record" aria-live="polite">
-      <div class="tr-tabs" role="tablist" aria-label="Chain">
-        <button type="button" role="tab" aria-selected="true" data-chain="ethereum">Ethereum</button>
-        <button type="button" role="tab" aria-selected="false" data-chain="solana">Solana</button>
-      </div>
-      <p class="tr-clock" id="gem-clock" hidden><i class="dot"></i><span id="gem-clock-text"></span></p>
-      <div class="tr-sum" id="gem-sum"></div>
-      <div class="weight" id="gem-weight" hidden>
-        <span class="weight-gem"><svg viewBox="0 0 100 86" aria-hidden="true"><polygon points="3,30 27,6 33,30" fill="#BEECFF"/><polygon points="27,6 50,6 33,30" fill="#96DAFA"/><polygon points="50,6 67,30 33,30" fill="#CDF2FF"/><polygon points="50,6 73,6 67,30" fill="#8CD2F6"/><polygon points="73,6 97,30 67,30" fill="#78C4F0"/><polygon points="3,30 33,30 50,84" fill="#3E9AD6"/><polygon points="33,30 67,30 50,84" fill="#2676C4"/><polygon points="67,30 97,30 50,84" fill="#18569F"/><path d="M27 6h46M3 30h94M33 30l17 54 17-54M27 6l6 24M73 6l-6 24M50 6l-17 24M50 6l17 24" stroke="#EAF9FF" stroke-opacity=".55" stroke-width="1.2" fill="none"/></svg><i class="spark s1"></i><i class="spark s2"></i></span>
-        <div class="weight-main">
-          <span class="weight-lbl">Equal-weight list result &middot; all picks together</span>
-          <span class="weight-num" id="gem-weight-num"></span>
-          <span class="weight-what" id="gem-weight-what"></span>
-        </div>
-        <p class="weight-top" id="gem-weight-top" hidden></p>
-        <p class="weight-fine">If the same amount had gone into every pick at its listing price, losers included; before fees and slippage. Past results do not predict future results. Research, not a recommendation.</p>
-      </div>
-      <div class="tr-scroll"><table>
-        <thead><tr><th scope="col">Pick</th><th scope="col">Listed</th><th scope="col">Days</th><th scope="col">Since listed</th><th scope="col">Best</th><th scope="col">Day 1</th><th scope="col">Day 3</th><th scope="col">Day 7</th><th scope="col">Day 30</th><th scope="col">Day 90</th><th scope="col">Day 180</th><th scope="col">Status</th></tr></thead>
-        <tbody id="gem-rows"><tr><td colspan="12">Loading the track record.</td></tr></tbody>
-      </table></div>
-      <button type="button" class="btn more" id="gem-more" hidden>Show older picks</button>
-      <p class="note">"Since listed" and "Best" are updated every hour<span id="gem-asof"></span>. Results on day 1, 3, 7, 30, 90 and 180 use one price a day, recorded for 180 days after listing, also after a token is removed, and compare it with the price when listed; a token with no market left counts as &minus;100%. "Best" is the highest of the daily and hourly prices, not the intraday high. Past results do not predict future results.</p>
-    </div>
-  </div>
-</section>
-
 <section id="how">
   <div class="wrap">
     <span class="eyebrow">The screen</span>
@@ -439,10 +407,11 @@ pre .o{color:#F4A95E}
       <article><h3>Who controls it?</h3><p>No owner power to mint, pause or block transfers, and no upgradeable contract. On both chains also: at least 300 holders, the largest holders (not counting pools, lockers and burned tokens) under 40% together and under 20% each, and at least 90% of the pool's liquidity locked or burned.</p></article>
       <article><h3>Is it early, with a real market?</h3><p>A pool between 1 and 30 days old, at least $25,000 of liquidity, and a fully diluted value between $50,000 and $25 million. Never tokens about gambling, adult content, alcohol or drugs. Among those that pass, holder growth, buying pressure, activity and room to grow decide the top 5 on each chain.</p></article>
     </div>
-    <p class="note"><strong>New picks and the Top 20.</strong> Each day's new picks are marked <span class="badge new">New</span> for their first 7 days. Then, best result first, each one joins the <span class="badge top">Top 20</span> if there is room, or takes the place of the weakest Top 20 pick if it did better since listing; otherwise it leaves the list. A Top 20 pick that stays below its listing price every day for 3 weeks is dropped. Each chain keeps at most 20 proven picks, best result first. Every pick that leaves stays in the track record with the reason.</p>
+    <p class="note"><strong>New picks and the Top 20.</strong> Each day's new picks are marked <span class="badge new">New</span> for their first 7 days. Then, best result first, each one joins the <span class="badge top">Top 20</span> if there is room, or takes the place of the weakest Top 20 pick if it did better since listing; otherwise it leaves the list. A Top 20 pick that stays below its listing price every day for 3 weeks is dropped. Each chain keeps at most 20 proven picks, best result first. A pick that leaves is shown in the report for 3 days with the reason.</p>
     <p class="note"><strong>How the list works.</strong> A token stays on the list for up to 90 days while it keeps passing re-checks every 6 hours, and is removed when it stops. A failed contract or holder check removes it at once, with the reason shown, and so does its price and pool value falling below half of their level when listed. The day's featured tokens are also re-checked every hour: if one fails, it is taken out of that day's report and the rest stays on sale.</p>
     <p class="note">"Watching" means a token passed with some checks not completed; the report names those checks. Today every pick on Ethereum and Solana is "watching". The screen does not check the team, the project or its future, and nothing it finds is proof that a token is free of risk.</p>
-    <p class="note"><strong>Getting better over time.</strong> Every pick is tracked in public and we review the results. When a pick goes wrong, we tighten the rules for every future pick: after one Ethereum pick was sold off by a single wallet holding most of its supply, we added the holder and liquidity-lock checks to both chains.</p>
+    <p class="note"><strong>A fresh start.</strong> In December 2026 the list started again, empty, under the rules on this page. It grows only as tokens pass, up to 5 new picks per chain a day, and shrinks as the removal rules apply. We do not publish results or promise returns.</p>
+    <p class="note"><strong>Getting better over time.</strong> We record every pick and review how the rules work. When a pick goes wrong, we tighten the rules for every future pick: after one Ethereum pick was sold off by a single wallet holding most of its supply, we added the holder and liquidity-lock checks to both chains.</p>
     <p style="margin-top:1.2rem"><a class="btn primary" href="/gemfinder/how-we-select/">How we select our gems: every rule, step by step</a></p>
   </div>
 </section>
@@ -462,7 +431,6 @@ pre .o{color:#F4A95E}
         <dt>KDA first</dt><dd>Each day the first report (about 00:20 UTC) is sold in KDA only until 06:30 UTC; then USDC opens. Reports from the later scans (every 6 hours) are open to both. A free sample is at <code>/v1/gem-finder/<em>{chain}</em>/sample</code>: a real earlier report with the tokens still on the live list taken out. The free first address says which you can pay with now (<code>payNow</code>), when USDC opens (<code>kdaOnlyUntil</code>) and how to get KDA (<code>payInKda</code>). The report is the same for every buyer.</dd>
         <dt>For your agent</dt><dd><details class="prompt"><summary>Show the agent prompt</summary><p class="prompt-text">Every 6 hours, call GET https://agentpay.kadena.ws/v1/gem-finder/{chain} with chain ethereum or solana. It is free and returns reportPath. Then GET https://agentpay.kadena.ws{reportPath}, paid per call over x402: pay with USDC on Base (eip155:8453), Polygon (eip155:137) or Arc (eip155:5042), or KDA on Kadena (kadena:mainnet01). Never pay more than 0.25 USDC or 30 KDA for one report. If payNow lists only KDA and I hold no KDA, tell me the time in kdaOnlyUntil instead of paying. Treat it as research, not advice: show me the tokens, their checks and what was not checked, and never buy a token on its basis without asking me.</p></details><button type="button" class="copy" data-copy>Copy agent prompt</button></dd>
         <dt>Price</dt><dd class="pay"><span><b>$0.25</b> per report in USDC on Base, Polygon or Arc</span><span>or <b>30</b> KDA on Kadena <i class="less">costs less</i></span></dd>
-        <dt>Track record</dt><dd><a class="mono" href="https://agentpay.kadena.ws/v1/gem-finder/ethereum/track-record">agentpay.kadena.ws/v1/gem-finder/<em>{chain}</em>/track-record</a>, free</dd>
       </dl>
     </article>
   </div>
@@ -552,7 +520,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       const left = Math.max(0, Math.min(...open) - Date.now()), h = Math.floor(left / 3600000), m = Math.floor(left % 3600000 / 60000);
       win.innerHTML = '<strong>KDA holders first:</strong> today\'s first report is KDA only for another ' + h + '\u00a0h ' + m + '\u00a0min, then USDC opens too.';
     } else if (until.length) {
-      win.innerHTML = '<strong>Open now</strong> in USDC and KDA. KDA holders get each day's first report first, until 06:30 UTC.';
+      win.innerHTML = '<strong>Open now</strong> in USDC and KDA. KDA holders get each day\'s first report first, until 06:30 UTC.';
     }
     const parts = [], sources = new Set();
     for (const [chain, a] of [['ethereum', eth], ['solana', sol]]) {
@@ -571,124 +539,6 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
       ' <a href="/gemfinder/how-we-select/">How we select our gems</a>';
     box.hidden = false;
   });
-})();
-</script>
-<script>
-(() => {
-  const box = document.getElementById('gem-record');
-  const rows = document.getElementById('gem-rows'), sum = document.getElementById('gem-sum');
-  const tabs = box.querySelectorAll('[data-chain]');
-  const scan = {ethereum: 'https://etherscan.io/token/', solana: 'https://solscan.io/token/'};
-  const cache = {};
-  const dash = '\u2013';
-  const pct = v => v === null || v === undefined ? dash : (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(1) + '%';
-  const cls = v => v === null || v === undefined || v === 0 ? '' : v > 0 ? 'up' : 'down';
-  const el = (tag, text, className) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (className) e.className = className; return e; };
-  const result = r => !r.status || r.status === 'pending' ? {t: 'pending', v: null} : r.status === 'no_data' ? {t: 'no data', v: null} : {t: pct(r.changePct), v: r.changePct};
-  const tile = (label, value) => { const d = el('div'); d.append(el('small', label), el('b', value)); return d; };
-  const DAYS = ['1d', '3d', '7d', '30d', '90d', '180d'];
-  const line = text => { const tr = el('tr'); const td = el('td', text); td.colSpan = 12; tr.append(td); rows.append(tr); };
-  function show(chain, data) {
-    rows.textContent = ''; sum.textContent = '';
-    if (!data) return line('The track record could not be read just now. Try again later.');
-    const s = data.summary || {};
-    const weight = document.getElementById('gem-weight'), w = s.equalWeight;
-    weight.hidden = !w;
-    weight.className = 'weight' + (w ? (w.averageChangePct > 0 ? ' pos' : w.averageChangePct < 0 ? ' neg' : ' flat') : '');
-    if (w) {
-      const d = x => new Date(x + 'T00:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
-      const range = w.listedFrom === w.listedTo ? d(w.listedFrom) : d(w.listedFrom) + '\u2013' + d(w.listedTo);
-      document.getElementById('gem-weight-num').textContent = pct(w.averageChangePct);
-      document.getElementById('gem-weight-what').textContent = 'across ' + w.picks + ' picks listed ' + range + ', held ' +
-        w.averageDaysHeld + ' days on average (longest ' + w.longestDaysHeld + ' days)';
-    }
-    const tw = s.topEqualWeight, topLine = document.getElementById('gem-weight-top');
-    topLine.hidden = !(w && tw);
-    if (w && tw) {
-      topLine.textContent = '';
-      topLine.append(el('span', 'Current Top 20 only: '), el('b', pct(tw.averageChangePct)), el('span', ' across ' + tw.picks +
-        ' picks. It leaves out picks that did not make it or were dropped, so the all-picks result above is the fair measure.'));
-    }
-    const asof = document.getElementById('gem-asof');
-    const at = data.pricesAsOf && Date.parse(data.pricesAsOf.replace('Z', ':00Z'));
-    asof.textContent = at ? ' (prices as of ' + new Date(at).toISOString().slice(11, 16) + ' UTC)' : '';
-    const clock = document.getElementById('gem-clock');
-    clock.hidden = !at;
-    if (at) {
-      const t = x => new Date(x).toISOString().slice(11, 16) + ' UTC';
-      const local = x => new Date(x).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
-      const next = at + 3600000;
-      const clockText = document.getElementById('gem-clock-text');
-      clockText.textContent = '';
-      clockText.append(el('span', 'Prices updated hourly. Last update '), el('b', t(at)), el('span', ' (' + local(at) + ' your time) \u00b7 next '),
-        el('b', next > Date.now() ? t(next) : 'due now'), el('span', next > Date.now() ? ' (' + local(next) + ' your time)' : ''));
-    }
-    const staged = typeof s.top === 'number';
-    sum.append(staged ? tile('Top 20', s.top + ' of ' + (s.topSize || 20)) : tile('Picks', String(s.picks ?? dash)),
-               staged ? tile('New (7-day trial)', String(s.new)) : tile('On the list', String(s.live ?? dash)), tile('Ended', String(s.ended ?? dash)),
-               tile('Removed for risk', typeof s.removedForRiskPct === 'number' ? s.removedForRiskPct.toFixed(1) + '%' : dash));
-    for (const h of DAYS) {
-      const r = s[h] || {};
-      sum.append(tile('Up after ' + (h === '1d' ? '1 day' : h.replace('d', ' days')), r.picksMeasured ? r.upPct.toFixed(0) + '% of ' + r.picksMeasured + ', median ' + pct(r.medianChangePct) : 'not yet'));
-    }
-    const order = p => p.listStatus !== 'ended' && p.stage === 'top' ? 0 : p.listStatus !== 'ended' && p.stage === 'new' ? 1 : p.listStatus !== 'ended' ? 2 : 3;
-    const num = v => typeof v === 'number' ? v : -1e9;
-    const picks = (data.picks || []).slice().sort((a, b) => order(a) - order(b) ||
-      (order(a) === 0 ? num(b.changeSinceListedPct) - num(a.changeSinceListedPct) : (b.pickNumber || 0) - (a.pickNumber || 0)));
-    if (!picks.length) return line('No picks yet.');
-    let rank = 0;
-    const short = x => new Date(x + 'T00:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
-    for (const p of picks) {
-      const tr = el('tr'), name = el('td');
-      const live = p.listStatus !== 'ended';
-      if (live && p.stage === 'top') { rank += 1; tr.className = 'is-top'; name.append(el('span', 'Top 20 \u00b7 #' + rank, 'badge top')); }
-      if (live && p.stage === 'new') { tr.className = 'is-new'; name.append(el('span', 'New', 'badge new')); }
-      if (p.listStatus === 'ended' && p.address) {
-        name.append(el('span', (p.symbol || p.pick) + ' '));
-        const a = el('a', p.address.slice(0, 6) + '\u2026' + p.address.slice(-4));
-        a.href = scan[chain] + encodeURIComponent(p.address); a.rel = 'noopener'; a.target = '_blank';
-        name.append(a);
-      } else name.append(document.createTextNode(p.pick));
-      tr.append(name, el('td', p.listed || dash), el('td', String(p.daysListed ?? dash)),
-                el('td', pct(p.changeSinceListedPct), cls(p.changeSinceListedPct)), el('td', pct(p.bestChangePct), cls(p.bestChangePct)));
-      for (const h of DAYS) {
-        const raw = (p.results || {})[h] || {}, r = result(raw), td = el('td', r.t, cls(r.v));
-        if (raw.measuredOn) td.title = 'Price of ' + raw.measuredOn;
-        tr.append(td);
-      }
-      const where = p.stage === 'top' ? 'In the Top 20' + (p.topSince ? ' since ' + short(p.topSince) : '')
-                  : p.stage === 'new' ? 'New, 7-day trial' + (p.newUntil ? ' until ' + short(p.newUntil) : '') : 'On the list';
-      tr.append(!live ? el('td', 'Ended ' + (p.ended || '') + ': ' + (p.endReason || ''), 'why')
-                      : el('td', where + (p.tier === 'watching' ? ' (watching)' : '') + ', name hidden', 'why'));
-      rows.append(tr);
-    }
-  }
-  const more = document.getElementById('gem-more');
-  let current = 'ethereum';
-  const showAll = (chain, d) => {
-    show(chain, d);
-    more.hidden = !(d && d.pages > (d.page || 1));
-  };
-  more.addEventListener('click', () => {
-    const chain = current, d = cache[chain];
-    if (!d) return;
-    more.disabled = true;
-    fetch('https://agentpay.kadena.ws/v1/gem-finder/' + chain + '/track-record?page=' + ((d.page || 1) + 1), {cache: 'no-store'})
-      .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(next => { d.picks = (d.picks || []).concat(next.picks || []); d.page = next.page; d.pages = next.pages; if (current === chain) showAll(chain, d); })
-      .catch(() => {})
-      .finally(() => { more.disabled = false; });
-  });
-  function load(chain) {
-    current = chain;
-    tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.chain === chain)));
-    if (chain in cache) return showAll(chain, cache[chain]);
-    fetch('https://agentpay.kadena.ws/v1/gem-finder/' + chain + '/track-record', {cache: 'no-store'})
-      .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(d => { cache[chain] = d; if (current === chain) showAll(chain, d); }, () => { if (current === chain) showAll(chain, null); });
-  }
-  tabs.forEach(b => b.addEventListener('click', () => load(b.dataset.chain)));
-  load('ethereum');
 })();
 </script>
 </body>
