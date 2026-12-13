@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Engrave a Message on Kadena | Kadena Nexus</title>
+<meta name="description" content="Write a short message into a Kadena mainnet transaction. It is stored on Chainweb forever and anyone can read it back.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://kadena.ws/engrave/">
+<meta property="og:title" content="Engrave a message on Kadena">
+<meta property="og:description" content="Write a short message into a Kadena mainnet transaction, stored on Chainweb forever.">
+<meta property="og:url" content="https://kadena.ws/engrave/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kadena.ws/og/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@KadenaNexus">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/nexus-mark.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Engrave a Message on Kadena","url":"https://kadena.ws/engrave/","publisher":{"@type":"Organization","name":"Kadena Nexus","url":"https://kadena.ws/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff;--panel:#F2F6F7;--line:#D6E0E4;--sand:#123A48;--mist:#4F6B76;--teal:#1C637B;--orange:#E2710A;--ok:#1F7A4D;--bad:#B3261E;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ink:#0E1F26;--panel:#152C35;--line:#24424D;--sand:#EAF3F5;--mist:#A9C0C8;--teal:#4FA8C4;--orange:#F59A3E;--ok:#5BC48A;--bad:#F2867E;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--mist);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+.nx-wrap{display:flex;align-items:center;gap:1rem;max-width:46rem;margin:0 auto;padding:.9rem 1.25rem}
+.nx-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:700 1.1rem/1 var(--display);color:var(--sand);white-space:nowrap}
+.nx-brand img{width:32px;height:auto}
+.nx-part{font:400 .85rem/1 var(--body);color:var(--mist);text-decoration:none;padding-left:1rem;border-left:1px solid var(--line);white-space:nowrap}
+@media (max-width:600px){.nx-part{display:none}}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+h1{font:700 clamp(2rem,6vw,2.8rem)/1.1 var(--display);color:var(--sand);margin:.5rem 0 .75rem;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--orange)}
+.lead{margin:0 0 2rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.25rem 1.25rem 1.4rem;margin:0 0 1rem}
+.step{display:flex;gap:.6rem;align-items:center;font:600 1rem/1.2 var(--display);color:var(--sand);margin:0 0 .75rem}
+.step b{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--teal);color:#fff;font-size:.9rem}
+textarea,select{width:100%;font:500 1.05rem/1.5 var(--mono);color:var(--sand);background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.75rem .85rem}
+textarea{min-height:6.5rem;resize:vertical}
+textarea:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+.row{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.hint{font-size:.88rem;margin:.45rem 0 0}
+.count{margin-left:auto;font:400 .85rem var(--mono)}
+.btn{font:600 1rem/1 var(--body);padding:.8rem 1.2rem;border-radius:999px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--teal)}
+.mono{font-family:var(--mono);font-size:.9rem;word-break:break-all;color:var(--sand)}
+.status{margin:.75rem 0 0;font-size:.95rem}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+.stone{display:none;position:relative;overflow:hidden;border-radius:18px;padding:2rem 1.5rem;background:linear-gradient(135deg,#123A48,#1C637B);color:#EAF3F5;margin:1.5rem 0 1rem}
+.stone::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px);pointer-events:none}
+.stone .label{font:600 .8rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#F59A3E}
+.stone .msg{font:600 clamp(1.25rem,4vw,1.7rem)/1.35 var(--display);margin:.8rem 0 1.2rem;color:#fff}
+.stone dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:0;font-size:.9rem}
+.stone dt{color:#A9C0C8}.stone dd{margin:0;font-family:var(--mono);word-break:break-all}
+.stone a{color:#F59A3E}
+footer{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;border-top:1px solid var(--line);font-size:.88rem}
+footer a{color:var(--mist)}
+</style>
+</head>
+<body>
+<header class="nx-top"><div class="nx-wrap">
+  <a class="nx-brand" href="/"><img src="/nexus-mark.png" width="32" alt=""><span>Kadena Nexus</span></a>
+  <a class="nx-part" href="https://kadena.ws/">Part of Kadena Nexus</a>
+</div></header>
+
+<main>
+  <h1>Engrave a message on <em>Kadena</em></h1>
+  <p class="lead">Your message goes inside a real Kadena mainnet transaction. Every Chainweb node keeps it forever, and anyone can read it back. It costs a tiny amount of gas (well under 0.0001 KDA). <strong>It can never be changed or deleted</strong>, so write only what you want public forever.</p>
+
+  <section class="card">
+    <div class="step"><b>1</b>Write your message</div>
+    <textarea id="msg" maxlength="180" spellcheck="true">Saudi.KDA was here. Building Kadena with Kadena Nexus, December 2026.</textarea>
+    <div class="row"><p class="hint" id="msg-hint">English letters, numbers and normal punctuation. No double quotes or backslashes.</p><span class="count" id="count"></span></div>
+    <div class="row" style="margin-top:.75rem">
+      <label for="chain" style="font-size:.95rem">Chain</label>
+      <select id="chain" style="width:auto"></select>
+      <span class="hint" style="margin:0">Pick a chain where your account has a little KDA for gas.</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="step"><b>2</b>Connect eckoWALLET</div>
+    <div class="row"><button class="btn" id="connect">Connect eckoWALLET</button><span class="mono" id="account"></span></div>
+    <p class="status" id="connect-status"></p>
+  </section>
+
+  <section class="card">
+    <div class="step"><b>3</b>Check, sign and send</div>
+    <p class="hint" style="margin-top:0">First a free trial run on a Kadena node, then one signature in eckoWALLET. The wallet only allows paying gas (<span class="mono">coin.GAS</span>); no KDA can be moved.</p>
+    <div class="row" style="margin-top:.75rem"><button class="btn" id="engrave" disabled>Engrave it</button></div>
+    <p class="status" id="send-status"></p>
+  </section>
+
+  <section class="stone" id="stone" aria-live="polite">
+    <div class="label">Engraved on Kadena</div>
+    <p class="msg" id="stone-msg"></p>
+    <dl>
+      <dt>Chain</dt><dd id="stone-chain"></dd>
+      <dt>Block</dt><dd id="stone-block"></dd>
+      <dt>Time</dt><dd id="stone-time"></dd>
+      <dt>Signed by</dt><dd id="stone-acct"></dd>
+      <dt>Request key</dt><dd><a id="stone-link" target="_blank" rel="noopener"></a></dd>
+    </dl>
+  </section>
+</main>
+
+<footer><a href="https://kadena.ws/">Part of Kadena Nexus</a> · <a href="https://github.com/KadenaNexus">GitHub</a></footer>
+
+<script>
+'use strict';
+// BLAKE2b (RFC 7693), unkeyed. Kadena's command hash is BLAKE2b-256 of the command text, base64url without padding.
+function blake2b(input,outlen){
+  var IV=[0x6a09e667,0xf3bcc908,0xbb67ae85,0x84caa73b,0x3c6ef372,0xfe94f82b,0xa54ff53a,0x5f1d36f1,0x510e527f,0xade682d1,0x9b05688c,0x2b3e6c1f,0x1f83d9ab,0xfb41bd6b,0x5be0cd19,0x137e2179];
+  var S=[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],[14,10,4,8,9,15,13,6,1,12,0,2,11,7,5,3],[11,8,12,0,5,2,15,13,10,14,3,6,7,1,9,4],[7,9,3,1,13,12,11,14,2,6,5,10,4,0,15,8],[9,0,5,7,2,4,10,15,14,1,11,12,6,8,3,13],[2,12,6,10,0,11,8,3,4,13,7,5,15,14,1,9],[12,5,1,15,14,13,4,10,0,7,6,3,9,2,8,11],[13,11,7,14,12,1,3,9,5,0,15,4,8,6,2,10],[6,15,14,9,11,3,0,8,12,2,13,7,1,4,10,5],[10,2,8,4,7,6,1,5,15,11,9,14,3,12,13,0]];
+  var h=new Uint32Array(16),v=new Uint32Array(32),m=new Uint32Array(32),i;
+  for(i=0;i<8;i++){h[2*i]=IV[2*i+1];h[2*i+1]=IV[2*i];}
+  h[0]^=0x01010000^outlen;
+  function add(a,b){var lo=v[a]+v[b],hi=v[a+1]+v[b+1];if(lo>=4294967296)hi++;v[a]=lo;v[a+1]=hi;}
+  function addm(a,x){var lo=v[a]+m[x],hi=v[a+1]+m[x+1];if(lo>=4294967296)hi++;v[a]=lo;v[a+1]=hi;}
+  function G(a,b,c,d,x,y){var xl,xh;
+    add(a,b);addm(a,x);xl=v[d]^v[a];xh=v[d+1]^v[a+1];v[d]=xh;v[d+1]=xl;
+    add(c,d);xl=v[b]^v[c];xh=v[b+1]^v[c+1];v[b]=(xl>>>24)^(xh<<8);v[b+1]=(xh>>>24)^(xl<<8);
+    add(a,b);addm(a,y);xl=v[d]^v[a];xh=v[d+1]^v[a+1];v[d]=(xl>>>16)^(xh<<16);v[d+1]=(xh>>>16)^(xl<<16);
+    add(c,d);xl=v[b]^v[c];xh=v[b+1]^v[c+1];v[b]=(xh>>>31)^(xl<<1);v[b+1]=(xl>>>31)^(xh<<1);}
+  function compress(block,t,last){var r,s;
+    for(i=0;i<16;i++){v[i]=h[i];}
+    for(i=0;i<8;i++){v[16+2*i]=IV[2*i+1];v[17+2*i]=IV[2*i];}
+    v[24]^=t;v[25]^=(t/4294967296)>>>0;if(last){v[28]=~v[28];v[29]=~v[29];}
+    for(i=0;i<32;i++)m[i]=block[4*i]|(block[4*i+1]<<8)|(block[4*i+2]<<16)|(block[4*i+3]<<24);
+    for(r=0;r<12;r++){s=S[r%10];
+      G(0,8,16,24,s[0]*2,s[1]*2);G(2,10,18,26,s[2]*2,s[3]*2);G(4,12,20,28,s[4]*2,s[5]*2);G(6,14,22,30,s[6]*2,s[7]*2);
+      G(0,10,20,30,s[8]*2,s[9]*2);G(2,12,22,24,s[10]*2,s[11]*2);G(4,14,16,26,s[12]*2,s[13]*2);G(6,8,18,28,s[14]*2,s[15]*2);}
+    for(i=0;i<16;i++)h[i]^=v[i]^v[i+16];}
+  var block=new Uint8Array(128),t=0,n=0,k;
+  for(k=0;k<input.length;k++){if(n===128){t+=128;compress(block,t,false);n=0;}block[n++]=input[k];}
+  t+=n;while(n<128)block[n++]=0;compress(block,t,true);
+  var out=new Uint8Array(outlen);for(i=0;i<outlen;i++)out[i]=h[i>>2]>>>(8*(i&3));return out;
+}
+function b64url(bytes){var s='';for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function hashCmd(cmd){return b64url(blake2b(new TextEncoder().encode(cmd),32));}
+
+var NET='mainnet01',NODE='https://api.chainweb-community.org/chainweb/0.0/mainnet01/chain/';
+var $=function(id){return document.getElementById(id);};
+var state={account:null,busy:false};
+
+var sel=$('chain');
+for(var c=0;c<20;c++){var o=document.createElement('option');o.value=String(c);o.textContent=String(c);if(c===2)o.selected=true;sel.appendChild(o);}
+
+function cleanMessage(){
+  var t=$('msg').value.replace(/\s+/g,' ').trim();
+  if(t.length<3)return {error:'Write at least 3 characters.'};
+  if(t.length>180)return {error:'Keep it to 180 characters or fewer.'};
+  if(!/^[\x20-\x7E]+$/.test(t))return {error:'Use English letters, numbers and normal punctuation only.'};
+  if(/["\\]/.test(t))return {error:'Double quotes and backslashes are not allowed.'};
+  return {text:t};
+}
+function setStatus(id,text,kind){var el=$(id);el.textContent=text;el.className='status'+(kind?' '+kind:'');}
+function refresh(){
+  var r=cleanMessage();$('count').textContent=$('msg').value.trim().length+' / 180';
+  $('msg-hint').textContent=r.error||'English letters, numbers and normal punctuation. No double quotes or backslashes.';
+  $('msg-hint').style.color=r.error?'var(--bad)':'';
+  $('engrave').disabled=!!r.error||!state.account||state.busy;
+}
+$('msg').addEventListener('input',refresh);refresh();
+
+function wallet(){if(window.kadena&&typeof window.kadena.request==='function')return window.kadena;throw new Error('eckoWALLET was not found. Open this page in Chrome on your computer with the eckoWALLET extension installed and unlocked.');}
+
+$('connect').addEventListener('click',async function(){
+  try{
+    setStatus('connect-status','Waiting for eckoWALLET…');
+    var k=wallet();
+    var st=await k.request({method:'kda_checkStatus',networkId:NET}).catch(function(){return null;});
+    if(!st||st.status!=='success'){st=await k.request({method:'kda_connect',networkId:NET});}
+    if(!st||st.status!=='success')throw new Error('eckoWALLET did not connect. Unlock it, choose Mainnet, and allow this site.');
+    var acct=(st.account&&st.account.account)||(st.wallet&&st.wallet.account);
+    var pub=(st.account&&st.account.publicKey)||(st.wallet&&st.wallet.publicKey);
+    if(!/^k:[0-9a-f]{64}$/.test(acct||'')||acct.slice(2)!==pub)throw new Error('This page needs a single-key k: account. Pick one in eckoWALLET.');
+    state.account=acct;$('account').textContent=acct.slice(0,8)+'…'+acct.slice(-6);
+    setStatus('connect-status','Connected.','ok');
+  }catch(e){setStatus('connect-status',e.message||String(e),'bad');}
+  refresh();
+});
+
+function buildCmd(text,chain,acct){
+  return JSON.stringify({networkId:NET,
+    payload:{exec:{data:{},code:JSON.stringify(text)}},
+    signers:[{pubKey:acct.slice(2),scheme:'ED25519',clist:[{name:'coin.GAS',args:[]}]}],
+    meta:{chainId:chain,sender:acct,gasLimit:1000,gasPrice:0.00000001,ttl:900,creationTime:Math.floor(Date.now()/1000)-30},
+    nonce:'kadena-nexus-engrave:'+Date.now()});
+}
+async function post(chain,path,body){
+  var r=await fetch(NODE+chain+'/pact/api/v1/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  var t=await r.text();if(!r.ok)throw new Error('Node answered: '+t.slice(0,300));
+  try{return JSON.parse(t);}catch(_){throw new Error('Node answered: '+t.slice(0,300));}
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+
+$('engrave').addEventListener('click',async function(){
+  var r=cleanMessage();if(r.error||!state.account)return;
+  var chain=sel.value,acct=state.account;
+  state.busy=true;refresh();
+  try{
+    var cmd=buildCmd(r.text,chain,acct),hash=hashCmd(cmd);
+    setStatus('send-status','Trial run on a Kadena node…');
+    var trial=await post(chain,'local?signatureVerification=false&preflight=false',{hash:hash,sigs:[],cmd:cmd});
+    if(!trial.result||trial.result.status!=='success')throw new Error('Trial run failed: '+JSON.stringify(trial.result&&trial.result.error||trial).slice(0,300));
+
+    setStatus('send-status','Trial run passed. Approve the signature in eckoWALLET…');
+    var k=wallet();
+    var res=await k.request({method:'kda_requestQuickSign',data:{networkId:NET,commandSigDatas:[{cmd:cmd,sigs:[{pubKey:acct.slice(2),sig:null}]}]}});
+    if(!res||res.status==='fail')throw new Error('eckoWALLET did not sign'+(res&&res.error?': '+res.error:'.'));
+    var row=(res.responses||res.quickSignData||[])[0]||{},sd=row.commandSigData||row;
+    if(sd.cmd!==undefined&&sd.cmd!==cmd)throw new Error('The wallet changed the transaction. Nothing was sent.');
+    var sig=(sd.sigs||[]).map(function(s){return s&&s.sig;}).filter(function(s){return typeof s==='string'&&/^[0-9a-f]{128}$/i.test(s);})[0];
+    if(!sig)throw new Error('The wallet returned no valid signature. Nothing was sent.');
+    var signed={hash:hash,sigs:[{sig:sig}],cmd:cmd};
+
+    setStatus('send-status','Signed. Final check with the signature…');
+    var pre=await post(chain,'local?preflight=true&signatureVerification=true',signed);
+    var pr=pre.preflightResult||pre;
+    if(!pr.result||pr.result.status!=='success')throw new Error('Final check failed (for example, no KDA for gas on chain '+chain+'): '+JSON.stringify(pr.result&&pr.result.error||pre).slice(0,300));
+
+    setStatus('send-status','Sending to Kadena…');
+    var sent=await post(chain,'send',{cmds:[signed]});
+    var key=(sent.requestKeys||[])[0];if(key!==hash)throw new Error('Unexpected answer from the node: '+JSON.stringify(sent).slice(0,200));
+
+    for(var i=0;i<60;i++){
+      setStatus('send-status','Sent. Waiting for the next block on chain '+chain+' (about 30 seconds)…');
+      await sleep(5000);
+      var p=await post(chain,'poll',{requestKeys:[key]}).catch(function(){return {};});
+      var out=p[key];
+      if(out){
+        if(!out.result||out.result.status!=='success')throw new Error('Mined but failed: '+JSON.stringify(out.result).slice(0,300));
+        show(out.result.data,chain,out.metaData||{},acct,key);
+        setStatus('send-status','Done. Your message is on Kadena forever.','ok');return;
+      }
+    }
+    setStatus('send-status','Sent, but not seen in a block yet. Check KadenaScan later with request key '+key,'bad');
+  }catch(e){setStatus('send-status',e.message||String(e),'bad');}
+  finally{state.busy=false;refresh();}
+});
+
+function show(text,chain,md,acct,key){
+  $('stone-msg').textContent='\u201C'+text+'\u201D';
+  $('stone-chain').textContent=chain;
+  $('stone-block').textContent=md.blockHeight!=null?String(md.blockHeight):'–';
+  $('stone-time').textContent=md.blockTime?new Date(md.blockTime/1000).toUTCString():'–';
+  $('stone-acct').textContent=acct;
+  var a=$('stone-link');a.textContent=key;a.href='https://kadenascan.com/transactions/'+encodeURIComponent(key);
+  $('stone').style.display='block';$('stone').scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body>
+</html>
