@@ -61,6 +61,15 @@ textarea:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
 .stone dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:0;font-size:.9rem}
 .stone dt{color:#A9C0C8}.stone dd{margin:0;font-family:var(--mono);word-break:break-all}
 .stone a{color:#F59A3E}
+.emojis{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0 0}
+.emojis button{font-size:1.25rem;line-height:1;padding:.4rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);cursor:pointer}
+.emojis button:hover{border-color:var(--teal)}
+.mine{list-style:none;margin:.5rem 0 0;padding:0}
+.mine li{border-top:1px solid var(--line);padding:.7rem 0}
+.mine li:first-child{border-top:0}
+.mine .m{color:var(--sand);font-weight:500}
+.mine .d{font-size:.85rem}
+input.key{width:100%;font:400 .95rem/1.4 var(--mono);color:var(--sand);background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem}
 footer{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;border-top:1px solid var(--line);font-size:.88rem}
 footer a{color:var(--mist)}
 </style>
@@ -72,13 +81,14 @@ footer a{color:var(--mist)}
 </div></header>
 
 <main>
-  <h1>Engrave a message on <em>Kadena</em></h1>
+  <h1>✍️ Engrave a message on <em>Kadena</em></h1>
   <p class="lead">Your message goes inside a real Kadena mainnet transaction. Every Chainweb node keeps it forever, and anyone can read it back. It costs a tiny amount of gas (well under 0.0001 KDA). <strong>It can never be changed or deleted</strong>, so write only what you want public forever.</p>
 
   <section class="card">
     <div class="step"><b>1</b>Write your message</div>
-    <textarea id="msg" maxlength="180" spellcheck="true">Saudi.KDA was here. Building Kadena with Kadena Nexus, December 2026.</textarea>
-    <div class="row"><p class="hint" id="msg-hint">English letters, numbers and normal punctuation. No double quotes or backslashes.</p><span class="count" id="count"></span></div>
+    <textarea id="msg" spellcheck="true"></textarea>
+    <div class="emojis" id="emojis" aria-label="Add an emoji"></div>
+    <div class="row"><p class="hint" id="msg-hint"></p><span class="count" id="count"></span></div>
     <div class="row" style="margin-top:.75rem">
       <label for="chain" style="font-size:.95rem">Chain</label>
       <select id="chain" style="width:auto"></select>
@@ -100,7 +110,7 @@ footer a{color:var(--mist)}
   </section>
 
   <section class="stone" id="stone" aria-live="polite">
-    <div class="label">Engraved on Kadena</div>
+    <div class="label">🔒 Engraved on Kadena forever</div>
     <p class="msg" id="stone-msg"></p>
     <dl>
       <dt>Chain</dt><dd id="stone-chain"></dd>
@@ -109,6 +119,18 @@ footer a{color:var(--mist)}
       <dt>Signed by</dt><dd id="stone-acct"></dd>
       <dt>Request key</dt><dd><a id="stone-link" target="_blank" rel="noopener"></a></dd>
     </dl>
+  </section>
+  <section class="card">
+    <div class="step"><b>★</b>My engravings</div>
+    <p class="hint" style="margin-top:0">Every message you engrave from this browser is listed here. They stay on Kadena forever even if this list is cleared.</p>
+    <ul class="mine" id="mine"></ul>
+  </section>
+
+  <section class="card">
+    <div class="step"><b>🔎</b>Read any engraving</div>
+    <p class="hint" style="margin-top:0">Paste a request key to read a message back from the chain.</p>
+    <div class="row" style="margin-top:.6rem"><input class="key" id="lookup-key" placeholder="Request key" autocomplete="off" spellcheck="false"><button class="btn ghost" id="lookup">Read it</button></div>
+    <p class="status" id="lookup-status"></p>
   </section>
 </main>
 
@@ -154,18 +176,30 @@ var state={account:null,busy:false};
 var sel=$('chain');
 for(var c=0;c<20;c++){var o=document.createElement('option');o.value=String(c);o.textContent=String(c);if(c===2)o.selected=true;sel.appendChild(o);}
 
+var HINT='Any language and emoji. Up to 180 characters. No double quotes or backslashes.';
+var MAX=180;
+function chars(t){return Array.from(t).length;}
 function cleanMessage(){
   var t=$('msg').value.replace(/\s+/g,' ').trim();
-  if(t.length<3)return {error:'Write at least 3 characters.'};
-  if(t.length>180)return {error:'Keep it to 180 characters or fewer.'};
-  if(!/^[\x20-\x7E]+$/.test(t))return {error:'Use English letters, numbers and normal punctuation only.'};
+  if(chars(t)<3)return {error:'Write at least 3 characters.'};
+  if(chars(t)>MAX)return {error:'Keep it to '+MAX+' characters or fewer.'};
+  if(/[\u0000-\u001F\u007F-\u009F\u2028\u2029]/.test(t))return {error:'Remove the special control characters.'};
   if(/["\\]/.test(t))return {error:'Double quotes and backslashes are not allowed.'};
+  if(new TextEncoder().encode(t).length>800)return {error:'That message is too long once encoded. Shorten it a little.'};
   return {text:t};
 }
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var now=new Date();
+$('msg').value='Saudi.KDA was here. Building Kadena with Kadena Nexus, '+MONTHS[now.getMonth()]+' '+now.getFullYear()+'. 🇸🇦';
+['🇸🇦','✨','🚀','💚','⛏️','🌱','🔒','🧠','🤝','🎉','📈','🕌','❤️','🌍'].forEach(function(e){
+  var b=document.createElement('button');b.type='button';b.textContent=e;b.setAttribute('aria-label','Add '+e);
+  b.addEventListener('click',function(){var ta=$('msg'),a=ta.selectionStart==null?ta.value.length:ta.selectionStart,z=ta.selectionEnd==null?a:ta.selectionEnd;
+    ta.value=ta.value.slice(0,a)+e+ta.value.slice(z);ta.focus();ta.selectionStart=ta.selectionEnd=a+e.length;refresh();});
+  $('emojis').appendChild(b);});
 function setStatus(id,text,kind){var el=$(id);el.textContent=text;el.className='status'+(kind?' '+kind:'');}
 function refresh(){
-  var r=cleanMessage();$('count').textContent=$('msg').value.trim().length+' / 180';
-  $('msg-hint').textContent=r.error||'English letters, numbers and normal punctuation. No double quotes or backslashes.';
+  var r=cleanMessage();$('count').textContent=chars($('msg').value.trim())+' / '+MAX;
+  $('msg-hint').textContent=r.error||HINT;
   $('msg-hint').style.color=r.error?'var(--bad)':'';
   $('engrave').disabled=!!r.error||!state.account||state.busy;
 }
@@ -240,6 +274,7 @@ $('engrave').addEventListener('click',async function(){
       if(out){
         if(!out.result||out.result.status!=='success')throw new Error('Mined but failed: '+JSON.stringify(out.result).slice(0,300));
         show(out.result.data,chain,out.metaData||{},acct,key);
+        remember({text:out.result.data,chain:chain,block:(out.metaData||{}).blockHeight,time:(out.metaData||{}).blockTime,key:key});
         setStatus('send-status','Done. Your message is on Kadena forever.','ok');return;
       }
     }
@@ -257,6 +292,37 @@ function show(text,chain,md,acct,key){
   var a=$('stone-link');a.textContent=key;a.href='https://kadenascan.com/transactions/'+encodeURIComponent(key);
   $('stone').style.display='block';$('stone').scrollIntoView({behavior:'smooth',block:'center'});
 }
+
+// My engravings: kept in this browser only (a convenience). The messages themselves live on Kadena.
+var STORE='kadena-nexus-engravings';
+function loadMine(){try{var a=JSON.parse(localStorage.getItem(STORE)||'[]');return Array.isArray(a)?a:[];}catch(_){return [];}}
+function remember(e){var a=loadMine().filter(function(x){return x&&x.key!==e.key;});a.unshift(e);try{localStorage.setItem(STORE,JSON.stringify(a.slice(0,200)));}catch(_){}renderMine();}
+function renderMine(){
+  var ul=$('mine');ul.replaceChildren();var a=loadMine();
+  if(!a.length){var li=document.createElement('li');li.className='d';li.textContent='Nothing yet. Your first engraving will appear here.';ul.appendChild(li);return;}
+  a.forEach(function(e){
+    var li=document.createElement('li'),m=document.createElement('div'),d=document.createElement('div'),l=document.createElement('a');
+    m.className='m';m.textContent='\u201C'+e.text+'\u201D';
+    d.className='d';d.textContent=(e.time?new Date(e.time/1000).toUTCString()+' · ':'')+'chain '+e.chain+(e.block!=null?' · block '+e.block:'')+' · ';
+    l.href='https://kadenascan.com/transactions/'+encodeURIComponent(e.key);l.target='_blank';l.rel='noopener';l.textContent='View on KadenaScan';
+    d.appendChild(l);li.append(m,d);ul.appendChild(li);});
+}
+renderMine();
+
+$('lookup').addEventListener('click',async function(){
+  var key=$('lookup-key').value.trim();
+  if(!/^[A-Za-z0-9_-]{43}$/.test(key)){setStatus('lookup-status','That does not look like a Kadena request key.','bad');return;}
+  setStatus('lookup-status','Searching all 20 chains…');
+  var chains=[];for(var c=0;c<20;c++)chains.push(String(c));
+  var found=null;
+  await Promise.all(chains.map(function(ch){return post(ch,'poll',{requestKeys:[key]}).then(function(p){if(p&&p[key]&&!found)found={chain:ch,out:p[key]};}).catch(function(){});}));
+  if(!found){setStatus('lookup-status','Not found on any chain. Check the key, or wait a minute if it was just sent.','bad');return;}
+  var res=found.out.result||{};
+  if(res.status!=='success'||typeof res.data!=='string'){setStatus('lookup-status','Found on chain '+found.chain+', but it is not a text engraving.','bad');return;}
+  var acct=((found.out.metaData||{}).publicMeta||{}).sender||'Shown on KadenaScan';
+  show(res.data,found.chain,found.out.metaData||{},acct,key);
+  setStatus('lookup-status','Found on chain '+found.chain+'.','ok');
+});
 </script>
 </body>
 </html>
