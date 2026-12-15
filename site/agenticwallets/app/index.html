@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.chainweb-community.org; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kadena Agentic Wallet app | Kadena Nexus</title>
 <meta name="description" content="Open and manage a Kadena Agentic Wallet: set the per-buy limit, the daily limit and the highest price, fund it with kb-USDC, and let a restricted key buy KDA inside those rules. You sign with eckoWALLET.">
@@ -12,16 +14,15 @@
 <meta name="theme-color" content="#0B1F24">
 <link rel="icon" href="/favicon.ico">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kadena Agentic Wallet","url":"https://kadena.ws/agenticwallets/app/","applicationCategory":"FinanceApplication","operatingSystem":"Web","publisher":{"@type":"Organization","name":"Kadena Nexus","url":"https://kadena.ws/"}}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 :root{--bg:#0B1F24;--card:#133039;--line:#1F4651;--text:#EAF4F3;--muted:#A7C2C2;--teal:#2DD4BF;--tealbg:#0E3F3A;--orange:#F7A654;--warnbg:#3A2A14;--ink:#06201F;--nav:#0E272E;--bad:#FF9A8F}
 [data-theme=light]{--bg:#F4F8F7;--card:#FFFFFF;--line:#D3E2E0;--text:#0B1F24;--muted:#4A6466;--teal:#0F766E;--tealbg:#D5F3EC;--orange:#B45309;--warnbg:#FDEBD2;--ink:#FFFFFF;--nav:#FFFFFF;--bad:#B3261E}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45;display:flex;flex-direction:column}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.45;display:flex;flex-direction:column}
 h1,h2,p{margin:0}
-h1,h2,.num,.brand{font-family:'Space Grotesk',Inter,system-ui,sans-serif}
+h1,h2,.num,.brand{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 h2{font-size:20px;font-weight:600}
 a{color:var(--teal)}
 button{font:inherit;cursor:pointer;color:inherit}
@@ -49,7 +50,7 @@ input,select{min-height:42px;padding:0 11px;border-radius:11px;border:1px solid 
 /* the flow: where the money is and what the agent is doing */
 .flow{display:flex;align-items:stretch;gap:0;width:100%}
 .node{flex:0 1 210px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;text-align:left}
-.node b{font-family:'Space Grotesk',Inter,sans-serif;font-size:21px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node b{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:21px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .node.agent{border-color:var(--teal)}
 .link{flex:1 1 30px;min-width:18px;align-self:center;height:2px;background:var(--line);position:relative}
 .link i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--teal);opacity:.35;animation:run 6s linear infinite}
@@ -99,6 +100,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 </div>
 </header>
 <main>
+<div class="warn" id="storage-warn" hidden>This browser is blocking storage for this page, so the app cannot keep an agent key. Allow site data and reload. You can still pause and withdraw.</div>
+<div class="warn" id="held-warn" hidden>An earlier request is not confirmed yet. Press Refresh to check it. New requests wait until it is settled, ten minutes at most.</div>
 
 <section class="card center" id="v-connect">
 <div class="flow" aria-hidden="true">
@@ -126,7 +129,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <button class="btn p" data-act="open" style="flex:1 1 130px">Open wallet</button>
 </div>
 <p class="small muted"><span id="setup-price"></span> Limits: 1 to 100 per buy, up to 500 per day. The agent key is kept in this browser: <span class="mono" id="setup-agent"></span></p>
-<details><summary class="small muted" style="cursor:pointer">I already have a wallet</summary>
+<div class="chips" id="found-row" hidden><span class="small muted">Your wallets:</span><span class="chips" id="found"></span></div>
+<details><summary class="small muted" style="cursor:pointer">Open a wallet by its id</summary>
 <div class="form" style="margin-top:8px"><label>Wallet id<input id="in-wid" autocomplete="off"></label><button class="btn" data-act="restore">Use this wallet</button></div>
 </details>
 <p class="warn" id="setup-missing" hidden></p>
@@ -206,11 +210,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <h2>Agent key</h2>
 <div><span class="mono" id="r-agent"></span><div class="small muted" id="r-gas"></div></div>
 <div class="form"><label>Send gas (KDA)<input id="in-gas2" inputmode="decimal" value="0.2"></label><button class="btn" data-act="gas">Send</button></div>
-<div class="chips"><button class="chip" data-act="gas-back">Return gas to my account</button><button class="chip" data-act="new-agent" title="Use this if the key is not in this browser. To hand the wallet to your own AI agent, use the connector.">New key in this browser</button></div>
+<div class="chips"><button class="chip" data-act="gas-back">Return gas to my account</button><button class="chip" data-act="new-agent" title="The current key first returns its gas, then you approve the new key and its gas in eckoWALLET.">New key in this browser</button></div>
+<div class="chips" id="old-row" hidden><span class="small muted" id="r-old"></span><button class="chip" data-act="gas-old">Return it</button></div>
 </div>
 <div>
 <h2>Wallet</h2>
-<div class="small muted">Wallet id, keep a copy: <span class="mono" id="wid"></span></div>
+<div class="small muted">Wallet id: <span class="mono" id="wid"></span></div>
 <div class="form"><label>Add kb-USDC<input id="in-add" inputmode="decimal"></label><button class="btn" data-act="fund">Add</button></div>
 <div class="chips"><button class="chip" data-act="wusdc">Withdraw kb-USDC</button><button class="chip" data-act="forget">Switch wallet</button></div>
 </div>
