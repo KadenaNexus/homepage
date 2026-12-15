@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadena Agentic Wallet | Kadena Nexus</title>
+<script>if(location.hostname==="www.kadena.ws")location.replace("https://kadena.ws"+location.pathname+location.search+location.hash)</script>
+<meta name="description" content="A wallet you open for your AI agent on Kadena. You set a per-buy limit, a daily limit and a highest price; the agent buys KDA inside them and can never withdraw. Limits are enforced by a locked contract on Kadena mainnet. Pilot, with a preview of the wallet.">
+<link rel="canonical" href="https://kadena.ws/agenticwallets/">
+<meta property="og:title" content="Kadena Agentic Wallet | Kadena Nexus">
+<meta property="og:description" content="A wallet you open for your AI agent on Kadena. You set a per-buy limit, a daily limit and a highest price; the agent buys KDA inside them and can never withdraw. Limits are enforced by a locked contract on Kadena mainnet. Pilot, with a preview of the wallet.">
+<meta property="og:url" content="https://kadena.ws/agenticwallets/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kadena.ws/og/og-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kadena.ws/og/og-home.jpg">
+<meta name="twitter:site" content="@KadenaNexus">
+<meta name="theme-color" content="#0B1F24">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#0B1F24;--card:#133039;--line:#1F4651;--text:#EAF4F3;--muted:#A7C2C2;--teal:#2DD4BF;--tealbg:#0E3F3A;--orange:#F7A654;--warnbg:#3A2A14;--ink:#06201F;--page:#061418;--nav:#0E272E}
+[data-theme=light]{--bg:#F4F8F7;--card:#FFFFFF;--line:#D3E2E0;--text:#0B1F24;--muted:#4A6466;--teal:#0F766E;--tealbg:#D5F3EC;--orange:#B45309;--warnbg:#FDEBD2;--ink:#FFFFFF;--page:#E4EDEB;--nav:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+h1,h2,h3,p{margin:0}
+h1,h2,.num,.brand{font-family:'Space Grotesk',Inter,system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+.muted{color:var(--muted)}
+.nx{background:var(--nav);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;font-size:14px}.nx a{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-weight:600}.nx span{color:var(--muted)}.nx a:last-child{color:var(--teal);font-weight:500}
+.note{background:var(--tealbg);color:var(--text);border-radius:14px;padding:12px 16px;font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:var(--nav);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.bar button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:600}
+.bar button[aria-pressed=true]{background:var(--teal);color:var(--ink);border-color:var(--teal)}
+.view{display:none;background:var(--bg)}.view.on{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.btn.p{background:var(--teal);color:var(--ink);border-color:var(--teal)}
+.btn.w{background:transparent;border:1.5px solid var(--orange);color:var(--orange)}
+.btn.big{min-height:52px;padding:0 24px;font-size:17px;border-radius:14px}
+.card{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--tealbg);color:var(--teal)}
+.row{display:flex;justify-content:space-between;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.alt{background:var(--nav)}
+section.s{padding:56px 0}
+section.s h2{font-size:32px;line-height:1.15;font-weight:600;margin-bottom:24px}
+.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding:40px 0 56px}
+.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.06;letter-spacing:-.02em}
+.me{align-self:flex-end;max-width:88%;background:var(--teal);color:var(--ink);padding:9px 13px;border-radius:14px 14px 4px 14px}
+.ag{align-self:flex-start;max-width:88%;background:var(--tealbg);padding:9px 13px;border-radius:14px 14px 14px 4px}
+.prev{border:1.5px solid var(--teal);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:7px}
+.ref{border:1.5px solid var(--orange);border-radius:16px;padding:14px;color:var(--orange)}
+.chat{display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:600}
+.chip.t{border-color:var(--teal);background:var(--tealbg);color:var(--teal)}
+input{flex:1;min-width:0;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+.track{height:8px;border-radius:999px;background:var(--line)}.track i{display:block;height:100%;border-radius:999px;background:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--muted)}tr:last-child td,tr:last-child th{border-bottom:0}
+.r{text-align:right}.ok{color:var(--teal)}.no{color:var(--orange)}
+.app{display:flex;flex-wrap:wrap;min-height:80vh}
+.side{flex:1 1 210px;background:var(--nav);padding:20px 16px;display:flex;flex-direction:column;gap:18px}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.side nav a,.side nav span{min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-radius:12px;color:var(--muted);font-weight:500}
+.side nav a.on{background:var(--tealbg);color:var(--teal)}
+.main{flex:999 1 520px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:18px}
+.banner{background:var(--warnbg);color:var(--orange);border-radius:14px;padding:12px 16px;font-weight:500}
+.stage{padding:32px 16px 48px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.pop{width:380px;max-width:100%;height:600px;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pop header{flex:none;height:52px;padding:0 12px;background:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pop .sm{height:36px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:600}
+.pop .tabs{flex:none;height:52px;background:var(--nav);display:flex;font-size:13px;font-weight:600}
+.pop .tabs a{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.pop .tabs a.on{color:var(--teal);box-shadow:inset 0 2px 0 var(--teal)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="nx"><a href="/"><img src="/nexus-mark.png" alt="" width="22" height="19">Kadena Nexus</a><span>Kadena Agentic Wallet</span><a href="/">Part of Kadena Nexus</a></div>
+<div class="bar" role="toolbar" aria-label="Views">
+<button data-v="home" aria-pressed="true">Home page</button>
+<button data-v="wallet" aria-pressed="false">Wallet preview</button>
+<button data-v="ext" aria-pressed="false">Extension preview</button>
+<button id="theme" aria-pressed="false">Light mode</button>
+</div>
+
+<!-- HOME PAGE -->
+<div class="view on" id="v-home">
+<div class="wrap">
+<div class="row" style="align-items:center;padding:18px 0;flex-wrap:wrap">
+<div class="brand" style="font-weight:700;font-size:20px">Kadena Agentic Wallet</div>
+<button class="btn p" data-go="wallet">Try the preview</button>
+</div>
+<div class="hero">
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<span class="pill" style="align-self:flex-start">On Kadena mainnet · pilot</span>
+<h1>Let your AI agent buy KDA. Keep the keys and the limits.</h1>
+<p class="muted" style="font-size:19px">You fund a wallet and set the rules. Your agent buys KDA inside them, on request or on a schedule. It has no way to take the money out.</p>
+<div class="chips"><button class="btn p big" data-go="wallet">Try the wallet preview</button><button class="btn big" data-go="ext">See the extension preview</button></div>
+<div class="muted" style="font-size:14px">A Kadena Nexus project. The contract is live on mainnet; the wallet app is being built, and the preview here uses sample figures. No fee from us. You pay the pool's 0.3% and network gas.</div>
+</div>
+<div class="card chat" style="flex:1 1 340px;min-width:0">
+<div class="row" style="align-items:center"><b>Chat with your agent</b><span class="pill">Restricted key</span></div>
+<div class="me">Buy 5 USDC of KDA</div>
+<div class="ag">Here is the request. Nothing is sent until you confirm.</div>
+<div class="prev">
+<div class="row"><span class="muted">Spend</span><b>5.00 kb-USDC</b></div>
+<div class="row"><span class="muted">You get about</span><b>1,265 KDA</b></div>
+<div class="row"><span class="muted">Left today after this</span><span>45 of 50</span></div>
+<div class="row"><span class="muted">Goes to</span><span>Your wallet only</span></div>
+</div>
+<div class="muted" style="font-size:13px">Sample figures. Try it under Wallet preview.</div>
+</div>
+</div>
+</div>
+
+<section class="s alt"><div class="wrap">
+<h2>How it works</h2>
+<div class="grid">
+<div class="card"><div class="num ok" style="font-weight:700;font-size:22px">1</div><h3>Open a wallet and fund it</h3><p class="muted">Put in kb-USDC, the USDC that arrives on Kadena through the Kinesis bridge. It sits in a vault only the contract can move.</p></div>
+<div class="card"><div class="num ok" style="font-weight:700;font-size:22px">2</div><h3>Set your rules</h3><p class="muted">The most per buy, the most per day, and the highest price you will pay per KDA. You can pause at any time.</p></div>
+<div class="card"><div class="num ok" style="font-weight:700;font-size:22px">3</div><h3>Your agent buys</h3><p class="muted">On your request in the chat, or by a DCA plan you created. Only you can withdraw, to your own account.</p></div>
+</div>
+</div></section>
+
+<section class="s"><div class="wrap">
+<h2>Limits the chain enforces</h2>
+<p class="muted" style="max-width:720px;margin-bottom:24px">These are written into the contract, not into a company's server. The contract is locked: nobody can change it or take its funds, including us.</p>
+<div class="grid">
+<div class="card"><div class="num" style="font-weight:700;font-size:32px">100</div><div class="muted">kb-USDC per buy, at most. You choose a lower limit.</div></div>
+<div class="card"><div class="num" style="font-weight:700;font-size:32px">500</div><div class="muted">kb-USDC per day, at most. You choose a lower limit.</div></div>
+<div class="card"><b>Highest price</b><div class="muted">Every wallet sets one. A buy above it is refused.</div></div>
+<div class="card"><b>One-time requests</b><div class="muted">Each request runs once and expires within an hour.</div></div>
+<div class="card"><b>Pause</b><div class="muted">Stops all buys, plans included. You can still withdraw.</div></div>
+<div class="card"><b>No way out for the agent</b><div class="muted">It cannot withdraw, change rules or name a destination.</div></div>
+</div>
+</div></section>
+
+<section class="s alt"><div class="wrap">
+<h2>Run on mainnet</h2>
+<p class="muted" style="margin-bottom:20px">Deployed on Kadena mainnet, chain 2, on December 15, 2026, and tested the same day with real funds.</p>
+<div class="card" style="overflow-x:auto;padding:6px 14px"><table style="min-width:520px">
+<tr><th scope="row">Agent buy on request</th><td>1 kb-USDC for 253.68 KDA, equal to the quote</td></tr>
+<tr><th scope="row">Agent DCA plan buy</th><td>1 kb-USDC for 253.61 KDA</td></tr>
+<tr><th scope="row">Gas for one buy</th><td>2,833 gas, about 0.00003 KDA</td></tr>
+<tr><th scope="row">Pause, resume, withdraw</th><td>All confirmed; the full balance returned to the owner</td></tr>
+<tr><th scope="row">Contract</th><td style="word-break:break-all">n_f18e05b3cc09a13606f4c05946e2f6c69f73cad8.agentic-wallet</td></tr>
+</table></div>
+</div></section>
+
+<section class="s"><div class="wrap">
+<h2>Good to know</h2>
+<div class="grid">
+<div class="card"><h3>The contract cannot be changed</h3><p class="muted">That protects your funds from us. It also means a fault cannot be patched: a fix would be a new contract you move to yourself.</p></div>
+<div class="card"><h3>kb-USDC has an issuer</h3><p class="muted">The Kinesis bridge administrators can freeze or seize kb-USDC in any account, including a wallet's vault.</p></div>
+<div class="card"><h3>Keep the highest price close to the market</h3><p class="muted">There is no independent price feed on chain. Your highest price is what stops a buy at a pushed-up price.</p></div>
+<div class="card"><h3>Reviewed, not audited</h3><p class="muted">Two automated security reviews, a test network and a mainnet pilot. No human auditing firm has reviewed it. Keep amounts small.</p></div>
+</div>
+<p class="muted" style="font-size:14px;margin-top:32px">Kadena Agentic Wallet · a <a href="/">Kadena Nexus</a> project · <a href="https://kadenascan.com/">KadenaScan</a> · <a href="https://buy.kadena.ws/">Kadeway</a> · <a href="/privacy-policy">Privacy</a></p>
+</div></section>
+</div>
+
+<!-- WALLET -->
+<div class="view" id="v-wallet">
+<div class="app">
+<aside class="side">
+<div class="brand" style="font-weight:700;font-size:18px">Agentic Wallet</div>
+<nav><a class="on" href="#">Home</a><a href="#w-dca">DCA plans</a><a href="#w-act">Activity</a><a href="#w-rules">Rules</a><span>Services <span class="pill" style="background:var(--card);color:var(--muted)">Soon</span></span></nav>
+<div class="card" style="margin-top:auto;padding:14px;font-size:14px"><div class="muted">Owner account</div><b>k:1a2b3c…7d8e9f</b><div class="muted">Kadena mainnet · chain 2</div></div>
+</aside>
+<div class="main">
+<div class="note"><b>Preview.</b> Sample figures only. Nothing on this page connects to a wallet or touches the chain. The real wallet app is being built.</div>
+<div class="row" style="flex-wrap:wrap;align-items:center">
+<div><h1 style="font-size:28px;font-weight:600">Your wallet</h1><div class="muted" style="font-size:14px">Sample figures</div></div>
+<div class="chips"><button class="btn w" data-pause>Pause</button><button class="btn">Add kb-USDC</button><button class="btn p">Withdraw</button></div>
+</div>
+<div class="banner hide" data-banner>The wallet is paused. Your agent cannot buy and plans do not run. You can still withdraw.</div>
+<div class="grid">
+<div class="card"><div class="muted" style="font-size:14px">To spend</div><div class="num" style="font-weight:700;font-size:28px"><span data-usdc>38.00</span> <span class="muted" style="font-size:15px;font-weight:500">kb-USDC</span></div></div>
+<div class="card"><div class="muted" style="font-size:14px">Bought</div><div class="num" style="font-weight:700;font-size:28px"><span data-kda>2,536.8</span> <span class="muted" style="font-size:15px;font-weight:500">KDA</span></div></div>
+<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="row" style="font-size:14px"><span class="muted">Used today</span><span><span data-spent>5</span> of 50 kb-USDC</span></div><div class="track"><i data-bar style="width:10%"></i></div><div class="muted" style="font-size:14px">Resets at 00:00 UTC</div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
+<div class="card chat" style="flex:3 1 380px;min-width:0">
+<div class="row" style="align-items:center"><h2 style="font-size:20px;font-weight:600">Chat with your agent</h2><span class="pill">Restricted key</span></div>
+<div class="chat" data-chat></div>
+<div class="chips"><button class="chip t" data-ask="buy">Buy 5 USDC of KDA</button><button class="chip" data-ask="left">What is left today?</button><button class="chip" data-ask="plan">Run my plan now</button></div>
+<div style="display:flex;gap:10px"><input aria-label="Message your agent" placeholder="Message your agent"><button class="btn p" data-send>Send</button></div>
+</div>
+<div style="flex:2 1 280px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<div class="card" id="w-rules"><div class="row" style="align-items:center;margin-bottom:6px"><h2 style="font-size:20px;font-weight:600">Your rules</h2><button class="chip">Change</button></div>
+<table><tr><th scope="row">Per buy</th><td class="r"><b>10</b> kb-USDC · max 100</td></tr><tr><th scope="row">Per day</th><td class="r"><b>50</b> kb-USDC · max 500</td></tr><tr><th scope="row">Highest price</th><td class="r"><b>0.004129</b> per KDA</td></tr><tr><th scope="row">Agent key</th><td class="r">4f5a6b…c1d2e3</td></tr></table></div>
+<div class="card" id="w-dca" style="display:flex;flex-direction:column;gap:10px"><div class="row" style="align-items:center"><h2 style="font-size:20px;font-weight:600">DCA plan</h2><span class="pill">Active</span></div><div><b>5 kb-USDC</b> every day · <span data-plan>4</span> of 10 buys done</div><div class="track"><i data-planbar style="width:40%"></i></div><div class="muted" style="font-size:14px">Skipped if the price is above your highest price.</div></div>
+</div>
+</div>
+<div class="card" id="w-act"><h2 style="font-size:20px;font-weight:600;margin-bottom:6px">Recent activity</h2><div style="overflow-x:auto"><table style="min-width:560px"><thead><tr><th>When</th><th>What</th><th class="r">Spent</th><th class="r">Received</th><th>Result</th></tr></thead><tbody data-act>
+<tr><td>Today 09:00</td><td>DCA plan buy</td><td class="r">5.00</td><td class="r">1,268.4 KDA</td><td class="ok">Done</td></tr>
+<tr><td>Yesterday 21:14</td><td>Agent buy, from chat</td><td class="r">20.00</td><td class="r">–</td><td class="no">Refused · above the per-buy limit</td></tr>
+<tr><td>Yesterday 09:00</td><td>DCA plan buy</td><td class="r">5.00</td><td class="r">1,271.0 KDA</td><td class="ok">Done</td></tr>
+</tbody></table></div></div>
+</div>
+</div>
+</div>
+
+<!-- EXTENSION -->
+<div class="view" id="v-ext">
+<div class="stage">
+<p class="note" style="max-width:380px"><b>Preview.</b> The Chrome extension is planned and not in the store yet. Popup shown at its real size, with sample figures.</p>
+<div class="pop">
+<header><div class="brand" style="font-weight:700;font-size:15px">Agentic Wallet</div><div style="display:flex;gap:6px"><button class="sm" style="border:1.5px solid var(--orange);color:var(--orange)" data-pause>Pause</button><button class="sm" data-go="wallet">Open in a tab</button></div></header>
+<div style="flex:none;padding:12px 12px 8px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px">
+<div class="card" style="flex:1;min-width:0;padding:10px 12px;border-radius:14px"><div class="muted" style="font-size:12px">To spend</div><div class="num" style="font-weight:700;font-size:20px"><span data-usdc>38.00</span> <span class="muted" style="font-size:12px;font-weight:500">kb-USDC</span></div></div>
+<div class="card" style="flex:1;min-width:0;padding:10px 12px;border-radius:14px"><div class="muted" style="font-size:12px">Bought</div><div class="num" style="font-weight:700;font-size:20px"><span data-kda>2,536.8</span> <span class="muted" style="font-size:12px;font-weight:500">KDA</span></div></div>
+</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:12px"><span class="muted" style="white-space:nowrap">Today <span data-spent>5</span> of 50</span><div class="track" style="flex:1;height:6px"><i data-bar style="width:10%"></i></div><b data-status class="ok">Active</b></div>
+</div>
+<div class="chat" data-chat style="flex:1;min-height:0;overflow-y:auto;padding:4px 12px 8px;gap:8px"></div>
+<div style="flex:none;padding:0 12px 8px;display:flex;gap:6px;overflow-x:auto"><button class="chip t" style="min-height:36px;font-size:13px;white-space:nowrap" data-ask="buy">Buy 5 USDC of KDA</button><button class="chip" style="min-height:36px;font-size:13px;white-space:nowrap" data-ask="left">Left today?</button><button class="chip" style="min-height:36px;font-size:13px;white-space:nowrap" data-ask="plan">Run plan</button></div>
+<div style="flex:none;padding:0 12px 10px;display:flex;gap:8px"><input aria-label="Message your agent" placeholder="Message your agent" style="min-height:42px;background:var(--card)"><button class="btn p" style="min-height:42px" data-send>Send</button></div>
+<div class="tabs"><a class="on" href="#">Home</a><a href="#">DCA</a><a href="#">Activity</a><a href="#">Rules</a></div>
+</div>
+<p class="muted" style="font-size:14px;text-align:center;max-width:380px">Owner actions that need a signature (fund, rules, withdraw) open the wallet in a tab.</p>
+</div>
+</div>
+
+<script>
+var S={paused:false,usdc:38,kda:2536.8,spent:5,plan:4,msgs:[{t:'ag',x:'I can buy KDA inside your rules, run your DCA plans and report what I did. What would you like?'}],pending:null};
+var PER_BUY=10,PER_DAY=50,RATE=253.04;
+function $(q){return Array.prototype.slice.call(document.querySelectorAll(q));}
+function f(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function say(t,x){S.msgs.push({t:t,x:x});}
+function request(kind,amt){
+  S.pending=null;
+  if(S.paused){say('ref','Refused by the wallet: it is paused. Nothing was sent.');return;}
+  if(amt>PER_BUY){say('ref','Refused by the wallet: '+f(amt,2)+' is above your per-buy limit of '+PER_BUY+' kb-USDC. Nothing was sent.');return;}
+  if(S.spent+amt>PER_DAY){say('ref','Refused by the wallet: that would pass your daily limit of '+PER_DAY+' kb-USDC. Nothing was sent.');return;}
+  if(amt>S.usdc){say('ref','Refused by the wallet: not enough kb-USDC in the vault. Nothing was sent.');return;}
+  S.pending={kind:kind,amt:amt};
+}
+function ask(kind,text){
+  if(kind==='buy'){say('me','Buy 5 USDC of KDA');request('buy',5);}
+  else if(kind==='plan'){say('me','Run my plan now');if(S.plan>=10){say('ag','Your plan has finished all 10 buys.');}else request('plan',5);}
+  else if(kind==='left'){say('me','What is left today?');say('ag','You have used '+S.spent+' of '+PER_DAY+' kb-USDC today, so '+(PER_DAY-S.spent)+' is left. The vault holds '+f(S.usdc,2)+' kb-USDC.');}
+  else{say('me',text);var m=text.match(/(\d+(\.\d+)?)/);if(/buy/i.test(text)&&m){request('buy',parseFloat(m[1]));}else{say('ag','In this preview I understand buy requests, for example "Buy 5 USDC of KDA".');}}
+  draw();
+}
+function confirmBuy(){var p=S.pending;if(!p)return;S.pending=null;
+  if(S.paused){say('ref','Refused by the wallet: it is paused. Nothing was sent.');draw();return;}
+  var got=p.amt*RATE;S.usdc-=p.amt;S.kda+=got;S.spent+=p.amt;if(p.kind==='plan')S.plan++;
+  say('ag','Done. Bought '+f(got,1)+' KDA for '+f(p.amt,2)+' kb-USDC. It is in your wallet, and '+(PER_DAY-S.spent)+' kb-USDC is left for today.');
+  var tr=document.createElement('tr');tr.innerHTML='<td>Just now</td><td>'+(p.kind==='plan'?'DCA plan buy':'Agent buy, from chat')+'</td><td class="r">'+f(p.amt,2)+'</td><td class="r">'+f(got,1)+' KDA</td><td class="ok">Done</td>';
+  var b=document.querySelector('[data-act]');b.insertBefore(tr,b.firstChild);draw();}
+function draw(){
+  $('[data-usdc]').forEach(function(e){e.textContent=f(S.usdc,2);});
+  $('[data-kda]').forEach(function(e){e.textContent=f(S.kda,1);});
+  $('[data-spent]').forEach(function(e){e.textContent=S.spent;});
+  $('[data-bar]').forEach(function(e){e.style.width=Math.min(100,S.spent/PER_DAY*100)+'%';});
+  $('[data-plan]').forEach(function(e){e.textContent=S.plan;});
+  $('[data-planbar]').forEach(function(e){e.style.width=S.plan*10+'%';});
+  $('[data-pause]').forEach(function(e){e.textContent=S.paused?'Resume':'Pause';});
+  $('[data-banner]').forEach(function(e){e.classList.toggle('hide',!S.paused);});
+  $('[data-status]').forEach(function(e){e.textContent=S.paused?'Paused':'Active';e.className=S.paused?'no':'ok';});
+  var h=S.msgs.slice(-6).map(function(m){return '<div class="'+m.t+'">'+esc(m.x)+'</div>';}).join('');
+  if(S.pending){var p=S.pending;h+='<div class="prev"><b>Nothing is sent until you confirm</b><div class="row"><span class="muted">Spend</span><b>'+f(p.amt,2)+' kb-USDC</b></div><div class="row"><span class="muted">You get about</span><b>'+f(p.amt*RATE,0)+' KDA</b></div><div class="row"><span class="muted">Goes to</span><span>Your wallet only</span></div><div style="display:flex;gap:8px;margin-top:4px"><button class="btn p" style="flex:1;min-height:42px" data-ok>Confirm</button><button class="btn" style="flex:1;min-height:42px;background:transparent" data-cancel>Cancel</button></div></div>';}
+  $('[data-chat]').forEach(function(e){e.innerHTML=h;e.scrollTop=e.scrollHeight;});
+}
+function show(v){$('.view').forEach(function(e){e.classList.toggle('on',e.id==='v-'+v);});$('.bar [data-v]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v);});window.scrollTo(0,0);}
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('button,a');if(!t)return;
+  if(t.dataset.v)show(t.dataset.v);
+  else if(t.dataset.go)show(t.dataset.go);
+  else if(t.id==='theme'){var l=document.documentElement.dataset.theme==='light';document.documentElement.dataset.theme=l?'dark':'light';t.textContent=l?'Light mode':'Dark mode';}
+  else if(t.hasAttribute('data-pause')){S.paused=!S.paused;if(S.paused)S.pending=null;draw();}
+  else if(t.dataset.ask)ask(t.dataset.ask);
+  else if(t.hasAttribute('data-ok'))confirmBuy();
+  else if(t.hasAttribute('data-cancel')){S.pending=null;say('ag','Canceled. Nothing was sent.');draw();}
+  else if(t.hasAttribute('data-send')){var i=t.parentNode.querySelector('input');if(i.value.trim()){ask('text',i.value.trim());i.value='';}}
+  else if(t.tagName==='A'&&t.getAttribute('href')==='#')ev.preventDefault();
+});
+document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.tagName==='INPUT'){var v=ev.target.value.trim();if(v){ask('text',v);ev.target.value='';}}});
+draw();
+</script>
+</body>
+</html>
