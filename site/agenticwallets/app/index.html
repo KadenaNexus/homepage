@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.chainweb-community.org; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.chainweb-community.org wss://relay.walletconnect.org wss://relay.walletconnect.com https://*.walletconnect.org https://*.walletconnect.com; frame-src https://verify.walletconnect.org https://verify.walletconnect.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kadena Agentic Wallet app | Kadena Nexus</title>
@@ -80,6 +80,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .cols>div{display:flex;flex-direction:column;gap:9px;min-width:0}
 .cols h2{font-size:15px}
+#modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#modal-box{max-width:380px;width:100%;align-items:center;text-align:center;max-height:100%;overflow:auto}
+#modal-box .row{width:100%;align-items:center}
+#modal-box a.btn{text-decoration:none}
 #toast{flex:none;min-height:20px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #toast.good{color:var(--teal)}#toast.bad{color:var(--bad)}
 #notes{list-style:none;margin:0;padding:0;font-size:13px}#notes li{padding:4px 0;border-bottom:1px solid var(--line);word-break:break-word}
@@ -88,13 +92,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 </style>
 </head>
 <body>
-<div id="ask" hidden>Approve in eckoWALLET. If no window opened, click the eckoWALLET icon in your browser toolbar.</div>
+<div id="ask" hidden><span id="ask-text"></span> <button id="resend" class="chip" style="background:#fff;color:#1D1600;border-color:#1D1600" hidden>Send again</button></div>
+<div id="modal" hidden><div id="modal-box" class="card"></div></div>
 <header class="top">
 <a class="brand" href="/agenticwallets/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="var(--teal)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="22" height="16" rx="4"></rect><path d="M3 12h22"></path><circle cx="19.5" cy="17.5" r="1.6"></circle></svg><h1 style="font-size:18px">Kadena Agentic Wallet</h1></a>
 <div class="chips">
 <span class="small muted" id="chainline">Reading the contract…</span>
 <span class="small" id="acct">Not connected</span>
 <button class="btn p" id="btn-connect" data-act="connect">Connect eckoWALLET</button>
+<button class="chip" id="btn-disconnect" data-act="disconnect" hidden>Disconnect</button>
 <button class="chip" data-act="refresh">Refresh</button>
 <button class="chip" id="theme">Light mode</button>
 </div>
@@ -112,8 +118,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <div class="node"><span class="small muted">You hold</span><b>KDA</b></div>
 </div>
 <h2>A wallet your agent can buy from, and never withdraw from</h2>
-<p class="muted">Connect eckoWALLET on Mainnet to open or manage your wallet.</p>
-<button class="btn p" data-act="connect">Connect eckoWALLET</button>
+<p class="muted">Connect your Kadena wallet on Mainnet: eckoWALLET on a computer, or a phone wallet.</p>
+<div class="chips" style="justify-content:center"><button class="btn p" id="btn-connect2" data-act="connect">Connect eckoWALLET</button><button class="btn" id="btn-wc" data-act="connect-wc" hidden>Phone wallet</button></div>
 </section>
 
 <section class="card center" id="v-setup" hidden style="text-align:left;align-items:stretch">
