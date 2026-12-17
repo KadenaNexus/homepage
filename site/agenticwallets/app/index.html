@@ -76,6 +76,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .head+.abar+.abody,.head+.abody{padding-top:14px}
 /* cards */
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.card.pick{border:1.5px solid var(--acc)}
 .kind{font-size:13px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.6px}
 .card.hero{background:var(--navy);border:0;color:#E8EEF8;border-radius:22px;padding:18px 20px;gap:14px}
 [data-theme=dark] .card.hero{background:var(--deep)}
@@ -208,7 +209,9 @@ body{display:flex;flex-direction:column}
 #p-plans>:not(.card){grid-column:1}
 #p-pay{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
 #p-settings{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:14px;align-items:start}
-#p-funds,#p-activity{width:100%;max-width:640px;margin:0 auto}
+#p-activity{width:100%;max-width:640px;margin:0 auto}
+#p-funds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;align-items:start}
+#p-funds>p{grid-column:1/-1}
 #v-setup .abar,#v-setup .abody{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
 .welcome{align-items:center}
 .welcome .acts{width:100%;max-width:420px}
@@ -325,10 +328,13 @@ body{display:flex;flex-direction:column}
 </div>
 
 <div class="pane" id="p-funds" hidden>
+<p class="small muted">Three ways to put dollars in the wallet. The agent spends kb-USDC, the Kinesis bridge's USDC on Kadena.</p>
+<div class="card pick"><span class="kind">1 · From my Kadena account (kb-USDC)</span>
 <div class="row" style="align-items:center"><span class="small muted">In your account: <b id="own2">–</b></span><button class="chip" data-act="fund-max">Use all</button></div>
 <div class="form"><label>Add kb-USDC<input id="in-add" inputmode="decimal"></label><button class="btn p" data-act="fund">Add funds</button></div>
-<div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>kb-USDC comes from your connected wallet. You approve it there.</span></div>
-<div class="card"><span class="kind">No kb-USDC yet?</span><span class="small muted">Bring USDC from Ethereum with Kadeway. It arrives as kb-USDC in your own Kadena account, usually in 15 to 30 minutes. Then come back here and add it. USDT is coming.</span><a class="btn wide" href="https://buy.kadena.ws/?to=kb-usdc" target="_blank" rel="noopener">Get kb-USDC on Kadeway</a></div>
+<span class="small muted">kb-USDC comes from your connected wallet. You approve it there.</span></div>
+<div class="card"><span class="kind">2 · USDC from Ethereum, with MetaMask</span><span class="small muted">Kadeway sends your USDC over the Kinesis bridge. It arrives as kb-USDC in your own Kadena account, usually in 15 to 30 minutes. Then come back and add it above.</span><a class="btn wide" href="https://buy.kadena.ws/?to=kb-usdc" target="_blank" rel="noopener">Get kb-USDC on Kadeway</a></div>
+<div class="card"><div class="row" style="align-items:center"><span class="kind">3 · Deposit USDT or USDC to an address</span><span class="pill wait">Coming</span></div><span class="small muted">Send from an exchange or any wallet to your own deposit address on Ethereum. No MetaMask and no ETH needed. It will arrive as kb-USDC in your Kadena account.</span><button class="btn wide" disabled>Show my deposit address</button></div>
 </div>
 
 <div class="pane" id="p-settings" hidden>
