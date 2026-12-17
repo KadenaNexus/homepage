@@ -356,7 +356,7 @@ body{display:flex;flex-direction:column}
 <div class="stack" id="dep-box" hidden>
 <div class="qr" id="dep-qr"></div>
 <div class="addr-row"><span class="mono" id="dep-addr" style="white-space:normal;overflow-wrap:anywhere"></span><button class="copy" data-act="dep-copy">Copy</button></div>
-<dl class="facts"><div><dt>Accepts</dt><dd>USDT or USDC</dd></div><div><dt>Minimum</dt><dd>10 USDT or USDC</dd></div><div><dt>Fee</dt><dd>Ethereum gas, at most 1 USDC</dd></div><div><dt>Arrives</dt><dd>Usually within 10 minutes</dd></div><div><dt>Goes to</dt><dd>Your own Kadena account, as kb-USDC</dd></div></dl>
+<dl class="facts"><div><dt>Accepts</dt><dd>USDT or USDC</dd></div><div><dt>Minimum</dt><dd id="dep-min">–</dd></div><div><dt>Fee</dt><dd id="dep-fee">–</dd></div><div><dt>Arrives</dt><dd>Usually within 10 minutes</dd></div><div><dt>Goes to</dt><dd>Your own Kadena account, as kb-USDC</dd></div></dl>
 <div class="card"><span class="kind">Status</span><span id="dep-status"></span><span class="small muted">In your Kadena account now: <b id="dep-own">–</b></span>
 <div class="row two"><button class="btn" data-act="deposit">Check again</button><button class="btn p" data-tab="funds">Add it to the wallet</button></div></div>
 <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>This address is yours alone: it is worked out from your Kadena key and can only send to your Kadena account. It is one-way. A deposit cannot be sent back on Ethereum, and other tokens sent here are lost. Forwarding is done by a Kadena Nexus service; if it is down or Ethereum gas is very high, your deposit waits at the address and is not lost.</span></div>
@@ -398,6 +398,6 @@ body{display:flex;flex-direction:column}
 </div>
 </div>
 <p class="static-about">Real funds on Kadena mainnet. The contract is locked and not audited. Start small. <a href="/agenticwallets/">About</a> · <a href="/">Kadena Nexus</a></p>
-<script src="app.js?v=131fdb9a2079"></script>
+<script src="app.js?v=cc78716e99dc"></script>
 </body>
 </html>
