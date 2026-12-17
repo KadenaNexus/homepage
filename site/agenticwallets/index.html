@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,149 +15,209 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kadena.ws/og/og-home.jpg">
 <meta name="twitter:site" content="@KadenaNexus">
-<meta name="theme-color" content="#0B1F24">
+<meta name="theme-color" content="#0A1322">
 <link rel="icon" href="/favicon.ico">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Kadena Agentic Wallet","url":"https://kadena.ws/agenticwallets/","description":"A wallet you open for your AI agent on Kadena. You set a per-buy limit, a daily limit and a highest price; the agent buys KDA inside them and can never withdraw.","isPartOf":{"@type":"WebSite","name":"Kadena Nexus","url":"https://kadena.ws/"},"publisher":{"@type":"Organization","name":"Kadena Nexus","url":"https://kadena.ws/"}}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-:root{--bg:#0B1F24;--card:#133039;--line:#1F4651;--text:#EAF4F3;--muted:#A7C2C2;--teal:#2DD4BF;--tealbg:#0E3F3A;--orange:#F7A654;--warnbg:#3A2A14;--ink:#06201F;--page:#061418;--nav:#0E272E}
-[data-theme=light]{--bg:#F4F8F7;--card:#FFFFFF;--line:#D3E2E0;--text:#0B1F24;--muted:#4A6466;--teal:#0F766E;--tealbg:#D5F3EC;--orange:#B45309;--warnbg:#FDEBD2;--ink:#FFFFFF;--page:#E4EDEB;--nav:#FFFFFF}
+/* Same layout as the Kuantum home page. Own colors: indigo, mint, periwinkle, amber. Fonts are the wallet app's bundled files. */
+@font-face{font-family:"Bricolage Grotesque";src:url("app/fonts/bricolage-grotesque.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("app/fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--navy:#0A1322;--deep:#122544;--ind:#2F4FA3;--peri:#8FB2FF;--mint:#3EE0B5;--amber:#F4B740;--ink:#E8EEF8;--soft:#B9C6DD;--muted:#8E9DB8;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--font:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+html,body{margin:0}
+html{background:#060B15;scroll-behavior:smooth}
+body{font:400 17px/1.6 var(--font);color:var(--ink);background:radial-gradient(ellipse 120% 900px at 70% 0%,#1A2C55 0%,#0A1322 55%,#060B15 100%) no-repeat,#060B15;min-height:100vh}
+a{color:var(--peri)}
 h1,h2,h3,p{margin:0}
-h1,h2,.num,.brand{font-family:'Space Grotesk',Inter,system-ui,sans-serif}
-a{color:var(--teal);text-decoration:none}
-button{font:inherit;cursor:pointer;color:inherit}
-.muted{color:var(--muted)}
-.nx{background:var(--nav);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;font-size:14px}.nx a{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-weight:600}.nx span{color:var(--muted)}.nx a:last-child{color:var(--teal);font-weight:500}
-.note{background:var(--tealbg);color:var(--text);border-radius:14px;padding:12px 16px;font-size:15px}
-.bar{position:sticky;top:0;z-index:5;background:var(--nav);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
-.bar button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:600}
-.bar button[aria-pressed=true]{background:var(--teal);color:var(--ink);border-color:var(--teal)}
-.view{display:none;background:var(--bg)}.view.on{display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
-.btn.p{background:var(--teal);color:var(--ink);border-color:var(--teal)}
-.btn.w{background:transparent;border:1.5px solid var(--orange);color:var(--orange)}
-.btn.big{min-height:52px;padding:0 24px;font-size:17px;border-radius:14px}
-.card{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
-.pill{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--tealbg);color:var(--teal)}
-.row{display:flex;justify-content:space-between;gap:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.alt{background:var(--nav)}
-section.s{padding:56px 0}
-section.s h2{font-size:32px;line-height:1.15;font-weight:600;margin-bottom:24px}
-.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding:40px 0 56px}
-.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.06;letter-spacing:-.02em}
-.me{align-self:flex-end;max-width:88%;background:var(--teal);color:var(--ink);padding:9px 13px;border-radius:14px 14px 4px 14px}
-.ag{align-self:flex-start;max-width:88%;background:var(--tealbg);padding:9px 13px;border-radius:14px 14px 14px 4px}
-.prev{border:1.5px solid var(--teal);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:7px}
-.ref{border:1.5px solid var(--orange);border-radius:16px;padding:14px;color:var(--orange)}
-.chat{display:flex;flex-direction:column;gap:10px}
+:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+header.top{padding:22px 0}
+header.top .wrap{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:700 22px var(--display)}
+.brand svg{width:36px;height:36px;border-radius:9px;flex:none}
+header.top nav{margin-left:auto;display:flex;gap:22px;font-size:15px}
+header.top nav a{color:var(--soft);text-decoration:none}
+header.top nav a:hover{color:#fff}
+.shero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding:40px 0 72px}
+.eyebrow{font:600 13px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--peri)}
+.shero h1{font:700 clamp(38px,6vw,66px)/1.03 var(--display);margin:14px 0 18px;letter-spacing:-.02em;color:#fff}
+.lede{font-size:20px;color:var(--soft);max-width:36ch}
+.kinds{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:16px;color:var(--soft);max-width:46ch}
+.kinds li{padding-left:18px;position:relative}
+.kinds li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.kinds b{color:#fff;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:14px;font:700 17px var(--font);text-decoration:none;border:0}
+.cta.primary{background:var(--mint);color:var(--navy)}
+.cta.ghost{border:1.5px dashed var(--peri);color:#fff;background:transparent;opacity:.75}
+.status{display:flex;gap:9px;align-items:baseline;margin-top:22px;font-size:14px;color:var(--muted);max-width:52ch}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none;transform:translateY(-1px)}
+.phone{justify-self:center;width:min(340px,100%);height:600px;border-radius:30px;overflow:hidden;pointer-events:none;
+box-shadow:0 0 0 1px rgba(143,178,255,.3),0 0 0 8px rgba(143,178,255,.05),0 30px 80px rgba(0,0,0,.55),0 0 100px rgba(62,224,181,.10)}
+section.band{padding:64px 0;border-top:1px solid rgba(255,255,255,.08)}
+.band h2{font:700 clamp(28px,3.4vw,40px)/1.1 var(--display);margin:0 0 12px;color:#fff}
+.sub{color:var(--soft);max-width:60ch;margin:0 0 34px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.scard{background:rgba(18,37,68,.55);border:1px solid rgba(143,178,255,.18);border-radius:18px;padding:22px}
+.scard h3{font:700 20px var(--display);margin:0 0 8px;color:#fff}
+.scard p{color:var(--soft);font-size:16px}
+.tag{display:inline-block;font:700 11px var(--font);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 9px;margin-bottom:12px}
+.tag.ok{color:#9FF3DA;background:#0D3A33;border:1px solid #1E7F6B}
+.tag.wait{color:#FFDD9A;background:#3A2B08;border:1px solid #7A5A12}
+.snotice{background:#101C36;border:1px solid #2F4FA3;color:#D5E0F8;border-radius:16px;padding:20px 22px}
+.snotice ul{margin:8px 0 0;padding-left:20px}.snotice li{margin:4px 0}
+footer.site{padding:34px 0 48px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:14px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+footer.site a{color:var(--soft)}
+@media (max-width:860px){.shero{grid-template-columns:1fr;padding-top:20px}.grid3{grid-template-columns:1fr}header.top nav{display:none}}
+
+.cta.ghost{opacity:1;border-style:solid}
+.grid3.six{row-gap:18px}
+.scard .big{font:700 34px/1 var(--display);color:#fff;display:block;margin-bottom:8px}
+.snotice code{font:13px var(--mono);word-break:break-all;color:#fff}
+/* the wallet preview in the hero (a still picture of the app's home screen) */
+.aw{--bg:#F3F6FB;--card:#FFFFFF;--line:#D7DFEC;--ink:#101D33;--soft:#2F3F5C;--muted:#55657F;--acc:#2F4FA3;--seg:#DFE6F2;--note:#E1E9F8;--ok:#12705A;--bad:#A32A1E;
+background:var(--bg);color:var(--ink);display:flex;flex-direction:column;font:400 16px/1.4 var(--font);height:100%;min-height:0}
+.aw h2{font-family:var(--display)}
+.screen{flex:1;display:flex;flex-direction:column;min-height:0}
+.icon{width:44px;height:44px;border:0;background:transparent;color:var(--acc);border-radius:12px;display:inline-flex;align-items:center;justify-content:center;position:relative;flex:none}
+.icon svg{width:22px;height:22px}
+.icon .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 2px var(--bg)}
+.abody{flex:1;display:flex;flex-direction:column;gap:14px;padding:4px 20px 22px;overflow-y:auto;min-height:0;scrollbar-width:thin}
+.abody>*{flex-shrink:0}
+.small{font-size:13px;line-height:1.45;color:var(--muted)}
+.btn{min-height:54px;border:0;border-radius:14px;background:var(--mint);color:#0A1322;font-weight:700;font-size:17px;width:100%;padding:0 16px}
+.btn.line{background:var(--card);border:1.5px solid var(--acc);color:var(--acc);font-weight:600}
+.btn.quiet{background:transparent;color:var(--acc);font-weight:600;min-height:44px}
+.btn.danger{background:transparent;border:1.5px solid var(--bad);color:var(--bad);font-weight:600}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.head{padding:8px 20px 0;display:flex;flex-direction:column;gap:10px;flex:none}
+.head .line1{display:flex;align-items:center;gap:2px;min-height:48px}
+.head .name{font:700 22px var(--display);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.net{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--acc);padding:5px 8px;white-space:nowrap}
+.net i{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.head .icon:last-child{margin-right:-10px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--seg);border-radius:14px;padding:4px}
+.tabs button{min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--soft);font-weight:600;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.head+.abody{padding-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card .kind{font-size:13px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.6px}
+.card.hero{background:var(--navy);border:0;color:#E8EEF8;border-radius:22px;padding:18px 20px;gap:14px}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9FF3DA;background:#0D3A33;border:1px solid #1E7F6B;border-radius:999px;padding:5px 10px}
+.pill.wait{color:#FFDD9A;background:#3A2B08;border-color:#7A5A12}
+.hero-row{display:flex;align-items:center;gap:14px}
+.hero-text{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.cap{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#93A2BD}
+.amount{font:700 36px/1.05 var(--display);letter-spacing:-.5px;color:#fff;overflow-wrap:anywhere}
+.unit{font-size:15px;font-weight:600;color:var(--peri)}.got{font-size:13px;color:#C6D2E8;margin-top:4px}
+.ring{flex:none;display:block}
+.ring .d{fill:#35508A}.ring .d.on{fill:var(--amber)}.ring .d.free{fill:var(--peri)}
+.ring-cap{font:600 8.5px var(--font);letter-spacing:.12em;fill:#93A2BD}
+.ring-num{font:700 22px var(--display);fill:#fff}
+.addr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#101D38;border-radius:12px;padding:4px 4px 4px 14px}
+.addr-row .mono{font:14px var(--mono);color:#C6D2E8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{min-width:76px;min-height:44px;border:0;border-radius:10px;background:var(--ind);color:#fff;font-weight:600;font-size:14px}
+.say{display:flex;gap:8px}
+.say input,.field input{flex:1;min-width:0;width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:13px 14px;font-size:16px}
+.say button{min-width:72px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:600}
-.chip{color:var(--text)}a.btn{text-decoration:none;color:var(--text)}a.btn.p{color:var(--ink)}.chip.t{border-color:var(--teal);background:var(--tealbg);color:var(--teal)}
-input{flex:1;min-width:0;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
-.track{height:8px;border-radius:999px;background:var(--line)}.track i{display:block;height:100%;border-radius:999px;background:var(--teal)}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--muted)}tr:last-child td,tr:last-child th{border-bottom:0}
-.r{text-align:right}.ok{color:var(--teal)}.no{color:var(--orange)}
-.app{display:flex;flex-wrap:wrap;min-height:80vh}
-.side{flex:1 1 210px;background:var(--nav);padding:20px 16px;display:flex;flex-direction:column;gap:18px}
-.side nav{display:flex;flex-direction:column;gap:4px}
-.side nav a,.side nav span{min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-radius:12px;color:var(--muted);font-weight:500}
-.side nav a.on{background:var(--tealbg);color:var(--teal)}
-.main{flex:999 1 520px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:18px}
-.banner{background:var(--warnbg);color:var(--orange);border-radius:14px;padding:12px 16px;font-weight:500}
-.stage{padding:32px 16px 48px;display:flex;flex-direction:column;align-items:center;gap:16px}
-.pop{width:380px;max-width:100%;height:600px;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.pop header{flex:none;height:52px;padding:0 12px;background:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:8px}
-.pop .sm{height:36px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:600}
-.pop .tabs{flex:none;height:52px;background:var(--nav);display:flex;font-size:13px;font-weight:600}
-.pop .tabs a{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted)}
-.pop .tabs a.on{color:var(--teal);box-shadow:inset 0 2px 0 var(--teal)}
-.hide{display:none!important}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--acc);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:600;line-height:1}
+.msg{font-size:15px;line-height:1.45;border-radius:14px;padding:11px 14px;background:var(--note);color:var(--ink)}
+.msg.me{align-self:flex-end;background:var(--navy);color:#fff;max-width:85%}
+.msg.prev{background:var(--card);border:1.5px solid var(--acc);display:flex;flex-direction:column;gap:10px}
+.phone .head .name{font-size:19px}.phone .head .icon{width:38px}.phone .net{padding:5px 4px}
 </style>
 </head>
 <body>
-<div class="nx"><a href="/"><img src="/nexus-mark.png" alt="" width="22" height="19">Kadena Nexus</a><span>Kadena Agentic Wallet</span><a href="/">Part of Kadena Nexus</a></div>
-<!-- HOME PAGE -->
-<div class="view on">
-<div class="wrap">
-<div class="row" style="align-items:center;padding:18px 0;flex-wrap:wrap">
-<div class="brand" style="font-weight:700;font-size:20px">Kadena Agentic Wallet</div>
-<div class="chips"><button class="chip" id="theme">Light mode</button><a class="btn p" href="app/">Open wallet</a></div>
-</div>
-<div class="hero">
-<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px">
-<span class="pill" style="align-self:flex-start">Live on Kadena mainnet</span>
-<h1>Let your AI agent buy KDA. Keep the keys and the limits.</h1>
-<p class="muted" style="font-size:19px">You fund a wallet and set the rules. Your agent buys KDA inside them, on request or on a schedule. It has no way to take the money out.</p>
-<div class="chips"><a class="btn p big" href="app/">Open wallet</a><a class="btn big" href="#how">How it works</a></div>
-<div class="muted" style="font-size:14px">A Kadena Nexus project. No fee from us. You pay the pool's 0.3% and network gas.</div>
-</div>
-<div class="card chat" style="flex:1 1 340px;min-width:0">
-<div class="row" style="align-items:center"><b>Chat with your agent</b><span class="pill">Restricted key</span></div>
-<div class="me">Buy 5 USDC of KDA</div>
-<div class="ag">Here is the request. Nothing is sent until you confirm.</div>
-<div class="prev">
-<div class="row"><span class="muted">Spend</span><b>5.00 kb-USDC</b></div>
-<div class="row"><span class="muted">You get about</span><b>1,265 KDA</b></div>
-<div class="row"><span class="muted">Left today after this</span><span>45 of 50</span></div>
-<div class="row"><span class="muted">Goes to</span><span>Your wallet only</span></div>
-</div>
-<div class="muted" style="font-size:13px">Example figures.</div>
-</div>
-</div>
-</div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/agenticwallets/"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#122544"/><circle cx="18" cy="18" r="11" fill="none" stroke="#8FB2FF" stroke-width="1.6" stroke-dasharray="1.2 4.56" stroke-linecap="round"/><path d="M12.5 23.5 18 11l5.5 12.5" fill="none" stroke="#3EE0B5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="20" r="1.9" fill="#F4B740"/></svg>Agentic Wallet</a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#limits">Limits</a><a href="#agent">What the agent does</a><a href="#status">Good to know</a><a href="app/">Open wallet</a></nav>
+</div></header>
+<main>
+  <div class="wrap shero">
+    <div>
+      <div class="eyebrow">AI agent wallet on Kadena</div>
+      <h1>Your agent buys KDA. You set the limits.</h1>
+      <p class="lede">Your AI agent buys KDA and soon pays x402 sellers, inside limits you set and the chain enforces.</p>
+      <ul class="kinds">
+        <li><b>Buy</b> – KDA from the Kadeway pool with kb-USDC, live today</li>
+        <li><b>Plans</b> – repeat buys (DCA) inside the same limits</li>
+        <li><b>Pay</b> – x402 sellers and agent services from the wallet, coming</li>
+      </ul>
+      <div class="actions">
+        <a class="cta primary" href="app/">Open wallet</a>
+        <a class="cta ghost" href="#how">How it works</a>
+      </div>
+      <div class="status"><i></i><span>Live on Kadena mainnet. The contract is locked: no upgrades and no admin. Works with eckoWALLET on a computer and with phone wallets.</span></div>
+    </div>
+    <div class="phone" role="img" aria-label="The wallet home screen: amount to spend, what is left today, and the agent command box. Sample figures.">
+      <div class="aw" aria-hidden="true"><div class="screen">
+        <div class="head"><div class="line1"><span class="name">Agentic Wallet</span><span class="net"><i></i>Mainnet</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></span></div>
+        <div class="tabs"><button tabindex="-1" aria-selected="true">Buy</button><button tabindex="-1">Plans</button><button tabindex="-1">Pay</button></div></div>
+        <div class="abody">
+          <div class="card hero"><span class="pill">Agent on</span>
+            <div class="hero-row"><div class="hero-text"><span class="cap">To spend</span><span class="amount">24.00</span><span class="unit">kb-USDC</span><span class="got">252.95 KDA bought</span></div>
+            <svg class="ring" width="104" height="104" viewBox="0 0 104 104"><circle class="d on" cx="52.0" cy="8.0" r="2.6"/><circle class="d on" cx="58.9" cy="8.5" r="2.6"/><circle class="d on" cx="65.6" cy="10.2" r="2.6"/><circle class="d on" cx="72.0" cy="12.8" r="2.6"/><circle class="d on" cx="77.9" cy="16.4" r="2.6"/><circle class="d on" cx="83.1" cy="20.9" r="2.6"/><circle class="d on" cx="87.6" cy="26.1" r="2.6"/><circle class="d on" cx="91.2" cy="32.0" r="2.6"/><circle class="d on" cx="93.8" cy="38.4" r="2.6"/><circle class="d on" cx="95.5" cy="45.1" r="2.6"/><circle class="d free" cx="96.0" cy="52.0" r="2.6"/><circle class="d free" cx="95.5" cy="58.9" r="2.6"/><circle class="d free" cx="93.8" cy="65.6" r="2.6"/><circle class="d free" cx="91.2" cy="72.0" r="2.6"/><circle class="d free" cx="87.6" cy="77.9" r="2.6"/><circle class="d free" cx="83.1" cy="83.1" r="2.6"/><circle class="d free" cx="77.9" cy="87.6" r="2.6"/><circle class="d free" cx="72.0" cy="91.2" r="2.6"/><circle class="d free" cx="65.6" cy="93.8" r="2.6"/><circle class="d free" cx="58.9" cy="95.5" r="2.6"/><circle class="d free" cx="52.0" cy="96.0" r="2.6"/><circle class="d free" cx="45.1" cy="95.5" r="2.6"/><circle class="d free" cx="38.4" cy="93.8" r="2.6"/><circle class="d free" cx="32.0" cy="91.2" r="2.6"/><circle class="d free" cx="26.1" cy="87.6" r="2.6"/><circle class="d free" cx="20.9" cy="83.1" r="2.6"/><circle class="d free" cx="16.4" cy="77.9" r="2.6"/><circle class="d free" cx="12.8" cy="72.0" r="2.6"/><circle class="d free" cx="10.2" cy="65.6" r="2.6"/><circle class="d free" cx="8.5" cy="58.9" r="2.6"/><circle class="d free" cx="8.0" cy="52.0" r="2.6"/><circle class="d free" cx="8.5" cy="45.1" r="2.6"/><circle class="d free" cx="10.2" cy="38.4" r="2.6"/><circle class="d free" cx="12.8" cy="32.0" r="2.6"/><circle class="d free" cx="16.4" cy="26.1" r="2.6"/><circle class="d free" cx="20.9" cy="20.9" r="2.6"/><circle class="d free" cx="26.1" cy="16.4" r="2.6"/><circle class="d free" cx="32.0" cy="12.8" r="2.6"/><circle class="d free" cx="38.4" cy="10.2" r="2.6"/><circle class="d free" cx="45.1" cy="8.5" r="2.6"/><text class="ring-cap" x="52" y="42" text-anchor="middle">LEFT TODAY</text><text class="ring-num" x="52" y="64" text-anchor="middle">15</text></svg></div>
+            <div class="addr-row"><span class="mono">H1jMggw2NCacw4Puf3sb-001</span><span class="copy" style="display:inline-flex;align-items:center;justify-content:center">Copy</span></div></div>
+          <div class="row"><span class="btn" style="display:flex;align-items:center;justify-content:center">Add funds</span><span class="btn line" style="display:flex;align-items:center;justify-content:center">Withdraw</span></div>
+          <div class="say"><input tabindex="-1" readonly placeholder="buy 5" aria-hidden="true"><button tabindex="-1">Send</button></div>
+          <div class="chips"><span class="chip">Buy 5</span><span class="chip">Quote 5</span><span class="chip">Left today</span></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
 
-<section class="s alt" id="how"><div class="wrap">
-<h2>How it works</h2>
-<div class="grid">
-<div class="card"><div class="num ok" style="font-weight:700;font-size:22px">1</div><h3>Open a wallet and fund it</h3><p class="muted">Put in kb-USDC, the USDC that arrives on Kadena through the Kinesis bridge. It sits in a vault only the contract can move.</p></div>
-<div class="card"><div class="num ok" style="font-weight:700;font-size:22px">2</div><h3>Set your rules</h3><p class="muted">The most per buy, the most per day, and the highest price you will pay per KDA. You can pause at any time.</p></div>
-<div class="card"><div class="num ok" style="font-weight:700;font-size:22px">3</div><h3>Your agent buys</h3><p class="muted">On your request, or by a DCA plan you created. Only you can withdraw, to your own account.</p></div>
-</div>
-</div></section>
+  <section class="band" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">The wallet is a contract on Kadena. You own it. The agent holds a second key that can do one thing: buy KDA inside your limits.</p>
+    <div class="grid3">
+      <div class="scard"><h3>You open it</h3><p>Connect your Kadena wallet, choose the limits and add kb-USDC. One approval opens the wallet and sends the agent key a little KDA for gas.</p></div>
+      <div class="scard"><h3>The agent buys</h3><p>The agent key signs each buy by itself. Your own wallet is not asked again until you add funds, change limits or withdraw.</p></div>
+      <div class="scard"><h3>The chain checks</h3><p>Every buy is checked on chain against your limits. The KDA lands in the wallet and only you can withdraw it.</p></div>
+    </div>
+  </div></section>
 
-<section class="s"><div class="wrap">
-<h2>Limits the chain enforces</h2>
-<p class="muted" style="max-width:720px;margin-bottom:24px">These are written into the contract, not into a company's server. The contract is locked: nobody can change it or take its funds, including us.</p>
-<div class="grid">
-<div class="card"><div class="num" style="font-weight:700;font-size:32px">100</div><div class="muted">kb-USDC per buy, at most. You choose a lower limit.</div></div>
-<div class="card"><div class="num" style="font-weight:700;font-size:32px">500</div><div class="muted">kb-USDC per day, at most. You choose a lower limit.</div></div>
-<div class="card"><b>Highest price</b><div class="muted">Every wallet sets one. A buy above it is refused.</div></div>
-<div class="card"><b>One-time requests</b><div class="muted">Each request runs once and expires within an hour.</div></div>
-<div class="card"><b>Pause</b><div class="muted">Stops all buys, plans included. You can still withdraw.</div></div>
-<div class="card"><b>No way out for the agent</b><div class="muted">It cannot withdraw, change rules or name a destination.</div></div>
-</div>
-</div></section>
+  <section class="band" id="limits"><div class="wrap">
+    <h2>Limits the chain enforces</h2>
+    <p class="sub">These are written into the contract, not into a company's server. The contract is locked: nobody can change it or take its funds, including us.</p>
+    <div class="grid3 six">
+      <div class="scard"><span class="big">100</span><p>kb-USDC per buy, at most. You choose a lower limit.</p></div>
+      <div class="scard"><span class="big">500</span><p>kb-USDC per day, at most. You choose a lower limit.</p></div>
+      <div class="scard"><h3>Highest price</h3><p>Every wallet sets one. A buy above it is refused.</p></div>
+      <div class="scard"><h3>One-time requests</h3><p>Each request runs once and expires within an hour.</p></div>
+      <div class="scard"><h3>Pause</h3><p>Stops all buys, plans included. You can still withdraw.</p></div>
+      <div class="scard"><h3>No way out for the agent</h3><p>It cannot withdraw, change rules or name a destination.</p></div>
+    </div>
+  </div></section>
 
-<section class="s alt"><div class="wrap">
-<h2>Run on mainnet</h2>
-<p class="muted" style="margin-bottom:20px">Deployed on Kadena mainnet, chain 2, on December 15, 2026, and tested the same day with real funds.</p>
-<div class="card" style="overflow-x:auto;padding:6px 14px"><table style="min-width:520px">
-<tr><th scope="row">Agent buy on request</th><td>1 kb-USDC for 253.68 KDA, equal to the quote</td></tr>
-<tr><th scope="row">Agent DCA plan buy</th><td>1 kb-USDC for 253.61 KDA</td></tr>
-<tr><th scope="row">Gas for one buy</th><td>2,833 gas, about 0.00003 KDA</td></tr>
-<tr><th scope="row">Pause, resume, withdraw</th><td>All confirmed; the full balance returned to the owner</td></tr>
-<tr><th scope="row">Contract</th><td style="word-break:break-all">n_f18e05b3cc09a13606f4c05946e2f6c69f73cad8.agentic-wallet</td></tr>
-</table></div>
-</div></section>
+  <section class="band" id="agent"><div class="wrap">
+    <h2>What the agent does</h2>
+    <p class="sub">One wallet, one set of limits, more jobs over time.</p>
+    <div class="grid3">
+      <div class="scard"><span class="tag ok">Live on mainnet</span><h3>Buy KDA</h3><p>Single buys and repeat plans from the Kadeway pool, paid with kb-USDC.</p></div>
+      <div class="scard"><span class="tag wait">Coming</span><h3>Pay x402 sellers</h3><p>The agent pays x402 sellers and other agents from the wallet, inside the same limits.</p></div>
+      <div class="scard"><span class="tag wait">Later</span><h3>Buy on Gate</h3><p>A second route for buying KDA on an exchange and bringing it back to the wallet.</p></div>
+    </div>
+  </div></section>
 
-<section class="s"><div class="wrap">
-<h2>Good to know</h2>
-<div class="grid">
-<div class="card"><h3>The contract cannot be changed</h3><p class="muted">That protects your funds from us. It also means a fault cannot be patched: a fix would be a new contract you move to yourself.</p></div>
-<div class="card"><h3>kb-USDC has an issuer</h3><p class="muted">The Kinesis bridge administrators can freeze or seize kb-USDC in any account, including a wallet's vault.</p></div>
-<div class="card"><h3>Keep the highest price close to the market</h3><p class="muted">There is no independent price feed on chain. Your highest price is what stops a buy at a pushed-up price.</p></div>
-<div class="card"><h3>Reviewed, not audited</h3><p class="muted">The contract had two automated security reviews and was tested with real funds on mainnet. No human auditing firm has reviewed it. Keep amounts small.</p></div>
-</div>
-<p class="muted" style="font-size:14px;margin-top:32px">Kadena Agentic Wallet · a <a href="/">Kadena Nexus</a> project · <a href="https://kadenascan.com/">KadenaScan</a> · <a href="https://buy.kadena.ws/">Kadeway</a> · <a href="/privacy-policy">Privacy</a></p>
-</div></section>
-</div>
-
-<script>
-document.getElementById('theme').addEventListener('click',function(){var l=document.documentElement.dataset.theme==='light';document.documentElement.dataset.theme=l?'dark':'light';this.textContent=l?'Light mode':'Dark mode';});
-</script>
+  <section class="band" id="status"><div class="wrap">
+    <h2>Good to know</h2>
+    <div class="snotice">
+      <strong>Live on Kadena mainnet, chain 2, since December 15, 2026, and tested the same day with real funds.</strong>
+      <ul>
+        <li><b>Reviewed, not audited.</b> The contract had two automated security reviews and was tested with real funds on mainnet. No human auditing firm has reviewed it. Keep amounts small.</li>
+        <li><b>The contract cannot be changed.</b> That protects your funds from us. It also means a fault cannot be patched: a fix would be a new contract you move to yourself.</li>
+        <li><b>kb-USDC has an issuer.</b> The Kinesis bridge administrators can freeze or seize kb-USDC in any account, including a wallet's vault.</li>
+        <li><b>Keep the highest price close to the market.</b> There is no independent price feed on chain. Your highest price is what stops a buy at a pushed-up price.</li>
+        <li><b>The agent key lives in your browser</b> and pays its own gas, about 0.00003 KDA per buy. Plans run when triggered: while the wallet is open, or on time with an always-on agent.</li>
+        <li>Contract: <code>n_f18e05b3cc09a13606f4c05946e2f6c69f73cad8.agentic-wallet</code></li>
+      </ul>
+    </div>
+  </div></section>
+</main>
+<footer class="site"><div class="wrap"><span>Kadena Agentic Wallet · a <a href="/">Kadena Nexus</a> project</span><span><a href="https://kadenascan.com/">KadenaScan</a> · <a href="https://buy.kadena.ws/">Kadeway</a> · <a href="/privacy-policy">Privacy</a></span></div></footer>
 </body>
 </html>
