@@ -10,7 +10,10 @@ Runs in the daily site build (see .github/workflows/deploy.yml):
 2. Once a week, when the newest day is 7 or more days old, and also as soon as
    a month has ended, collects the missing days from the public Chainweb
    indexer with collect_network.py. This happens only in the deploy job (not
-   in pull-request checks) and takes about 1–2 minutes per day of data.
+   in pull-request checks or preview builds) and takes about 6 minutes per day
+   of data, because requests are paced to the indexer's limit. One run collects
+   for at most REPORT_BUDGET_MIN minutes (default 25) and keeps every finished
+   day, so a long gap is closed over the next runs.
 3. Rebuilds the page of every month that got new days, plus any month whose
    page is missing or was made by an older template. Months with nothing new
    keep their published page exactly as it is.
@@ -43,6 +46,7 @@ TODAY = dt.datetime.now(dt.timezone.utc).date()
 YESTERDAY = TODAY - dt.timedelta(days=1)
 WEEK = 7
 MAX_DAYS = 35
+BUDGET_MIN = float(os.environ.get("REPORT_BUDGET_MIN", "25"))
 
 
 def log(msg):
@@ -84,15 +88,28 @@ def sane(d):
 
 
 def collect(start, end):
+    """One day at a time, oldest first, until the time budget is used. Finished days are kept if a later one fails."""
     import collect_network as cn
-    out = os.path.join(tempfile.mkdtemp(), "days.json")
-    cn.main(start.isoformat(), end.isoformat(), out)
-    new = []
-    for d in json.load(open(out))["days"]:
+    import time
+    began, new, day = time.monotonic(), [], start
+    while day <= end:
+        if new and time.monotonic() - began > BUDGET_MIN * 60:
+            log(f"time budget used after {len(new)} days; the rest follows in the next run")
+            break
+        out = os.path.join(tempfile.mkdtemp(), "days.json")
+        try:
+            cn.main(day.isoformat(), day.isoformat(), out)
+        except Exception as e:  # noqa: BLE001
+            if not new:
+                raise
+            log(f"{day} could not be collected ({e}); keeping the {len(new)} days before it")
+            break
+        d = json.load(open(out))["days"][0]
         if not sane(d):
             log(f"{d['date']} looks wrong ({d['blocks']} blocks); stopping before it")
             break
         new.append(d)
+        day += dt.timedelta(days=1)
     return new
 
 
@@ -144,8 +161,10 @@ def main():
     data = merged_data()
     last = dt.date.fromisoformat(data[-1]["date"])
     changed = set()
-    # Collect in the deploy job only (it is the one that sets DEPLOY_KEY, emptied for the build), or when run by hand.
-    in_deploy = ("GITHUB_ACTIONS" not in os.environ or "DEPLOY_KEY" in os.environ
+    # Collect in the deploy job of main only (it is the one that sets DEPLOY_KEY, emptied for the build; preview
+    # builds of other branches publish the data already live), or when run by hand.
+    in_deploy = ("GITHUB_ACTIONS" not in os.environ
+                 or ("DEPLOY_KEY" in os.environ and os.environ.get("GITHUB_REF") == "refs/heads/main")
                  or os.environ.get("REPORT_COLLECT") == "1")
     if not OFFLINE and in_deploy and due(last):
         end = min(YESTERDAY, last + dt.timedelta(days=MAX_DAYS))

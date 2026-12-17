@@ -1,4 +1,4 @@
-"""Collect daily Kadena mainnet statistics from the public Chainweb GraphQL indexer.
+"""Collect daily Kadena mainnet statistics from the KadenaScan GraphQL indexer.
 
 Usage: python3 scripts/report/collect_network.py 2026-10-15 2026-10-31 days.json
 
@@ -10,14 +10,18 @@ blocks, transactions (non-coinbase, per chain; calls to the free.block-history
 recorder counted separately) and hashrate (sum of block
 difficulty / 86,400 s). Progress is cached next to the output file
 (<out>.heights.json, <out>.cache.jsonl), so an interrupted run resumes.
-Takes roughly 1 minute per day of data. Python 3 standard library only.
+Requests are paced to stay under the indexer's limit of 120 a minute for one
+address (REPORT_RATE_PER_MIN, default 100), and a "too many requests" answer is
+waited out, so a day of data takes roughly 6 minutes. Python 3 standard library only.
 """
 import concurrent.futures as cf
 import datetime as dt
 import json
 import os
 import sys
+import threading
 import time
+import urllib.error
 import urllib.request
 
 G = "https://kadenascan.com/api/public/graphql"
@@ -28,8 +32,25 @@ CHAINS = list(range(20))
 RECORDER = "block-history.attest"
 
 
+# KadenaScan allows 120 requests a minute from one address; stay under it across all threads.
+RATE_PER_MIN = float(os.environ.get("REPORT_RATE_PER_MIN", "100"))
+_pace = threading.Lock()
+_next = [0.0]
+
+
+def wait_turn():
+    with _pace:
+        now = time.monotonic()
+        at = max(now, _next[0])
+        _next[0] = at + 60.0 / RATE_PER_MIN
+    if at > now:
+        time.sleep(at - now)
+
+
 def q(s, tries=5):
-    for i in range(tries):
+    i = limited = 0
+    while True:
+        wait_turn()
         try:
             r = urllib.request.Request(G, data=json.dumps({"query": s}).encode(),
                                        headers={"content-type": "application/json"})
@@ -38,7 +59,12 @@ def q(s, tries=5):
                 raise RuntimeError(d["errors"])
             return d["data"]
         except Exception as e:  # noqa: BLE001
-            if i == tries - 1:
+            if isinstance(e, urllib.error.HTTPError) and e.code == 429 and limited < 6:
+                limited += 1            # over the limit: its window is one minute
+                time.sleep(61)
+                continue
+            i += 1
+            if i >= tries:
                 raise
             time.sleep(2 + 3 * i)
 
@@ -60,21 +86,41 @@ def tip(chain):
     return n["height"], dt.datetime.fromisoformat(n["creationTime"].replace("Z", "+00:00"))
 
 
-def height_at(chain, when, tip_h, tip_t):
-    """Lowest height whose creationTime >= when."""
-    guess = tip_h - int((tip_t - when).total_seconds() / 30)
-    lo, hi = guess - 400, guess + 400
-    while block_time(chain, lo) >= when:
-        lo -= 800
-    while block_time(chain, hi) < when:
-        hi += 800
-    while hi - lo > 1:
-        mid = (lo + hi) // 2
-        if block_time(chain, mid) >= when:
-            hi = mid
-        else:
-            lo = mid
-    return hi
+def block_times(probes):
+    """{chain: height} -> {chain: creationTime}, all chains in one request."""
+    d = q('{ %s }' % ' '.join(
+        'c%d: blocksFromHeight(startHeight:%d, endHeight:%d, chainIds:["%d"], first:1){ edges { node { creationTime } } }' % (c, h, h, c)
+        for c, h in probes.items()))
+    return {c: dt.datetime.fromisoformat(d["c%d" % c]["edges"][0]["node"]["creationTime"].replace("Z", "+00:00")) for c in probes}
+
+
+def heights_at(when, tips):
+    """Per chain, the lowest height whose creationTime >= when. The chains are searched together, one request per step."""
+    guess = {c: tips[c][0] - int((tips[c][1] - when).total_seconds() / 30) for c in tips}
+    lo, hi = {c: g - 400 for c, g in guess.items()}, {c: g + 400 for c, g in guess.items()}
+    todo = set(tips)
+    while todo:                                   # move lo down until it is before `when`
+        t = block_times({c: lo[c] for c in todo})
+        todo = {c for c in todo if t[c] >= when}
+        for c in todo:
+            lo[c] -= 800
+    todo = set(tips)
+    while todo:                                   # move hi up until it is at or after `when`
+        t = block_times({c: hi[c] for c in todo})
+        todo = {c for c in todo if t[c] < when}
+        for c in todo:
+            hi[c] += 800
+    while True:
+        todo = {c for c in tips if hi[c] - lo[c] > 1}
+        if not todo:
+            return hi
+        mid = {c: (lo[c] + hi[c]) // 2 for c in todo}
+        t = block_times(mid)
+        for c in todo:
+            if t[c] >= when:
+                hi[c] = mid[c]
+            else:
+                lo[c] = mid[c]
 
 
 def main(start, end, out):
@@ -87,15 +133,12 @@ def main(start, end, out):
     bounds = days + [days[-1] + dt.timedelta(days=1)]
     tips = {c: tip(c) for c in CHAINS}
 
-    def chain_heights(c):
-        return c, [height_at(c, b, *tips[c]) for b in bounds]
-
     hfile = out + ".heights.json"
     if os.path.exists(hfile):
         H = {int(k): v for k, v in json.load(open(hfile)).items()}
     else:
-        with cf.ThreadPoolExecutor(8) as ex:
-            H = dict(ex.map(chain_heights, CHAINS))
+        per_bound = [heights_at(b, tips) for b in bounds]
+        H = {c: [hb[c] for hb in per_bound] for c in CHAINS}
         json.dump(H, open(hfile, "w"))
     print("heights done", file=sys.stderr)
 
@@ -107,10 +150,23 @@ def main(start, end, out):
             for s in range(h0, h1, 50):
                 wins.append((c, i, s, min(s + 49, h1 - 1)))
 
-    def work(w):
+    FIELDS = '{ pageInfo { hasNextPage } edges { node { canonical height difficulty transactions(first:12){ totalCount edges { node { cmd { payload { ... on ExecutionPayload { code } } } } } } } } }'
+
+    def window(c, s, e, first):
+        return 'blocksFromHeight(startHeight:%d, endHeight:%d, chainIds:["%d"], first:%d)%s' % (s, e, c, first, FIELDS)
+
+    def work_pair(pair):
+        # Two windows in one request (2 x first:50 costs the indexer the same as 1 x first:100), to halve the requests.
+        if len(pair) == 2:
+            d = q('{ a: %s b: %s }' % (window(pair[0][0], pair[0][2], pair[0][3], 50), window(pair[1][0], pair[1][2], pair[1][3], 50)))
+            # a window with more blocks than fit (orphans) is read again on its own
+            return [work(w, None if d[k]["pageInfo"]["hasNextPage"] else d[k]["edges"]) for w, k in zip(pair, "ab")]
+        return [work(pair[0])]
+
+    def work(w, edges=None):
         c, i, s, e = w
         # first:100 blocks x first:12 transactions stays under the indexer's complexity limit.
-        r = q('{ blocksFromHeight(startHeight:%d, endHeight:%d, chainIds:["%d"], first:100){ edges { node { canonical height difficulty transactions(first:12){ totalCount edges { node { cmd { payload { ... on ExecutionPayload { code } } } } } } } } } }' % (s, e, c))["blocksFromHeight"]["edges"]
+        r = edges if edges is not None else q('{ %s }' % window(c, s, e, 100))["blocksFromHeight"]["edges"]
         r = [x["node"] for x in r if x["node"]["canonical"]]
         att = 0
         for x in r:
@@ -133,15 +189,17 @@ def main(start, end, out):
     todo = [w for w in wins if (w[0], w[1], w[2]) not in done]
     print("resuming:", len(done), "cached,", len(todo), "to go", file=sys.stderr, flush=True)
 
-    def work2(w):
-        c, i, nb, tx, diff, att = work(w)
-        return [c, i, w[2], nb, tx, diff, att]
+    def work2(pair):
+        return [[c, i, w[2], nb, tx, diff, att] for w, (c, i, nb, tx, diff, att) in zip(pair, work_pair(pair))]
 
+    pairs = [todo[k:k + 2] for k in range(0, len(todo), 2)]
     with open(cfile, "a") as cf_out, cf.ThreadPoolExecutor(8) as ex:
-        for k, r in enumerate(ex.map(work2, todo)):
-            cf_out.write(json.dumps(r) + "\n"); cf_out.flush()
-            done[tuple(r[:3])] = r
-            if k % 1000 == 0:
+        for k, rs in enumerate(ex.map(work2, pairs)):
+            for r in rs:
+                cf_out.write(json.dumps(r) + "\n")
+                done[tuple(r[:3])] = r
+            cf_out.flush()
+            if k % 500 == 0:
                 print(len(done), "/", len(wins), file=sys.stderr, flush=True)
     for r in done.values():
         a = acc[(r[0], r[1])]; a[0] += r[3]; a[1] += r[4]; a[2] += r[5]; a[3] += r[6]
