@@ -187,6 +187,35 @@ body{display:flex;flex-direction:column}
 .abody>*{flex-shrink:0}
 .static-about{flex:none;padding:10px 20px 12px}
 }
+/* A wide window (a computer): the panel opens out, like a wallet extension's expanded view. The home screen shows the
+   wallet card on the left and the agent chat on the right, so nothing needs scrolling. Phones keep the single column. */
+@media (min-width:1000px) and (min-height:560px){
+#app{max-width:1080px}
+.head{flex-direction:row;align-items:center;gap:14px;padding:14px 28px 0}
+.head .line1{display:contents}
+.head .name{order:1;font-size:24px}
+.head .tabs{order:2;width:400px;flex:none}
+.head .net{order:3;flex:1;justify-content:flex-end}
+.head .icon{order:4}
+.abar{padding:8px 16px 0}
+.abody{padding:18px 28px 22px}
+#p-agent{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:28px;row-gap:14px;align-content:stretch}
+#p-agent>*{grid-column:1}
+#p-agent>#chatbox{grid-column:2;grid-row:1/-1;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+#chatbox .chat{flex:1 1 0;max-height:none;min-height:120px}
+#p-plans{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
+#p-plans>.card{grid-column:2;grid-row:1/span 4}
+#p-plans>:not(.card){grid-column:1}
+#p-pay{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
+#p-settings{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:14px;align-items:start}
+#p-funds,#p-activity{width:100%;max-width:640px;margin:0 auto}
+#v-setup .abar,#v-setup .abody{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
+.welcome{align-items:center}
+.welcome .acts{width:100%;max-width:420px}
+.statusbar{flex-direction:row;align-items:center;gap:16px;padding:10px 20px}
+#toast{flex:1;min-width:0}
+.strip{flex:none}.strip .grow{flex:none}
+}
 </style>
 </head>
 <body>
