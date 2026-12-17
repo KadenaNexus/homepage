@@ -116,12 +116,36 @@ input,select{width:100%;min-width:0;min-height:50px;border:1.5px solid var(--lin
 .form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
 .stack{display:flex;flex-direction:column;gap:12px}.stack>label{flex:none}
 /* the command box */
-.chat{display:flex;flex-direction:column;gap:8px;max-height:190px;overflow-y:auto}
+.agent-head{display:flex;align-items:center;gap:10px}
+.avatar{width:34px;height:34px;border-radius:11px;overflow:hidden;flex:none;display:block;box-shadow:0 0 0 2px var(--mint)}
+.avatar svg{width:100%;height:100%;display:block}
+.who{display:flex;flex-direction:column;line-height:1.25}.who b{font:700 16px var(--display)}
+#agent-status{color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+#agent-status i{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse 1.8s ease-in-out infinite}
+#agent-status.off i{background:var(--amber);animation:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(62,224,181,.55)}50%{box-shadow:0 0 0 6px rgba(62,224,181,0)}}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto;padding:2px}
+.chat>*{flex-shrink:0}
+.msgrow{display:flex;gap:8px;align-items:flex-end;max-width:96%}
+.msgrow .avatar{width:26px;height:26px;border-radius:9px;box-shadow:none}
+.msgrow.new,.me.new{animation:pop .28s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.emo{margin-right:6px}
+.typing{display:none;gap:8px;align-items:flex-end}
+.typing .avatar{width:26px;height:26px;border-radius:9px;box-shadow:none}
+body.working .typing{display:flex}
+.dots{display:inline-flex;gap:5px;background:var(--notebg);border-radius:14px;padding:13px 14px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:bounce 1s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-5px);opacity:1}}
+body.buying .avatar{animation:glow 1.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 5px rgba(62,224,181,.35)}}
+@media (prefers-reduced-motion:reduce){.msgrow.new,.me.new,.dots i,#agent-status i,body.buying .avatar{animation:none}}
 .me,.ag,.ref{font-size:15px;line-height:1.45;border-radius:14px;padding:10px 14px}
-.me{align-self:flex-end;max-width:85%;background:var(--navy);color:#fff}
+.me{align-self:flex-end;max-width:85%;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
 [data-theme=dark] .me{background:var(--ind)}
-.ag{align-self:flex-start;max-width:92%;background:var(--notebg)}
-.ref{align-self:flex-start;max-width:92%;background:var(--warnbg);border:1px solid var(--warnline);color:var(--warntext)}
+.ag{background:var(--notebg);border-bottom-left-radius:4px}
+.ref{background:var(--warnbg);border:1px solid var(--warnline);color:var(--warntext);border-bottom-left-radius:4px}
 .prev{background:var(--card);border:1.5px solid var(--acc);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:14px}
 .prev div{display:flex;flex-direction:column;min-width:0}
 .prev .acts{grid-column:1/-1;flex-direction:row;gap:10px}.prev .acts>*{flex:1}
@@ -162,6 +186,35 @@ body{display:flex;flex-direction:column}
 .abody,.welcome{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .abody>*{flex-shrink:0}
 .static-about{flex:none;padding:10px 20px 12px}
+}
+/* A wide window (a computer): the panel opens out, like a wallet extension's expanded view. The home screen shows the
+   wallet card on the left and the agent chat on the right, so nothing needs scrolling. Phones keep the single column. */
+@media (min-width:1000px) and (min-height:560px){
+#app{max-width:1080px}
+.head{flex-direction:row;align-items:center;gap:14px;padding:14px 28px 0}
+.head .line1{display:contents}
+.head .name{order:1;font-size:24px}
+.head .tabs{order:2;width:400px;flex:none}
+.head .net{order:3;flex:1;justify-content:flex-end}
+.head .icon{order:4}
+.abar{padding:8px 16px 0}
+.abody{padding:18px 28px 22px}
+#p-agent{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:28px;row-gap:14px;align-content:stretch}
+#p-agent>*{grid-column:1}
+#p-agent>#chatbox{grid-column:2;grid-row:1/-1;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+#chatbox .chat{flex:1 1 0;max-height:none;min-height:120px}
+#p-plans{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
+#p-plans>.card{grid-column:2;grid-row:1/span 4}
+#p-plans>:not(.card){grid-column:1}
+#p-pay{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
+#p-settings{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:14px;align-items:start}
+#p-funds,#p-activity{width:100%;max-width:640px;margin:0 auto}
+#v-setup .abar,#v-setup .abody{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
+.welcome{align-items:center}
+.welcome .acts{width:100%;max-width:420px}
+.statusbar{flex-direction:row;align-items:center;gap:16px;padding:10px 20px}
+#toast{flex:1;min-width:0}
+.strip{flex:none}.strip .grow{flex:none}
 }
 </style>
 </head>
@@ -233,8 +286,9 @@ body{display:flex;flex-direction:column}
 <span class="warn" id="agent-away" hidden>The agent key is not in this browser. Create a new one in Settings.</span>
 </div>
 <div class="stack" id="chatbox">
-<h2 class="sec">Tell the agent</h2>
+<div class="agent-head"><span class="avatar"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#122544"></rect><path d="M12.5 23.5 18 11l5.5 12.5" fill="none" stroke="#3EE0B5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="18" cy="20" r="1.9" fill="#F4B740"></circle></svg></span><span class="who"><b>Your agent</b><span class="small" id="agent-status"><i></i>ready</span></span></div>
 <div class="chat" id="chat" aria-live="polite"></div>
+<div class="typing" id="typing" aria-hidden="true"><span class="avatar"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#122544"></rect><path d="M12.5 23.5 18 11l5.5 12.5" fill="none" stroke="#3EE0B5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="18" cy="20" r="1.9" fill="#F4B740"></circle></svg></span><span class="dots"><i></i><i></i><i></i></span></div>
 <div class="prev" id="preview" hidden>
 <div><span class="small muted">Spend</span><b id="pv-spend"></b></div>
 <div><span class="small muted">You get about</span><b id="pv-get"></b></div>
@@ -243,9 +297,9 @@ body{display:flex;flex-direction:column}
 <div style="grid-column:1/-1"><span class="small muted">Price</span><span id="pv-price"></span></div>
 <div class="acts"><button class="btn p" data-act="confirm">Confirm</button><button class="btn" data-act="cancel">Cancel</button></div>
 </div>
-<div class="say"><input id="msg" aria-label="Command" placeholder="buy 5" autocomplete="off"><button class="btn" data-act="send">Send</button></div>
-<div class="chips"><button class="chip" data-act="say" data-text="buy 1">Buy 1</button><button class="chip" data-act="say" data-text="quote 5">Quote 5</button><button class="chip" data-act="say" data-text="what is left today">Left today</button><button class="chip" data-act="say" data-text="run my plan">Run plan</button></div>
-<div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>This box understands typed commands; it is not an AI model. The agent key in this browser signs buys by itself. Your own wallet is asked only when you add funds, change limits or withdraw.</span></div>
+<div class="say"><input id="msg" aria-label="Message for the agent" placeholder="Tell your agent: buy 5" autocomplete="off"><button class="btn" data-act="send">Send</button></div>
+<div class="chips"><button class="chip" data-act="say" data-text="buy 1">🛒 Buy 1</button><button class="chip" data-act="say" data-text="quote 5">💱 Quote 5</button><button class="chip" data-act="say" data-text="what is left today">📊 Left today</button><button class="chip" data-act="say" data-text="run my plan">🔁 Run plan</button></div>
+<div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>The agent here follows typed commands; it is not an AI model. Its key in this browser signs buys by itself. Your own wallet is asked only when you add funds, change limits or withdraw.</span></div>
 </div>
 </div>
 
@@ -271,9 +325,9 @@ body{display:flex;flex-direction:column}
 </div>
 
 <div class="pane" id="p-funds" hidden>
+<div class="row" style="align-items:center"><span class="small muted">In your account: <b id="own2">–</b></span><button class="chip" data-act="fund-max">Use all</button></div>
 <div class="form"><label>Add kb-USDC<input id="in-add" inputmode="decimal"></label><button class="btn p" data-act="fund">Add funds</button></div>
 <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>kb-USDC comes from your connected wallet. You approve it there.</span></div>
-<button class="btn wide" data-act="wusdc">Withdraw kb-USDC</button>
 </div>
 
 <div class="pane" id="p-settings" hidden>
@@ -296,6 +350,7 @@ body{display:flex;flex-direction:column}
 <div class="chips" id="old-row" hidden><span class="small muted" id="r-old"></span><button class="chip" data-act="gas-old">Return it</button></div>
 </div>
 <button class="btn wide" id="btn-pause" data-act="pause">Pause</button>
+<button class="btn wide" data-act="wusdc">Withdraw kb-USDC</button>
 <button class="btn wide" data-act="forget">Switch wallet</button>
 <button class="btn wide" id="theme">Dark mode</button>
 </div>
@@ -310,6 +365,6 @@ body{display:flex;flex-direction:column}
 </div>
 </div>
 <p class="static-about">Real funds on Kadena mainnet. The contract is locked and not audited. Start small. <a href="/agenticwallets/">About</a> · <a href="/">Kadena Nexus</a></p>
-<script src="app.js"></script>
+<script src="app.js?v=de28940548d2"></script>
 </body>
 </html>
