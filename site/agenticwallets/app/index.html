@@ -159,7 +159,13 @@ body.buying .avatar{animation:glow 1.2s ease-in-out infinite}
 .say .btn{min-width:76px;background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
 [data-theme=dark] .say .btn{background:var(--ind);border-color:var(--ind)}
 /* lists */
-.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:600;margin-bottom:8px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:15px;margin-bottom:10px}
+.plan-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.plan-name{font-weight:700}
+.plan-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.plan-bar span{display:block;height:100%;border-radius:99px;background:var(--mint,#3EE0B5)}
+.plan .facts{margin:0}
+.plan .facts div{padding:6px 0;font-size:14px}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
 .list .what{font-size:15px;font-weight:600}.list .to{color:var(--muted);font-size:13px}
@@ -319,7 +325,7 @@ body{display:flex;flex-direction:column}
 <div class="form"><label>kb-USDC per buy<input id="pl-amount" inputmode="decimal" value="1"></label><label>Number of buys<input id="pl-count" inputmode="numeric" value="7"></label></div>
 <div class="form"><label>Every<input id="pl-every" inputmode="numeric" value="1"></label><label>Unit<select id="pl-unit"><option value="86400">days</option><option value="3600">hours</option><option value="60">minutes</option></select></label></div>
 <button class="btn wide" data-act="plan">Create plan</button></div>
-<div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>A plan is a repeat buy inside your limits. A due buy runs when you press "Run buy now" here, or on time with an always-on agent.</span></div>
+<div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>A plan is a repeat buy inside your limits. Buys do not start by themselves in this browser: a due buy runs when you press "Run buy now", or on time when an always-on agent is connected.</span></div>
 </div>
 
 <div class="pane" id="p-pay" hidden>
@@ -392,6 +398,6 @@ body{display:flex;flex-direction:column}
 </div>
 </div>
 <p class="static-about">Real funds on Kadena mainnet. The contract is locked and not audited. Start small. <a href="/agenticwallets/">About</a> · <a href="/">Kadena Nexus</a></p>
-<script src="app.js?v=fcf74cd8ed9a"></script>
+<script src="app.js?v=131fdb9a2079"></script>
 </body>
 </html>
