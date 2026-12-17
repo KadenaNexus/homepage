@@ -31,7 +31,7 @@ GENERATOR = "kadena-nexus-network-report 7"
 BASE = "https://kadena.ws/reports/"
 TEAL, INK, MUTED, GRID = "#1C637B", "#123A48", "#4F6B76", "#D6E0E4"
 PALE = "#9DBFCB"  # the recorder's share in the stacked all-transactions chart
-G = "https://graphql.chaddex.com/graphql/v0"
+G = "https://kadenascan.com/api/public/graphql"
 FIELDS = (["date_utc", "blocks", "transactions", "recorder_transactions", "other_transactions", "hashrate_phs"]
           + [f"tx_chain_{c}" for c in range(20)] + [f"recorder_chain_{c}" for c in range(20)])
 # Outside facts that belong to one month's page only.
@@ -210,7 +210,7 @@ def snapshot():
     """Nodes, Adoption Index, supply and the Network Monitor's 24h count. Each part is optional."""
     s = {"when": dt.datetime.now(dt.timezone.utc).date()}
     try:
-        crawl = json.loads(get("https://nodes.denascan.com/api/nodes"))["data"]
+        crawl = json.loads(get("https://fluffy-hummingbird-d7ff3d.netlify.app/api/nodes"))["data"]
         active = [n for n in crawl if (n.get("metadata") or {}).get("status") == "active"]
         countries = {}
         for n in active:
@@ -512,11 +512,11 @@ def build_month(all_days, year, month, site, snap, published=None):
 {nodes_html}{adopt_html}{supply_html}
       <h2>Data and method</h2>
       <ul>
-        <li><b>Source:</b> the public Chainweb GraphQL indexer (graphql.chaddex.com), queried block by block in 50-block windows on every chain. Each UTC day starts at the first block created at or after 00:00 UTC. New days are added every week.</li>
+        <li><b>Source:</b> the KadenaScan GraphQL indexer (kadenascan.com, run by Kadena Nexus; graphql.chaddex.com until December 2026), queried block by block in 50-block windows on every chain. Each UTC day starts at the first block created at or after 00:00 UTC. New days are added every week.</li>
         <li><b>Transactions</b> count non-coinbase transactions in canonical blocks; orphaned blocks are excluded. {mon_line}</li>
         <li><b>Recorder calls</b> are transactions whose code calls <code>free.block-history.attest</code>, found by reading the code of every transaction in every block. Other transactions are the total minus recorder calls.</li>
         <li><b>Hashrate</b> is the sum of each canonical block's difficulty over the day, divided by 86,400 seconds.</li>
-        <li><b>Nodes</b> come from the public node crawler (nodes.denascan.com); <b>Adoption Index</b> from adoption.kadena.ws; <b>supply</b> from the indexer's network summary. These are read when the page is updated.</li>
+        <li><b>Nodes</b> come from the Kadena Nexus node crawler (the one behind nodes.kadena.ws; nodes.denascan.com until December 2026); <b>Adoption Index</b> from adoption.kadena.ws; <b>supply</b> from the indexer's network summary. These are read when the page is updated.</li>
         <li>Figures are Kadena Nexus measurements from public data, not official statistics. Please cite "Kadena Nexus, {ttl}".</li>
       </ul>
       <p><a class="dl" href="{csv_name}" download>Download {mname}'s daily data (CSV)</a><a class="dl" href="/reports/data/kadena-daily.csv" download>All days since September 15, 2026 (CSV)</a></p>

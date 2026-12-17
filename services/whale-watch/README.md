@@ -7,7 +7,7 @@ Reads every block on all 20 Kadena chains and reports large KDA activity:
 - **Platform share**: the 87,344,000 KDA in frozen `PS_C*` allocations is re-read every hour; any release, transfer or drop is alerted at once and never capped.
 - **Flags**: "dormant wallet woke up" when the sender had no transactions for 365+ days (with its last active date), and receiver crossing 1M KDA.
 - **Exchange flows**: every transfer to or from a labelled exchange wallet, any size.
-- **Holder counts**: wallets with 100K+, 1M+, 10M+ KDA once a day (from the KadenaScan rich list, with the public indexer as backup).
+- **Holder counts**: wallets with 100K+, 1M+, 10M+ KDA once a day (from the KadenaScan rich list).
 
 It writes `feed.json`, `stats.json` and `status.json` into `/var/www/kadena.ws/whales/data/` for **kadena.ws/whales** (the page is `site/whales/index.html`, deployed by the normal kadena.ws workflow, which never touches `data/`), and posts to X.
 

@@ -25,9 +25,9 @@ const arg = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1
 
 export const CONFIG = {
   nodes: (env.NODE_URLS || 'https://api.chainweb-community.org').split(',').map((s) => s.trim()).filter(Boolean),
-  // KadenaScan is asked first; INDEXER_URL is the deep-history indexer behind it.
+  // KadenaScan is asked first; INDEXER_URL is an optional deep-history indexer behind it (none by default).
   kadenascan: env.KADENASCAN_URL ?? 'https://kadenascan.com',
-  indexer: env.INDEXER_URL || 'https://graphql.chaddex.com/graphql',
+  indexer: env.INDEXER_URL || '',
   dataDir: env.DATA_DIR || path.join(HERE, 'data'),
   publicDir: env.PUBLIC_DIR || path.join(HERE, 'public-data'),
   labelsFile: env.LABELS_FILE || path.join(HERE, 'labels.json'),

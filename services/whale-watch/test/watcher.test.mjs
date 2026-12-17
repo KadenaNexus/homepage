@@ -410,3 +410,18 @@ test('alert layout matches the summaries (Oct 26 CoinEx repeat)', () => {
   assert.ok(F.weightedLength(t) <= 280);
 });
 
+
+test('without a deep-history indexer, a wallet KadenaScan has no record of is unknown, not dormant', async () => {
+  const { Indexer } = await import('../lib/indexer.mjs');
+  const asked = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    asked.push(String(url));
+    return { ok: true, json: async () => ({ data: { transfers: { pageInfo: { hasNextPage: false, endCursor: null }, edges: [] } } }) };
+  };
+  try {
+    const ix = new Indexer('', { kadenascan: 'https://kadenascan.example' });
+    assert.equal(await ix.lastActivityBefore('k:abc', Date.parse('2026-12-17T00:00:00Z'), 'rk'), undefined);
+    assert.deepEqual(asked, ['https://kadenascan.example/api/public/graphql']);
+  } finally { globalThis.fetch = realFetch; }
+});
