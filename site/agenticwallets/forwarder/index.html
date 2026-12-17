@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Deposit forwarder: deploy and forward | Kadena Nexus</title>
+<meta name="description" content="Operator page for the Kadena Agentic Wallet deposit forwarder on Ethereum: deploy the contract once, and forward a deposit by hand.">
+<link rel="canonical" href="https://kadena.ws/agenticwallets/forwarder/">
+<meta property="og:title" content="Deposit forwarder: deploy and forward | Kadena Nexus">
+<meta property="og:image" content="https://kadena.ws/og/og-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Deposit forwarder: deploy and forward","url":"https://kadena.ws/agenticwallets/forwarder/","publisher":{"@type":"Organization","name":"Kadena Nexus","url":"https://kadena.ws/"}}</script>
+<style>
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1322;color:#E8EEF8}
+main{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:0 0 8px}
+.card{background:#111E36;border:1px solid #243656;border-radius:16px;padding:18px;margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.warn{background:#3A2B08;border:1px solid #7A5A12;color:#FFDD9A;border-radius:12px;padding:10px 12px}
+button{font:inherit;font-weight:700;min-height:48px;border-radius:12px;border:0;background:#3EE0B5;color:#0A1322;padding:0 16px;cursor:pointer}
+button.line{background:transparent;border:1.5px solid #8FB2FF;color:#E8EEF8}
+button:disabled{opacity:.45;cursor:default}
+input{font:14px ui-monospace,Menlo,Consolas,monospace;min-height:46px;border-radius:10px;border:1.5px solid #243656;background:#0A1322;color:#E8EEF8;padding:0 12px;width:100%}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#C3CFE4}
+.mono{font:13px ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.muted{color:#93A2BD;font-size:14px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}dt{color:#93A2BD}dd{margin:0}
+#log{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<h1>Deposit forwarder</h1>
+<p class="muted">Operator page for Kadena Nexus. It deploys the contract once and can forward a deposit by hand. Everything is signed in your own Ethereum wallet; this page holds no keys.</p>
+<p class="warn">Deploy only the version that passed review. The contract cannot be changed after deployment, and every user's deposit address depends on the deployed address.</p>
+
+<div class="card">
+<h2>Wallet</h2>
+<div><button id="connect">Connect Ethereum wallet</button></div>
+<dl><dt>Account</dt><dd class="mono" id="acct">not connected</dd><dt>Network</dt><dd id="chain">–</dd><dt>ETH</dt><dd id="eth">–</dd></dl>
+</div>
+
+<div class="card">
+<h2>1. Deploy (once)</h2>
+<dl><dt>Creation code</dt><dd><span id="size"></span> bytes</dd><dt>SHA-256</dt><dd class="mono" id="sha"></dd><dt>Compiler</dt><dd id="solc"></dd></dl>
+<p class="muted">Compare the SHA-256 with the one <code>node build.js</code> prints for the reviewed commit before deploying.</p>
+<div><button id="deploy" disabled>Deploy the forwarder</button></div>
+<dl><dt>Transaction</dt><dd class="mono" id="dtx">–</dd><dt>Forwarder</dt><dd class="mono" id="daddr">–</dd><dt>Deposit code</dt><dd class="mono" id="dcode">–</dd></dl>
+</div>
+
+<div class="card">
+<h2>2. Forward a deposit by hand</h2>
+<label>Forwarder address<input id="fwd" autocomplete="off" spellcheck="false" placeholder="0x…"></label>
+<label>Kadena public key (the 64 characters after k:)<input id="key" autocomplete="off" spellcheck="false" placeholder="k:… or 64 hex characters"></label>
+<div><button class="line" id="look" disabled>Look up</button></div>
+<dl><dt>Deposit address</dt><dd class="mono" id="dep">–</dd><dt>Waiting</dt><dd id="wait">–</dd><dt>Bridge fee</dt><dd id="fee">–</dd></dl>
+<div><button id="forward" disabled>Forward it</button></div>
+<dl><dt>Transaction</dt><dd class="mono" id="ftx">–</dd></dl>
+</div>
+
+<div class="card"><h2>Messages</h2><div id="log" class="muted">Nothing yet.</div></div>
+</main>
+<script src="data.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
