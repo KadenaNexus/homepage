@@ -42,10 +42,11 @@
       if ((await req('eth_getCode', [fwd, 'latest'])).length < 10) throw new Error('There is no contract at that address.');
       var dep = '0x' + (await call(fwd, F.sel.depositAddress + key)).slice(26);
       var usdt = units(await call(USDT, '0x70a08231' + pad(dep)), 6), usdc = units(await call(USDC, '0x70a08231' + pad(dep)), 6);
+      var min = units(await call(fwd, F.sel.MIN_DEPOSIT), 6);   // read from the deployed contract, so an older forwarder shows its own minimum
       var fee = BigInt(await call(KINESIS, '0xf2ed8c53' + (626).toString(16).padStart(64, '0')));
       $('dep').textContent = dep; $('wait').textContent = usdt.toFixed(6) + ' USDT, ' + usdc.toFixed(6) + ' USDC'; $('fee').textContent = (Number(fee) / 1e18).toFixed(6) + ' ETH';
-      look = { fwd: fwd, key: key, fee: fee }; $('forward').disabled = usdt + usdc < 10;
-      say(usdt + usdc < 10 ? 'Less than 10 is waiting, so a forward would be refused.' : 'Ready to forward ' + (usdt + usdc).toFixed(2) + ' to k:' + key);
+      look = { fwd: fwd, key: key, fee: fee }; $('forward').disabled = usdt + usdc < min;
+      say(usdt + usdc < min ? 'Less than the minimum of ' + min + ' is waiting, so a forward would be refused.' : 'Ready to forward ' + (usdt + usdc).toFixed(2) + ' to k:' + key);
     } catch (e) { say('Look up: ' + (e.message || e)); }
   });
   $('forward').addEventListener('click', async function () {
