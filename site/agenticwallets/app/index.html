@@ -1,238 +1,315 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.chainweb-community.org wss://relay.walletconnect.org wss://relay.walletconnect.com https://*.walletconnect.org https://*.walletconnect.com; frame-src https://verify.walletconnect.org https://verify.walletconnect.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://api.chainweb-community.org wss://relay.walletconnect.org wss://relay.walletconnect.com https://*.walletconnect.org https://*.walletconnect.com; frame-src https://verify.walletconnect.org https://verify.walletconnect.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kadena Agentic Wallet app | Kadena Nexus</title>
-<meta name="description" content="Open and manage a Kadena Agentic Wallet: set the per-buy limit, the daily limit and the highest price, fund it with kb-USDC, and let a restricted key buy KDA inside those rules. You sign with eckoWALLET.">
+<meta name="description" content="Open and manage a Kadena Agentic Wallet: set the per-buy limit, the daily limit and the highest price, fund it with kb-USDC, and let a restricted key buy KDA inside those rules. You sign with eckoWALLET or a phone wallet.">
 <link rel="canonical" href="https://kadena.ws/agenticwallets/app/">
 <meta property="og:title" content="Kadena Agentic Wallet app | Kadena Nexus">
 <meta property="og:image" content="https://kadena.ws/og/og-home.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B1F24">
+<meta name="theme-color" content="#0A1322">
 <link rel="icon" href="/favicon.ico">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kadena Agentic Wallet","url":"https://kadena.ws/agenticwallets/app/","applicationCategory":"FinanceApplication","operatingSystem":"Web","publisher":{"@type":"Organization","name":"Kadena Nexus","url":"https://kadena.ws/"}}</script>
 <style>
-:root{--bg:#0B1F24;--card:#133039;--line:#1F4651;--text:#EAF4F3;--muted:#A7C2C2;--teal:#2DD4BF;--tealbg:#0E3F3A;--orange:#F7A654;--warnbg:#3A2A14;--ink:#06201F;--nav:#0E272E;--bad:#FF9A8F}
-[data-theme=light]{--bg:#F4F8F7;--card:#FFFFFF;--line:#D3E2E0;--text:#0B1F24;--muted:#4A6466;--teal:#0F766E;--tealbg:#D5F3EC;--orange:#B45309;--warnbg:#FDEBD2;--ink:#FFFFFF;--nav:#FFFFFF;--bad:#B3261E}
+/* Same layout system as the Kuantum wallet: a phone-shaped panel on a dark page. Own colors: indigo, mint, periwinkle, amber. */
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--navy:#0A1322;--deep:#122544;--ind:#2F4FA3;--peri:#8FB2FF;--mint:#3EE0B5;--amber:#F4B740;
+--bg:#F3F6FB;--card:#FFFFFF;--line:#D7DFEC;--text:#101D33;--soft:#2F3F5C;--muted:#55657F;--acc:#2F4FA3;--seg:#DFE6F2;--notebg:#E1E9F8;--good:#12705A;--bad:#A32A1E;--warnbg:#FFF3DC;--warnline:#F0D49A;--warntext:#5E3F06;
+--display:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;--font:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme=dark]{--bg:#0A1322;--card:#111E36;--line:#243656;--text:#E8EEF8;--soft:#C3CFE4;--muted:#93A2BD;--acc:#8FB2FF;--seg:#16243F;--notebg:#14233F;--good:#6FE3C4;--bad:#F0A098;--warnbg:#3A2B08;--warnline:#7A5A12;--warntext:#FFDD9A}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.45;display:flex;flex-direction:column}
+html,body{margin:0;height:100%}
+body{font:400 16px/1.4 var(--font);color:var(--text);background:var(--navy);-webkit-text-size-adjust:100%}
 h1,h2,p{margin:0}
-h1,h2,.num,.brand{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-h2{font-size:20px;font-weight:600}
-a{color:var(--teal)}
-button{font:inherit;cursor:pointer;color:inherit}
-button:disabled{opacity:.5;cursor:not-allowed}
-.muted{color:var(--muted)}.bad{color:var(--bad)}.small{font-size:13px}.mono{word-break:break-all;font-size:13px}
-.top{flex:none;background:var(--nav);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:700;color:var(--text);text-decoration:none}
-#ask{position:fixed;top:0;left:0;right:0;z-index:9;background:#F5B301;color:#1D1600;padding:10px 14px;font-weight:600;text-align:center}
-main{flex:1;min-height:0;width:100%;max-width:1180px;margin:0 auto;padding:14px 16px 8px;display:flex;flex-direction:column;gap:12px}
-.foot{flex:none;padding:6px 16px 10px;text-align:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;white-space:nowrap}
-.btn.p{background:var(--teal);color:var(--ink);border-color:var(--teal)}
-.btn.w{background:transparent;border:1.5px solid var(--orange);color:var(--orange)}
-.chip{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:600;white-space:nowrap}
-.chip.t{border-color:var(--teal);background:var(--tealbg);color:var(--teal)}
+h1,h2{font-family:var(--display)}
+h2{font-size:20px;font-weight:700}
+a{color:var(--acc)}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
+.muted{color:var(--muted)}.bad{color:var(--bad)}.good{color:var(--good)}.small{font-size:13px;line-height:1.45}.mono{font-family:var(--mono);font-size:13px;word-break:break-all}
+#app{max-width:460px;min-height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.screen{flex:1;display:flex;flex-direction:column;min-height:0}
+#ask{position:fixed;top:0;left:0;right:0;z-index:9;background:var(--amber);color:#1D1600;padding:10px 14px;font-weight:600;text-align:center}
+.abar{display:flex;align-items:center;gap:4px;min-height:56px;padding:0 8px;flex:none}
+.abar h2{flex:1}
+.icon{width:44px;height:44px;border:0;background:transparent;color:var(--acc);border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.icon svg{width:22px;height:22px}
+.abody{flex:1;display:flex;flex-direction:column;gap:14px;padding:4px 20px 20px;min-height:0}
+.pane{display:flex;flex-direction:column;gap:14px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 16px;border-radius:14px;border:1.5px solid var(--acc);background:var(--card);color:var(--acc);font-weight:600;font-size:16px;text-decoration:none;text-align:center}
+.btn.p{background:var(--mint);border-color:var(--mint);color:#0A1322;font-weight:700;font-size:17px}
+.btn.w{background:transparent;border-color:var(--bad);color:var(--bad)}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.row.two>*{flex:1}
+.chip{min-height:38px;border:1px solid var(--line);background:var(--card);color:var(--acc);border-radius:999px;padding:0 13px;font-size:13px;font-weight:600;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.card{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
-.center{margin:auto;max-width:640px;width:100%;text-align:center;align-items:center}
-.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tealbg);color:var(--teal)}
-.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted);flex:1 1 130px;text-align:left}
-input,select{min-height:42px;padding:0 11px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;min-width:0;width:100%}
+/* welcome */
+.welcome{background:var(--navy);color:#E8EEF8;justify-content:space-between;padding:48px 24px 22px;gap:28px}
+.welcome .top{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:16px}
+.welcome .logo{width:124px;height:124px;border-radius:28px}
+.welcome h1{font-size:40px;font-weight:700;line-height:1.05;color:#fff;letter-spacing:-.5px;text-align:center}
+.welcome .wtag{font-size:18px;line-height:1.45;text-align:center;color:#C6D2E8;max-width:310px}
+.welcome .acts{display:flex;flex-direction:column;gap:12px}
+.welcome .btn:not(.p){background:transparent;border-color:var(--peri);color:#E8EEF8}
+.welcome .small{text-align:center;color:#93A2BD}
+/* wallet head */
+.head{padding:8px 20px 0;display:flex;flex-direction:column;gap:10px;flex:none}
+.head .line1{display:flex;align-items:center;gap:2px;min-height:48px}
+.head .name{font:700 22px var(--display);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.net{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--acc);padding:5px 8px;white-space:nowrap}
+.net i{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.head .icon:last-child{margin-right:-10px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--seg);border-radius:14px;padding:4px}
+.tab{min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--soft);font-weight:600;font-size:15px}
+.tab[aria-selected=true]{background:var(--navy);color:#fff}
+[data-theme=dark] .tab[aria-selected=true]{background:var(--ind)}
+.head+.abar+.abody,.head+.abody{padding-top:14px}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.kind{font-size:13px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.6px}
+.card.hero{background:var(--navy);border:0;color:#E8EEF8;border-radius:22px;padding:18px 20px;gap:14px}
+[data-theme=dark] .card.hero{background:var(--deep)}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9FF3DA;background:#0D3A33;border:1px solid #1E7F6B;border-radius:999px;padding:5px 10px}
+.pill.wait{color:#FFDD9A;background:#3A2B08;border-color:#7A5A12}
+.hero-row{display:flex;align-items:center;gap:14px}
+.hero-text{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.cap{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#93A2BD}
+.amount{font:700 36px/1.05 var(--display);letter-spacing:-.5px;color:#fff;overflow-wrap:anywhere}
+.unit{font-size:15px;font-weight:600;color:var(--peri)}
+.got{font-size:13px;color:#C6D2E8;margin-top:4px}
+.htitle{font:700 24px/1.15 var(--display);color:#fff}
+.about{font-size:15px;line-height:1.45;color:#C6D2E8}
+.ringbox{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#93A2BD}
+.ring .d{fill:#35508A}.ring .d.on{fill:var(--amber)}.ring .d.free{fill:var(--peri)}
+.ring-cap{font:600 8.5px var(--font);letter-spacing:.12em;fill:#93A2BD}
+.ring-num{font:700 22px var(--display);fill:#fff}
+.ring g{transform-origin:52px 52px}
+body.buying .ring g{animation:turn 2.4s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){body.buying .ring g{animation:none}}
+.addr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#101D38;border-radius:12px;padding:4px 4px 4px 14px}
+[data-theme=dark] .addr-row{background:var(--navy)}
+.addr-row .mono{font-size:14px;color:#C6D2E8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:normal}
+.copy{min-width:76px;min-height:44px;border:0;border-radius:10px;background:var(--ind);color:#fff;font-weight:600;font-size:14px}
+.facts{margin:0;display:flex;flex-direction:column}
+.facts div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--muted)}.facts dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--notebg);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.4}
+.note svg{flex:none;width:18px;height:18px;color:var(--acc);margin-top:1px}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);color:var(--warntext);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4}
+.topwarn{margin:10px 20px 0}
+h2.sec{font:700 15px var(--font);color:var(--soft);margin-top:2px}
+/* forms */
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--soft);flex:1 1 120px;min-width:0}
+input,select{width:100%;min-width:0;min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);padding:0 14px;font-size:16px}
 .form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
-.warn{background:var(--warnbg);color:var(--orange);border-radius:11px;padding:7px 12px;font-size:13px;font-weight:500}
-/* the flow: where the money is and what the agent is doing */
-.flow{display:flex;align-items:stretch;gap:0;width:100%}
-.node{flex:0 1 210px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;text-align:left}
-.node b{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:21px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.node.agent{border-color:var(--teal)}
-.link{flex:1 1 30px;min-width:18px;align-self:center;height:2px;background:var(--line);position:relative}
-.link i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--teal);opacity:.35;animation:run 6s linear infinite}
-.link i:nth-child(2){animation-delay:-2s}.link i:nth-child(3){animation-delay:-4s}
-body.buying .link i{opacity:1;animation-duration:1.1s}
-body.buying .link i:nth-child(2){animation-delay:-.37s}body.buying .link i:nth-child(3){animation-delay:-.74s}
-body.buying .node.agent{box-shadow:0 0 0 3px var(--tealbg)}
-@keyframes run{from{left:0}to{left:calc(100% - 8px)}}
-@media (prefers-reduced-motion:reduce){.link i{animation:none;left:calc(50% - 4px)}}
-.track{height:6px;border-radius:999px;background:var(--line);margin-top:4px}.track i{display:block;height:100%;border-radius:999px;background:var(--teal)}
-/* the tabbed panel */
-#v-wallet{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
-.panel{flex:1;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
-.tabs{flex:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line)}
-.tab{min-height:36px;padding:0 14px;border-radius:9px;border:0;background:transparent;font-weight:600;font-size:14px;color:var(--muted)}
-.tab[aria-selected=true]{background:var(--tealbg);color:var(--teal)}
-.pane{flex:1;min-height:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.chat{flex:1;min-height:60px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
-.me{align-self:flex-end;max-width:85%;background:var(--teal);color:var(--ink);padding:7px 12px;border-radius:13px 13px 4px 13px}
-.ag{align-self:flex-start;max-width:85%;background:var(--tealbg);padding:7px 12px;border-radius:13px 13px 13px 4px}
-.ref{border:1.5px solid var(--orange);border-radius:12px;padding:7px 12px;color:var(--orange)}
-.prev{flex:none;border:1.5px solid var(--teal);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 16px;align-items:center;font-size:14px}
-.prev div{display:flex;flex-direction:column}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--muted)}
-.r{text-align:right}.ok{color:var(--teal)}.no{color:var(--orange)}
-.plan{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.cols>div{display:flex;flex-direction:column;gap:9px;min-width:0}
-.cols h2{font-size:15px}
-#modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.stack{display:flex;flex-direction:column;gap:12px}.stack>label{flex:none}
+/* the command box */
+.chat{display:flex;flex-direction:column;gap:8px;max-height:190px;overflow-y:auto}
+.me,.ag,.ref{font-size:15px;line-height:1.45;border-radius:14px;padding:10px 14px}
+.me{align-self:flex-end;max-width:85%;background:var(--navy);color:#fff}
+[data-theme=dark] .me{background:var(--ind)}
+.ag{align-self:flex-start;max-width:92%;background:var(--notebg)}
+.ref{align-self:flex-start;max-width:92%;background:var(--warnbg);border:1px solid var(--warnline);color:var(--warntext)}
+.prev{background:var(--card);border:1.5px solid var(--acc);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:14px}
+.prev div{display:flex;flex-direction:column;min-width:0}
+.prev .acts{grid-column:1/-1;flex-direction:row;gap:10px}.prev .acts>*{flex:1}
+.say{display:flex;gap:8px}
+.say .btn{min-width:76px;background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+[data-theme=dark] .say .btn{background:var(--ind);border-color:var(--ind)}
+/* lists */
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:600;margin-bottom:8px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.list .what{font-size:15px;font-weight:600}.list .to{color:var(--muted);font-size:13px}
+.ok{color:var(--good);font-weight:600}.no{color:var(--warntext);font-weight:600}
+#notes{list-style:none;margin:8px 0 0;padding:0;font-size:13px}#notes li{padding:5px 0;border-bottom:1px solid var(--line);word-break:break-word}
+/* status line and account strip at the bottom of the panel */
+.statusbar{flex:none;background:var(--navy);color:#C6D2E8;padding:8px 14px 10px;display:flex;flex-direction:column;gap:6px}
+#toast{min-height:18px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C6D2E8}
+#toast.good{color:#6FE3C4}#toast.bad{color:#F0A098}
+.strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.strip .grow{flex:1;min-width:0;display:flex;gap:8px;flex-wrap:wrap}
+.strip .muted{color:#93A2BD}.strip .bad{color:#F0A098;font-weight:700}
+.strip .chip{min-height:32px;background:transparent;border-color:rgba(143,178,255,.35);color:#E8EEF8;font-size:12px}
+/* dialog */
+#modal{position:fixed;inset:0;z-index:20;background:rgba(4,8,16,.7);display:flex;align-items:center;justify-content:center;padding:16px}
 #modal-box{max-width:380px;width:100%;align-items:center;text-align:center;max-height:100%;overflow:auto}
-#modal-box .row{width:100%;align-items:center}
-#modal-box a.btn{text-decoration:none}
-#toast{flex:none;min-height:20px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#toast.good{color:var(--teal)}#toast.bad{color:var(--bad)}
-#notes{list-style:none;margin:0;padding:0;font-size:13px}#notes li{padding:4px 0;border-bottom:1px solid var(--line);word-break:break-word}
-#notes .good{color:var(--teal)}#notes .bad{color:var(--bad)}
-@media (max-width:820px),(max-height:620px){html,body{height:auto}body{display:block}main{min-height:0}.flow{flex-wrap:wrap;gap:8px}.node{flex:1 1 150px}.link{display:none}.panel{min-height:420px}}
+#modal-box .row{width:100%;align-items:center;flex-wrap:nowrap}
+.static-about{max-width:460px;margin:0 auto;padding:12px 20px 18px;font-size:12px;line-height:1.5;text-align:center;color:#93A2BD}
+.static-about a{color:inherit}
+/* On a wide screen the wallet is a phone-shaped panel with a soft edge; the panel fits the window and its content scrolls inside. */
+@media (min-width:500px){
+body{padding:20px 0 0;background:radial-gradient(ellipse at 50% 30%,#1A2C55 0%,#0A1322 55%,#060B15 100%) fixed}
+#app{border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px rgba(143,178,255,.28),0 0 0 7px rgba(143,178,255,.05),0 24px 70px rgba(0,0,0,.55),0 0 90px rgba(62,224,181,.08)}
+}
+@media (min-width:500px) and (min-height:560px){
+html,body{overflow:hidden}
+body{display:flex;flex-direction:column}
+#app{flex:1 1 auto;min-height:0;width:100%}
+.screen{overflow:hidden}
+.abody,.welcome{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.abody>*{flex-shrink:0}
+.static-about{flex:none;padding:10px 20px 12px}
+}
 </style>
 </head>
 <body>
-<div id="ask" hidden><span id="ask-text"></span> <button id="resend" class="chip" style="background:#fff;color:#1D1600;border-color:#1D1600" hidden>Send again</button></div>
+<div id="ask" hidden><span id="ask-text"></span> <button id="resend" class="chip" hidden>Send again</button></div>
 <div id="modal" hidden><div id="modal-box" class="card"></div></div>
-<header class="top">
-<a class="brand" href="/agenticwallets/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="var(--teal)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="22" height="16" rx="4"></rect><path d="M3 12h22"></path><circle cx="19.5" cy="17.5" r="1.6"></circle></svg><h1 style="font-size:18px">Kadena Agentic Wallet</h1></a>
-<div class="chips">
-<span class="small muted" id="chainline">Reading the contract…</span>
-<span class="small" id="acct">Not connected</span>
-<button class="btn p" id="btn-connect" data-act="connect">Connect eckoWALLET</button>
-<button class="chip" id="btn-disconnect" data-act="disconnect" hidden>Disconnect</button>
-<button class="chip" data-act="refresh">Refresh</button>
-<button class="chip" id="theme">Light mode</button>
-</div>
-</header>
-<main>
-<div class="warn" id="storage-warn" hidden>This browser is blocking storage for this page, so the app cannot keep an agent key. Allow site data and reload. You can still pause and withdraw.</div>
-<div class="warn" id="held-warn" hidden>An earlier request is not confirmed yet. Press Refresh to check it. New requests wait until it is settled, ten minutes at most.</div>
+<div id="app">
+<div class="warn topwarn" id="storage-warn" hidden>This browser is blocking storage for this page, so the app cannot keep an agent key. Allow site data and reload. You can still pause and withdraw.</div>
+<div class="warn topwarn" id="held-warn" hidden>An earlier request is not confirmed yet. Press Refresh to check it. New requests wait until it is settled, ten minutes at most.</div>
 
-<section class="card center" id="v-connect">
-<div class="flow" aria-hidden="true">
-<div class="node"><span class="small muted">You fund</span><b>kb-USDC</b></div>
-<div class="link"><i></i><i></i><i></i></div>
-<div class="node agent"><span class="small muted">Agent buys</span><b>inside limits</b></div>
-<div class="link"><i></i><i></i><i></i></div>
-<div class="node"><span class="small muted">You hold</span><b>KDA</b></div>
+<section class="screen welcome" id="v-connect">
+<div class="top"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#122544"></rect><circle cx="18" cy="18" r="11" fill="none" stroke="#8FB2FF" stroke-width="1.6" stroke-dasharray="1.2 4.56" stroke-linecap="round"></circle><path d="M12.5 23.5 18 11l5.5 12.5" fill="none" stroke="#3EE0B5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="18" cy="20" r="1.9" fill="#F4B740"></circle></svg><h1>Agentic Wallet</h1><p class="wtag">Your AI agent buys KDA and soon pays x402 sellers, inside limits you set.</p></div>
+<div class="acts">
+<button class="btn p" id="btn-connect2" data-act="connect">Connect eckoWALLET</button>
+<button class="btn" id="btn-wc" data-act="connect-wc" hidden>Phone wallet</button>
+<p class="small">Connect your Kadena wallet on Mainnet: eckoWALLET on a computer, or a phone wallet.</p>
 </div>
-<h2>A wallet your agent can buy from, and never withdraw from</h2>
-<p class="muted">Connect your Kadena wallet on Mainnet: eckoWALLET on a computer, or a phone wallet.</p>
-<div class="chips" style="justify-content:center"><button class="btn p" id="btn-connect2" data-act="connect">Connect eckoWALLET</button><button class="btn" id="btn-wc" data-act="connect-wc" hidden>Phone wallet</button></div>
 </section>
 
-<section class="card center" id="v-setup" hidden style="text-align:left;align-items:stretch">
-<div class="row" style="align-items:baseline"><h2>Open a wallet</h2><span class="small muted">Your account: <span id="own">–</span></span></div>
-<div class="form">
-<label>Most per buy (kb-USDC)<input id="in-perbuy" inputmode="decimal" value="5"></label>
-<label>Most per day (kb-USDC)<input id="in-daily" inputmode="decimal" value="20"></label>
+<section class="screen" id="v-setup" hidden>
+<div class="abar" style="padding-left:20px"><h2>Open a wallet</h2></div>
+<div class="abody">
+<p class="small muted">Your account: <span id="own">–</span></p>
+<div class="stack">
+<label>Most per buy (1 to 100 kb-USDC)<input id="in-perbuy" inputmode="decimal" value="5"></label>
+<label>Most per day (up to 500 kb-USDC)<input id="in-daily" inputmode="decimal" value="20"></label>
 <label>Highest price per KDA<input id="in-maxprice" inputmode="decimal"></label>
+<div class="form"><label>Put in now (kb-USDC)<input id="in-fund" inputmode="decimal" value="0"></label><label>Gas for the agent key (KDA)<input id="in-gas" inputmode="decimal" value="0.2"></label></div>
 </div>
-<div class="form">
-<label>Put in now (kb-USDC)<input id="in-fund" inputmode="decimal" value="0"></label>
-<label>Gas for the agent key (KDA)<input id="in-gas" inputmode="decimal" value="0.2"></label>
-<button class="btn p" data-act="open" style="flex:1 1 130px">Open wallet</button>
-</div>
-<p class="small muted"><span id="setup-price"></span> Limits: 1 to 100 per buy, up to 500 per day. The agent key is kept in this browser: <span class="mono" id="setup-agent"></span></p>
+<div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span><span id="setup-price"></span> One approval in your wallet opens it. The agent key is kept in this browser: <span class="mono" id="setup-agent"></span></span></div>
+<button class="btn p wide" data-act="open">Open wallet</button>
 <div class="chips" id="found-row" hidden><span class="small muted">Your wallets:</span><span class="chips" id="found"></span></div>
 <details><summary class="small muted" style="cursor:pointer">Open a wallet by its id</summary>
 <div class="form" style="margin-top:8px"><label>Wallet id<input id="in-wid" autocomplete="off"></label><button class="btn" data-act="restore">Use this wallet</button></div>
 </details>
 <p class="warn" id="setup-missing" hidden></p>
+</div>
 </section>
 
-<div id="v-wallet" hidden>
-<div class="flow">
-<div class="node"><span class="small muted">To spend</span><b><span id="bal-usdc">–</span> <span class="small muted">kb-USDC</span></b><span class="small muted" id="n-per"></span></div>
-<div class="link" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="node agent"><span class="small muted">Agent · used today</span><b id="used">–</b><div class="track"><i id="bar" style="width:0"></i></div></div>
-<div class="link" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="node"><span class="small muted">Pool price</span><b id="n-price">–</b><span class="small muted" id="n-max"></span></div>
-<div class="link" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="node"><span class="small muted">Bought</span><b><span id="bal-kda">–</span> <span class="small muted">KDA</span></b><span class="small muted">only you can withdraw</span></div>
+<div class="screen" id="v-wallet" hidden>
+<div class="head" id="home-head">
+<div class="line1"><span class="name">Agentic Wallet</span><span class="net"><i></i>Mainnet</span>
+<button class="icon" data-tab="activity" aria-label="Activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></button>
+<button class="icon" data-tab="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"></path></svg></button></div>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" data-tab="agent" aria-selected="true">Buy</button>
+<button class="tab" role="tab" data-tab="plans" aria-selected="false">Plans</button>
+<button class="tab" role="tab" data-tab="pay" aria-selected="false">Pay</button>
 </div>
-<div class="chips" id="warns">
+</div>
+<div class="abar" id="sub-bar" hidden><button class="icon" data-tab="agent" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><h2 id="sub-title"></h2></div>
+<div class="abody" id="panes">
+
+<div class="pane" id="p-agent">
+<div class="card hero">
+<span class="pill" id="agent-pill">Agent on</span>
+<div class="hero-row">
+<div class="hero-text"><span class="cap">To spend</span><span class="amount" id="bal-usdc">–</span><span class="unit">kb-USDC</span><span class="got"><span id="bal-kda">–</span> KDA bought · only you can withdraw</span></div>
+<div class="ringbox"><svg class="ring" width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="Left today"><g id="ring-dots"></g><text class="ring-cap" x="52" y="42" text-anchor="middle">LEFT TODAY</text><text class="ring-num" id="ring-num" x="52" y="64" text-anchor="middle">–</text></svg><span><span id="used">–</span> used</span></div>
+</div>
+<div class="addr-row"><span class="mono" id="wid"></span><button class="copy" data-act="copy">Copy</button></div>
+</div>
+<div class="row two"><button class="btn p" data-tab="funds">Add funds</button><button class="btn" data-act="wkda">Withdraw KDA</button></div>
+<div class="small muted">Pool price <b id="n-price">–</b> · <span id="n-max"></span> · <span id="n-per"></span></div>
+<div class="stack" id="warns">
 <span class="warn" id="paused" hidden>Paused: no buys until you resume.</span>
 <span class="warn" id="price-warn" hidden>Pool price is above your highest price: buys will be refused.</span>
 <span class="warn" id="gas-warn" hidden>The agent key has no gas. Send it a little KDA in Settings.</span>
 <span class="warn" id="agent-away" hidden>The agent key is not in this browser. Create a new one in Settings.</span>
 </div>
-<div class="panel">
-<div class="tabs">
-<div class="chips" role="tablist">
-<button class="tab" role="tab" data-tab="agent" aria-selected="true">Agent</button>
-<button class="tab" role="tab" data-tab="plans" aria-selected="false">DCA plans</button>
-<button class="tab" role="tab" data-tab="activity" aria-selected="false">Activity</button>
-<button class="tab" role="tab" data-tab="settings" aria-selected="false">Settings</button>
-</div>
-<div class="chips"><button class="btn w" id="btn-pause" data-act="pause">Pause</button><button class="btn p" data-act="wkda">Withdraw KDA</button></div>
-</div>
-
-<div class="pane" id="p-agent">
-<div id="chatbox" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px">
+<div class="stack" id="chatbox">
+<h2 class="sec">Tell the agent</h2>
 <div class="chat" id="chat" aria-live="polite"></div>
 <div class="prev" id="preview" hidden>
 <div><span class="small muted">Spend</span><b id="pv-spend"></b></div>
 <div><span class="small muted">You get about</span><b id="pv-get"></b></div>
 <div><span class="small muted">At least</span><span id="pv-min"></span></div>
-<div><span class="small muted">Price</span><span id="pv-price"></span></div>
 <div><span class="small muted">Left today after</span><span id="pv-left"></span></div>
-<div class="chips" style="flex-direction:row"><button class="btn p" data-act="confirm">Confirm</button><button class="btn" style="background:transparent" data-act="cancel">Cancel</button></div>
+<div style="grid-column:1/-1"><span class="small muted">Price</span><span id="pv-price"></span></div>
+<div class="acts"><button class="btn p" data-act="confirm">Confirm</button><button class="btn" data-act="cancel">Cancel</button></div>
 </div>
-<div class="chips"><button class="chip t" data-act="say" data-text="buy 1">Buy 1</button><button class="chip" data-act="say" data-text="quote 5">Quote 5</button><button class="chip" data-act="say" data-text="what is left today">Left today</button><button class="chip" data-act="say" data-text="run my plan">Run plan</button><span class="pill" title="This box understands typed commands. It is not an AI model. Buys are signed by the agent key kept in this browser.">Typed commands · key in this browser</span></div>
-<div style="display:flex;gap:8px"><input id="msg" aria-label="Command" placeholder="buy 5" autocomplete="off"><button class="btn p" data-act="send">Send</button></div>
+<div class="say"><input id="msg" aria-label="Command" placeholder="buy 5" autocomplete="off"><button class="btn" data-act="send">Send</button></div>
+<div class="chips"><button class="chip" data-act="say" data-text="buy 1">Buy 1</button><button class="chip" data-act="say" data-text="quote 5">Quote 5</button><button class="chip" data-act="say" data-text="what is left today">Left today</button><button class="chip" data-act="say" data-text="run my plan">Run plan</button></div>
+<div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>This box understands typed commands; it is not an AI model. The agent key in this browser signs buys by itself. Your own wallet is asked only when you add funds, change limits or withdraw.</span></div>
 </div>
 </div>
 
 <div class="pane" id="p-plans" hidden>
 <div id="plans"></div>
 <p class="small muted" id="no-plans">No plan yet.</p>
-<div class="form"><label>kb-USDC per buy<input id="pl-amount" inputmode="decimal" value="1"></label><label>Every<input id="pl-every" inputmode="numeric" value="1"></label><label>Unit<select id="pl-unit"><option value="86400">days</option><option value="3600">hours</option><option value="60">minutes</option></select></label><label>Number of buys<input id="pl-count" inputmode="numeric" value="7"></label><button class="btn" data-act="plan">Create plan</button></div>
-<p class="small muted">A due buy runs when you press "Run buy now" here, or on time with an always-on agent.</p>
+<div class="card"><span class="kind">New plan</span>
+<div class="form"><label>kb-USDC per buy<input id="pl-amount" inputmode="decimal" value="1"></label><label>Number of buys<input id="pl-count" inputmode="numeric" value="7"></label></div>
+<div class="form"><label>Every<input id="pl-every" inputmode="numeric" value="1"></label><label>Unit<select id="pl-unit"><option value="86400">days</option><option value="3600">hours</option><option value="60">minutes</option></select></label></div>
+<button class="btn wide" data-act="plan">Create plan</button></div>
+<div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>A plan is a repeat buy inside your limits. A due buy runs when you press "Run buy now" here, or on time with an always-on agent.</span></div>
+</div>
+
+<div class="pane" id="p-pay" hidden>
+<div class="card hero"><span class="pill wait">Coming</span><span class="htitle">Pay for agent services</span><span class="about">Your agent will pay x402 sellers and other agents from this wallet, inside the same limits.</span></div>
+<div class="card"><span class="kind">Later</span><b style="font:700 20px var(--display)">Buy on Gate</b><span class="small muted">A second route for buying KDA on an exchange.</span></div>
 </div>
 
 <div class="pane" id="p-activity" hidden>
-<div style="overflow-x:auto"><table style="min-width:520px"><thead><tr><th>When</th><th>What</th><th class="r">Spent</th><th class="r">Received</th><th>Result</th></tr></thead><tbody id="activity"></tbody></table></div>
+<ul class="list" id="activity"></ul>
 <p class="small muted" id="no-activity">Nothing yet. Kept in this browser; the chain has the full record.</p>
 <details><summary class="small muted" style="cursor:pointer">Messages</summary><ul id="notes"></ul></details>
 </div>
 
+<div class="pane" id="p-funds" hidden>
+<div class="form"><label>Add kb-USDC<input id="in-add" inputmode="decimal"></label><button class="btn p" data-act="fund">Add funds</button></div>
+<div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>kb-USDC comes from your connected wallet. You approve it there.</span></div>
+<button class="btn wide" data-act="wusdc">Withdraw kb-USDC</button>
+</div>
+
 <div class="pane" id="p-settings" hidden>
-<div class="cols">
-<div>
-<div class="row" style="align-items:center"><h2>Rules</h2><button class="chip" data-act="rules-edit">Change</button></div>
-<table>
-<tr><th scope="row">Per buy</th><td class="r" id="r-per"></td></tr>
-<tr><th scope="row">Per day</th><td class="r" id="r-day"></td></tr>
-<tr><th scope="row">Highest price</th><td class="r"><span id="r-max"></span> <span class="small muted" id="r-now"></span></td></tr>
-</table>
-<div id="rules-form" hidden style="display:flex;flex-direction:column;gap:8px">
-<div class="form"><label>Per buy<input id="ed-perbuy" inputmode="decimal"></label><label>Per day<input id="ed-daily" inputmode="decimal"></label><label>Highest price<input id="ed-maxprice" inputmode="decimal"></label></div>
-<div><button class="btn p" data-act="rules">Save rules</button></div>
+<div class="card"><div class="row" style="align-items:center"><span class="kind">Limits</span><button class="chip" data-act="rules-edit">Change</button></div>
+<dl class="facts">
+<div><dt>Most per buy</dt><dd id="r-per"></dd></div>
+<div><dt>Most per day</dt><dd id="r-day"></dd></div>
+<div><dt>Highest price</dt><dd><span id="r-max"></span> <span class="small muted" id="r-now"></span></dd></div>
+</dl>
+<div id="rules-form" hidden class="stack">
+<div class="form"><label>Per buy<input id="ed-perbuy" inputmode="decimal"></label><label>Per day<input id="ed-daily" inputmode="decimal"></label></div>
+<label>Highest price<input id="ed-maxprice" inputmode="decimal"></label>
+<button class="btn p wide" data-act="rules">Save limits</button>
 </div>
 </div>
-<div>
-<h2>Agent key</h2>
-<div><span class="mono" id="r-agent"></span><div class="small muted" id="r-gas"></div></div>
+<div class="card"><span class="kind">Agent key</span>
+<dl class="facts"><div><dt>Key</dt><dd class="mono" id="r-agent"></dd></div><div><dt>Gas</dt><dd id="r-gas"></dd></div></dl>
 <div class="form"><label>Send gas (KDA)<input id="in-gas2" inputmode="decimal" value="0.2"></label><button class="btn" data-act="gas">Send</button></div>
-<div class="chips"><button class="chip" data-act="gas-back">Return gas to my account</button><button class="chip" data-act="new-agent" title="The current key first returns its gas, then you approve the new key and its gas in eckoWALLET.">New key in this browser</button></div>
+<div class="row two"><button class="btn" data-act="new-agent" title="The current key first returns its gas, then you approve the new key and its gas in your wallet.">Replace key</button><button class="btn" data-act="gas-back">Return gas money</button></div>
 <div class="chips" id="old-row" hidden><span class="small muted" id="r-old"></span><button class="chip" data-act="gas-old">Return it</button></div>
 </div>
-<div>
-<h2>Wallet</h2>
-<div class="small muted">Wallet id: <span class="mono" id="wid"></span></div>
-<div class="form"><label>Add kb-USDC<input id="in-add" inputmode="decimal"></label><button class="btn" data-act="fund">Add</button></div>
-<div class="chips"><button class="chip" data-act="wusdc">Withdraw kb-USDC</button><button class="chip" data-act="forget">Switch wallet</button></div>
+<button class="btn wide" id="btn-pause" data-act="pause">Pause</button>
+<button class="btn wide" data-act="forget">Switch wallet</button>
+<button class="btn wide" id="theme">Dark mode</button>
 </div>
-</div>
-</div>
+
 </div>
 </div>
 
+<div class="statusbar">
 <div id="toast" role="status"></div>
-</main>
-<div class="foot small muted">Real funds on Kadena mainnet. The contract is locked and not audited. Start small. <a href="/agenticwallets/">About</a> · <a href="/">Kadena Nexus</a></div>
+<div class="strip"><span class="grow"><span class="small muted" id="chainline">Reading the contract…</span><span id="acct">Not connected</span></span>
+<button class="chip" data-act="refresh">Refresh</button><button class="chip" id="btn-disconnect" data-act="disconnect" hidden>Disconnect</button></div>
+</div>
+</div>
+<p class="static-about">Real funds on Kadena mainnet. The contract is locked and not audited. Start small. <a href="/agenticwallets/">About</a> · <a href="/">Kadena Nexus</a></p>
 <script src="app.js"></script>
 </body>
 </html>
