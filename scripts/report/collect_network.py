@@ -20,7 +20,7 @@ import sys
 import time
 import urllib.request
 
-G = "https://graphql.chaddex.com/graphql/v0"
+G = "https://kadenascan.com/api/public/graphql"
 CHAINS = list(range(20))
 # Automated calls to the free.block-history contract (an on-chain record of each
 # block's hash and time) are counted separately: until October 12, 2026 they were

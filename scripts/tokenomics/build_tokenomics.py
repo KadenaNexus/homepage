@@ -34,7 +34,7 @@ OUT = os.path.join(SITE, "tokenomics")
 sys.path.insert(0, os.path.join(ROOT, "scripts", "report"))
 import build_report as br  # noqa: E402  (page shell, charts helpers)
 
-G = "https://graphql.chaddex.com/graphql/v0"
+G = "https://kadenascan.com/api/public/graphql"
 URL = "https://kadena.ws/tokenomics/"
 TODAY = dt.datetime.now(dt.timezone.utc).date()
 

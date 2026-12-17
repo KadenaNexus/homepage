@@ -3,12 +3,14 @@
 // and carries on.
 //
 // KadenaScan (our own explorer) is asked first. It keeps about 90 days of history,
-// so a wallet it has no record of is then looked up on the deep-history indexer,
-// which is the only place that can say a wallet has been quiet for a year.
+// so a wallet it has no record of is then looked up on a deep-history indexer
+// (INDEXER_URL), the only place that can say a wallet has been quiet for a year.
+// None is set by default (chaddex, the earlier one, was shut down in December 2026):
+// such a wallet is then "unknown" and gets no dormant tag.
 
 export class Indexer {
   constructor(url, { timeoutMs = 30000, kadenascan = '' } = {}) {
-    this.url = url; // deep-history indexer (GraphQL)
+    this.url = url || ''; // deep-history indexer (GraphQL), optional
     this.kadenascan = String(kadenascan || '').replace(/\/+$/, '');
     this.timeoutMs = timeoutMs;
   }
@@ -26,7 +28,12 @@ export class Indexer {
     return d.data;
   }
 
-  q(query, variables = {}) { return this.post(this.url, query, variables); }
+  // General queries go to the deep-history indexer when one is set, otherwise to KadenaScan.
+  q(query, variables = {}) {
+    const url = this.url || (this.kadenascan ? `${this.kadenascan}/api/public/graphql` : '');
+    if (!url) throw new Error('no indexer is set (KADENASCAN_URL or INDEXER_URL)');
+    return this.post(url, query, variables);
+  }
 
   // Most recent earlier transfer of the account. KadenaScan answers when the wallet
   // was active in the last 90 days or so; otherwise the deep-history indexer decides.
@@ -37,6 +44,7 @@ export class Indexer {
         if (t) return t;
       } catch { /* fall through to the deep-history indexer */ }
     }
+    if (!this.url) return undefined; // KadenaScan's window cannot prove a long silence: not dormant
     return this.lastActivityOn(this.url, account, beforeMs, excludeRequestKey);
   }
 
