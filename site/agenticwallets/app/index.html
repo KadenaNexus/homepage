@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://api.chainweb-community.org https://ethereum-rpc.publicnode.com wss://relay.walletconnect.org wss://relay.walletconnect.com https://*.walletconnect.org https://*.walletconnect.com; frame-src https://verify.walletconnect.org https://verify.walletconnect.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://api.chainweb-community.org https://ethereum-rpc.publicnode.com https://agentpay.kadena.ws wss://relay.walletconnect.org wss://relay.walletconnect.com https://*.walletconnect.org https://*.walletconnect.com; frame-src https://verify.walletconnect.org https://verify.walletconnect.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kadena Agentic Wallet app | Kadena Nexus</title>
@@ -199,6 +199,9 @@ body.working .live-state{color:var(--mint-ink,#0E8F6E)}
 .agents li{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .agents a.chip{text-decoration:none;flex:0 0 auto}
 .agents li>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.agents button.chip{flex:0 0 auto;white-space:nowrap}
+.agents .fee{display:flex;gap:8px;align-items:center;flex:0 0 auto}.agents .fee select{min-height:38px;width:auto;padding:0 8px;font-size:14px}
+.out{margin:0;max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);font-size:12.5px;line-height:1.5;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
 .start{display:flex;flex-direction:column;gap:10px;background:var(--notebg);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;line-height:1.45}
 .plan .facts{margin:0}
 .plan .facts div{padding:6px 0;font-size:14px}
@@ -372,10 +375,30 @@ body{display:flex;flex-direction:column}
 </div>
 
 <div class="pane" id="p-pay" hidden>
-<div class="stack"><div class="card hero"><span class="pill wait">Paying from the wallet: coming</span><span class="htitle">Services for your agent</span><span class="about">Tools an agent can call and pay for by itself, a few cents per call, over the open x402 standard. Today you can open and try each one. Next, your agent will call them and pay from this wallet inside limits you set.</span></div>
-<div class="card"><span class="kind">More sellers</span><b class="ptitle">The x402 market</b><span class="small muted">Other sellers list their tools on agentic markets. This wallet will be able to pay the ones that accept payment on Kadena.</span><div class="row two"><a class="btn" href="https://agentic.market/" target="_blank" rel="noopener">Browse agentic.market</a><a class="btn" href="https://kadena.ws/agents/" target="_blank" rel="noopener">All Kadena Nexus tools</a></div></div>
-<div class="card"><span class="kind">How paying will work</span><dl class="facts"><div><dt>Kadena Nexus tools</dt><dd>Paid in KDA on Kadena</dd></div><div><dt>From this wallet</dt><dd>KDA the agent bought; kb-USDC later</dd></div><div><dt>Limits</dt><dd>Set by you, as for buys</dd></div></dl></div></div>
-<div class="card"><span class="kind">Kadena Nexus agents · 8 tools</span><ul class="list agents"><li><span><b>Preflight</b><span class="small muted">One check before paying an address: stop, caution or nothing found.</span></span><a class="chip" href="https://kadena.ws/agents/#preflight" target="_blank" rel="noopener">Open</a></li><li><span><b>Wallet risk check</b><span class="small muted">Screens an address against reported thefts on ten networks.</span></span><a class="chip" href="https://kadena.ws/agents/#address-check" target="_blank" rel="noopener">Open</a></li><li><span><b>Freeze check</b><span class="small muted">Tells whether USDT or USDC is frozen at an address.</span></span><a class="chip" href="https://kadena.ws/agents/#freeze-check" target="_blank" rel="noopener">Open</a></li><li><span><b>Early warnings</b><span class="small muted">Flags funds starting to leave an exchange or bridge.</span></span><a class="chip" href="https://kadena.ws/agents/#early-warnings" target="_blank" rel="noopener">Open</a></li><li><span><b>Hack alerts</b><span class="small muted">A feed of reported thefts, with the case behind each.</span></span><a class="chip" href="https://kadena.ws/agents/#incidents" target="_blank" rel="noopener">Open</a></li><li><span><b>Receipt Proof</b><span class="small muted">Records the fingerprint of a delivered file on Kadena.</span></span><a class="chip" href="https://kadena.ws/agents/#receipt-proof" target="_blank" rel="noopener">Open</a></li><li><span><b>Gas fees, 13 chains</b><span class="small muted">Compares the cost of a transfer across 13 blockchains.</span></span><a class="chip" href="https://kadena.ws/agents/#fees" target="_blank" rel="noopener">Open</a></li><li><span><b>Gas fee, one chain</b><span class="small muted">The current transfer fee on one chain.</span></span><a class="chip" href="https://kadena.ws/agents/#fee" target="_blank" rel="noopener">Open</a></li></ul><span class="small muted">Each tool is paid per call, in KDA on Kadena or in USDC on Base or Polygon. Prices are shown live on <a href="https://kadena.ws/agents/" target="_blank" rel="noopener">kadena.ws/agents</a>.</span></div>
+<div class="stack"><div class="card hero"><span class="pill wait" id="pay-pill">Paying: not set up</span><span class="htitle">Services for your agent</span><span class="about">Tools your agent calls and pays for by itself, a small fee per call, over the open x402 standard. It pays in KDA from a small services balance, inside limits you set.</span></div>
+<div class="card" id="pay-card"><span class="kind">Services balance</span>
+<span class="small muted" id="pay-hint">Connect your wallet and open a wallet first.</span>
+<div class="stack" id="pay-new" hidden>
+<div class="form"><label>KDA to put in<input id="in-pay-fund" inputmode="decimal" placeholder="1"></label><label>Most per day<input id="in-pay-daily" inputmode="decimal" placeholder="1"></label></div>
+<button class="btn p" data-act="pay-setup">Set up paying</button>
+<span class="small muted">One approval in your wallet. The KDA comes from your account on chain <span id="pay-chain"></span>, where you hold <b id="pay-own">–</b>. The agent can pay Kadena Nexus tools only, at most <span id="pay-per"></span> KDA per call. You can take the balance back at any time.</span>
+</div>
+<div class="stack" id="pay-on" hidden>
+<dl class="facts"><div><dt>Balance</dt><dd id="pay-bal"></dd></div><div><dt>Left today</dt><dd id="pay-left"></dd></div><div><dt>Most per call</dt><dd id="pay-per2"></dd></div><div><dt>Can pay</dt><dd id="pay-who">Kadena Nexus tools only</dd></div><div><dt>Paid so far</dt><dd id="pay-paid"></dd></div></dl>
+<p class="warn" id="pay-warn" hidden></p>
+<button class="btn p" data-act="pay-fix" id="pay-fix" hidden>Fix it</button>
+<div class="form"><label>Add KDA<input id="in-pay-add" inputmode="decimal" placeholder="1"></label><button class="btn" data-act="pay-add">Add</button></div>
+<button class="btn" data-act="pay-back">Take the balance back</button>
+<span class="small muted">Held in an AgentPay allowance on chain <span id="pay-chain2"></span>, a beta contract that is not audited. Keep the balance small.</span>
+</div>
+</div>
+</div>
+<div class="stack"><div class="card" id="svc-result" hidden><div class="row" style="align-items:center"><span class="kind" id="svc-title"></span><span class="small muted" id="svc-paid"></span></div><b class="ptitle" id="svc-head" hidden></b><pre class="out" id="svc-out"></pre></div>
+<div class="card"><span class="kind">Kadena Nexus tools · pay per call</span>
+<div class="form"><label>Address to check<input id="in-svc-addr" autocomplete="off" spellcheck="false" placeholder="0x… or another chain's address"></label><label>Its network<select id="in-svc-net"></select></label></div>
+<ul class="list agents" id="svc-list"></ul>
+<span class="small muted">The price is read from the tool before anything is signed, and the agent refuses a higher one. Receipt Proof needs a file, so it opens on <a href="https://kadena.ws/agents/#receipt-proof" target="_blank" rel="noopener">kadena.ws/agents</a>.</span></div>
+<div class="card"><span class="kind">More sellers</span><b class="ptitle">The x402 market</b><span class="small muted">Other sellers list their tools on agentic markets. Most of them charge in USDC on Base or Polygon, which this wallet cannot pay yet; it pays Kadena Nexus tools today.</span><div class="row two"><a class="btn" href="https://agentic.market/" target="_blank" rel="noopener">Browse agentic.market</a><a class="btn" href="https://kadena.ws/agents/" target="_blank" rel="noopener">All Kadena Nexus tools</a></div></div></div>
 </div>
 
 <div class="pane" id="p-activity" hidden>
@@ -446,6 +469,6 @@ body{display:flex;flex-direction:column}
 </div>
 </div>
 <p class="static-about">Real funds on Kadena mainnet. The contract is locked and not audited. Start small. <a href="/agenticwallets/">About</a> · <a href="/">Kadena Nexus</a></p>
-<script src="app.js?v=f84843054c7b"></script>
+<script src="app.js?v=5a2174048fba"></script>
 </body>
 </html>
