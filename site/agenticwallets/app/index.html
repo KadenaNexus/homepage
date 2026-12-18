@@ -164,6 +164,11 @@ body.buying .avatar{animation:glow 1.2s ease-in-out infinite}
 .plan-name{font-weight:700}
 .plan-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
 .plan-bar span{display:block;height:100%;border-radius:99px;background:var(--mint,#3EE0B5)}
+.ptitle{font:700 20px var(--display)}
+.agents li{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.agents a.chip{text-decoration:none;flex:0 0 auto}
+.agents li>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.start{display:flex;flex-direction:column;gap:10px;background:var(--notebg);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;line-height:1.45}
 .plan .facts{margin:0}
 .plan .facts div{padding:6px 0;font-size:14px}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -291,6 +296,7 @@ body{display:flex;flex-direction:column}
 </div>
 <div class="addr-row"><span class="mono" id="wid"></span><button class="copy" data-act="copy">Copy</button></div>
 </div>
+<div class="start" id="start" hidden><b class="ptitle">Start with USDT</b><span>Send USDT from an exchange or any wallet to your own deposit address. It arrives here as dollars your agent can spend, usually within 10 minutes.</span><button class="btn p" data-act="deposit">Show my USDT address</button></div>
 <div class="arrive" id="arrive" hidden><span><b id="arrive-amt"></b> kb-USDC is in your Kadena account, not in this wallet yet.</span><button class="btn p" data-act="arrive">Add it to the wallet</button></div>
 <div class="row two"><button class="btn p" data-tab="funds">Add funds</button><button class="btn" data-act="wkda">Withdraw KDA</button></div>
 <div class="small muted">Pool price <b id="n-price">–</b> · <span id="n-max"></span> · <span id="n-per"></span></div>
@@ -329,8 +335,8 @@ body{display:flex;flex-direction:column}
 </div>
 
 <div class="pane" id="p-pay" hidden>
-<div class="card hero"><span class="pill wait">Coming</span><span class="htitle">Pay for agent services</span><span class="about">Your agent will pay x402 sellers and other agents from this wallet, inside the same limits.</span></div>
-<div class="card"><span class="kind">Later</span><b style="font:700 20px var(--display)">Buy on Gate</b><span class="small muted">A second route for buying KDA on an exchange.</span></div>
+<div class="card hero"><span class="pill wait">Coming</span><span class="htitle">Pay for agent services</span><span class="about">Your agent will pay these tools from this wallet, inside the same limits. Until then each one can be opened and tried from its own page.</span></div>
+<div class="card"><span class="kind">Kadena Nexus agents · 8 tools</span><ul class="list agents"><li><span><b>Preflight</b><span class="small muted">One check before paying an address: stop, caution or nothing found.</span></span><a class="chip" href="https://kadena.ws/agents/#preflight" target="_blank" rel="noopener">Open</a></li><li><span><b>Wallet risk check</b><span class="small muted">Screens an address against reported thefts on ten networks.</span></span><a class="chip" href="https://kadena.ws/agents/#address-check" target="_blank" rel="noopener">Open</a></li><li><span><b>Freeze check</b><span class="small muted">Tells whether USDT or USDC is frozen at an address.</span></span><a class="chip" href="https://kadena.ws/agents/#freeze-check" target="_blank" rel="noopener">Open</a></li><li><span><b>Early warnings</b><span class="small muted">Flags funds starting to leave an exchange or bridge.</span></span><a class="chip" href="https://kadena.ws/agents/#early-warnings" target="_blank" rel="noopener">Open</a></li><li><span><b>Hack alerts</b><span class="small muted">A feed of reported thefts, with the case behind each.</span></span><a class="chip" href="https://kadena.ws/agents/#incidents" target="_blank" rel="noopener">Open</a></li><li><span><b>Receipt Proof</b><span class="small muted">Records the fingerprint of a delivered file on Kadena.</span></span><a class="chip" href="https://kadena.ws/agents/#receipt-proof" target="_blank" rel="noopener">Open</a></li><li><span><b>Gas fees, 13 chains</b><span class="small muted">Compares the cost of a transfer across 13 blockchains.</span></span><a class="chip" href="https://kadena.ws/agents/#fees" target="_blank" rel="noopener">Open</a></li><li><span><b>Gas fee, one chain</b><span class="small muted">The current transfer fee on one chain.</span></span><a class="chip" href="https://kadena.ws/agents/#fee" target="_blank" rel="noopener">Open</a></li></ul><span class="small muted">Each tool is paid per call over the open x402 standard, in KDA on Kadena or in USDC. Prices are shown live on <a href="https://kadena.ws/agents/" target="_blank" rel="noopener">kadena.ws/agents</a>.</span></div>
 </div>
 
 <div class="pane" id="p-activity" hidden>
@@ -340,13 +346,13 @@ body{display:flex;flex-direction:column}
 </div>
 
 <div class="pane" id="p-funds" hidden>
-<p class="small muted">Three ways to put dollars in the wallet. The agent spends kb-USDC, the Kinesis bridge's USDC on Kadena.</p>
-<div class="card pick"><span class="kind">1 · From my Kadena account (kb-USDC)</span>
+<p class="small muted">Three ways to add dollars. Whichever you use, they arrive as kb-USDC, the dollars your agent spends on Kadena.</p>
+<div class="card pick"><div class="row" style="align-items:center"><span class="kind">1 · USDT · recommended</span><span class="pill wait" id="dep-coming">Coming</span></div><b class="ptitle">Deposit USDT</b><span class="small muted">Send USDT from an exchange or any wallet to your own deposit address on Ethereum (ERC-20). No MetaMask and no ETH needed. It is forwarded for you.</span><button class="btn p wide" id="dep-open" disabled>Show my USDT address</button></div>
+<div class="card"><span class="kind">2 · USDC</span><b class="ptitle">Deposit USDC</b><span class="small muted">The same deposit address also takes USDC on Ethereum. If you hold USDC in MetaMask, Kadeway can send it over the bridge instead.</span><div class="row two"><button class="btn" id="dep-open2" disabled>Show address</button><a class="btn" href="https://buy.kadena.ws/?to=kb-usdc" target="_blank" rel="noopener">Use MetaMask</a></div></div>
+<div class="card"><span class="kind">3 · kb-USDC already on Kadena</span>
 <div class="row" style="align-items:center"><span class="small muted">In your account: <b id="own2">–</b></span><button class="chip" data-act="fund-max">Use all</button></div>
 <div class="form"><label>Add kb-USDC<input id="in-add" inputmode="decimal"></label><button class="btn p" data-act="fund">Add funds</button></div>
-<span class="small muted">kb-USDC comes from your connected wallet. You approve it there.</span></div>
-<div class="card"><span class="kind">2 · USDC from Ethereum, with MetaMask</span><span class="small muted">Kadeway sends your USDC over the Kinesis bridge. It arrives as kb-USDC in your own Kadena account, usually in 15 to 30 minutes. Then come back and add it above.</span><a class="btn wide" href="https://buy.kadena.ws/?to=kb-usdc" target="_blank" rel="noopener">Get kb-USDC on Kadeway</a></div>
-<div class="card"><div class="row" style="align-items:center"><span class="kind">3 · Deposit USDT or USDC to an address</span><span class="pill wait" id="dep-coming">Coming</span></div><span class="small muted">Send from an exchange or any wallet to your own deposit address on Ethereum. No MetaMask and no ETH needed. It is forwarded for you and arrives as kb-USDC in your Kadena account.</span><button class="btn wide" id="dep-open" disabled>Show my deposit address</button></div>
+<span class="small muted">kb-USDC comes from your connected Kadena wallet. You approve it there. Deposits from options 1 and 2 land here first.</span></div>
 </div>
 
 <div class="pane" id="p-deposit" hidden>
@@ -398,6 +404,6 @@ body{display:flex;flex-direction:column}
 </div>
 </div>
 <p class="static-about">Real funds on Kadena mainnet. The contract is locked and not audited. Start small. <a href="/agenticwallets/">About</a> · <a href="/">Kadena Nexus</a></p>
-<script src="app.js?v=3d097ee31e5b"></script>
+<script src="app.js?v=f0ff8b598d18"></script>
 </body>
 </html>
