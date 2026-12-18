@@ -165,6 +165,15 @@ body.buying .avatar{animation:glow 1.2s ease-in-out infinite}
 .plan-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
 .plan-bar span{display:block;height:100%;border-radius:99px;background:var(--mint,#3EE0B5)}
 .ptitle{font:700 20px var(--display)}
+.unit-sub{font-size:12px;font-weight:500;opacity:.75;margin-left:4px}
+.sug{display:block;margin-top:8px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;flex-direction:column;gap:1px;padding-left:28px;position:relative;opacity:.55}
+.steps li::before{content:"";position:absolute;left:4px;top:3px;width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.steps li.now{opacity:1}
+.steps li.now::before{border-color:var(--amber,#F4B740)}
+.steps li.done{opacity:1}
+.steps li.done::before{background:var(--mint,#3EE0B5);border-color:var(--mint,#3EE0B5)}
 .agents li{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .agents a.chip{text-decoration:none;flex:0 0 auto}
 .agents li>span{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -291,7 +300,7 @@ body{display:flex;flex-direction:column}
 <div class="card hero">
 <span class="pill" id="agent-pill">Agent on</span>
 <div class="hero-row">
-<div class="hero-text"><span class="cap">To spend</span><span class="amount" id="bal-usdc">–</span><span class="unit">kb-USDC</span><span class="got"><span id="bal-kda">–</span> KDA bought · only you can withdraw</span></div>
+<div class="hero-text"><span class="cap">To spend</span><span class="amount" id="bal-usdc">–</span><span class="unit">USD <span class="unit-sub">held as kb-USDC</span></span><span class="got"><span id="bal-kda">–</span> KDA bought · only you can withdraw</span></div>
 <div class="ringbox"><svg class="ring" width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="Left today"><g id="ring-dots"></g><text class="ring-cap" x="52" y="42" text-anchor="middle">LEFT TODAY</text><text class="ring-num" id="ring-num" x="52" y="64" text-anchor="middle">–</text></svg><span><span id="used">–</span> used</span></div>
 </div>
 <div class="addr-row"><span class="mono" id="wid"></span><button class="copy" data-act="copy">Copy</button></div>
@@ -363,8 +372,8 @@ body{display:flex;flex-direction:column}
 <div class="qr" id="dep-qr"></div>
 <div class="addr-row"><span class="mono" id="dep-addr" style="white-space:normal;overflow-wrap:anywhere"></span><button class="copy" data-act="dep-copy">Copy</button></div>
 <dl class="facts"><div><dt>Accepts</dt><dd>USDT or USDC</dd></div><div><dt>Minimum</dt><dd id="dep-min">–</dd></div><div><dt>Fee</dt><dd id="dep-fee">–</dd></div><div><dt>Arrives</dt><dd>Usually within 10 minutes</dd></div><div><dt>Goes to</dt><dd>Your own Kadena account, as kb-USDC</dd></div></dl>
-<div class="card"><span class="kind">Status</span><span id="dep-status"></span><span class="small muted">In your Kadena account now: <b id="dep-own">–</b></span>
-<div class="row two"><button class="btn" data-act="deposit">Check again</button><button class="btn p" data-tab="funds">Add it to the wallet</button></div></div>
+<div class="card"><span class="kind">Status</span><ol class="steps" id="dep-steps" hidden></ol><span id="dep-status"></span><span class="small muted">In your Kadena account now: <b id="dep-own">–</b></span>
+<div class="row two"><button class="btn" data-act="deposit">Check again</button><button class="btn p" data-act="arrive">Add it to the wallet</button></div><span class="small muted">This screen checks again by itself every 20 seconds while it is open.</span></div>
 <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>This address is yours alone: it is worked out from your Kadena key and can only send to your Kadena account. It is one-way. A deposit cannot be sent back on Ethereum, and other tokens sent here are lost. Forwarding is done by a Kadena Nexus service; if it is down or Ethereum gas is very high, your deposit waits at the address and is not lost.</span></div>
 </div>
 </div>
@@ -389,7 +398,10 @@ body{display:flex;flex-direction:column}
 <div class="chips" id="old-row" hidden><span class="small muted" id="r-old"></span><button class="chip" data-act="gas-old">Return it</button></div>
 </div>
 <button class="btn wide" id="btn-pause" data-act="pause">Pause</button>
-<button class="btn wide" data-act="wusdc">Withdraw kb-USDC</button>
+<div class="card"><span class="kind">Withdraw to my Kadena account</span>
+<div class="form"><label>kb-USDC<input id="in-wusdc" inputmode="decimal" placeholder="amount"></label><button class="btn" data-act="wusdc-amt">Withdraw</button><button class="chip" data-act="wusdc">All</button></div>
+<div class="form"><label>KDA<input id="in-wkda" inputmode="decimal" placeholder="amount"></label><button class="btn" data-act="wkda-amt">Withdraw</button><button class="chip" data-act="wkda">All</button></div>
+<span class="small muted">Only you can withdraw. You approve it in your Kadena wallet.</span></div>
 <button class="btn wide" data-act="forget">Switch wallet</button>
 <button class="btn wide" id="theme">Dark mode</button>
 </div>
@@ -404,6 +416,6 @@ body{display:flex;flex-direction:column}
 </div>
 </div>
 <p class="static-about">Real funds on Kadena mainnet. The contract is locked and not audited. Start small. <a href="/agenticwallets/">About</a> · <a href="/">Kadena Nexus</a></p>
-<script src="app.js?v=f0ff8b598d18"></script>
+<script src="app.js?v=17bc682c7902"></script>
 </body>
 </html>
