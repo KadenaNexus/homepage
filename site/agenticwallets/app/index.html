@@ -87,8 +87,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .hello{display:flex;align-items:center;gap:10px;min-width:0}.hello .pill{flex:0 0 auto;align-self:center}
 .bot{flex:0 0 auto;width:38px;height:38px;animation:botbob 3.2s ease-in-out infinite}.bot svg{width:100%;height:100%;display:block;overflow:visible}
 .bot .eyes{transform-origin:22px 21px;animation:botblink 4.6s infinite}.bot .ant{animation:botpulse 1.8s ease-in-out infinite}
-.botsay{position:relative;min-width:0;background:#1B3157;border:1px solid #35508A;color:#E8EEF8;border-radius:12px;padding:6px 10px;font-size:12.5px;line-height:1.35;font-weight:500;transition:opacity .35s}
+.botsay{position:relative;min-width:0;flex:1 1 auto;display:flex;align-items:center;min-height:calc(2.7em + 14px);background:#1B3157;border:1px solid #35508A;color:#E8EEF8;border-radius:12px;padding:6px 10px;font-size:12.5px;line-height:1.35;font-weight:500;transition:opacity .35s}
 .botsay::before{content:"";position:absolute;left:-6px;top:50%;width:10px;height:10px;margin-top:-5px;background:#1B3157;border-left:1px solid #35508A;border-bottom:1px solid #35508A;transform:rotate(45deg)}.botsay.out{opacity:0}
+@media (max-width:385px){.botsay{min-height:calc(4.05em + 14px)}}
+@media (max-width:345px){.botsay{min-height:calc(6.75em + 14px)}}
 body.working .bot{animation-duration:.9s}
 @keyframes botbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-3deg)}}
 @keyframes botblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
@@ -224,6 +226,14 @@ body.working .live-state{color:var(--mint-ink,#0E8F6E)}
 .rep .item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.rep a{color:var(--acc)}
 .out{margin:0;max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);font-size:12.5px;line-height:1.5;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
 .start{display:flex;flex-direction:column;gap:10px;background:var(--notebg);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;line-height:1.45}
+.plans-col{display:flex;flex-direction:column;gap:10px;min-width:0;margin-bottom:14px}.plans-col #plans:empty{display:none}.plans-col .plan{margin-bottom:0}#plans,#plans-past{display:flex;flex-direction:column;gap:10px}
+.past-box{margin-top:8px}.past-box>summary,.plan.past>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}.past-box>summary::-webkit-details-marker,.plan.past>summary::-webkit-details-marker{display:none}
+.past-box>summary{padding:10px 2px;border-top:1px solid var(--line)}.past-box[open]>summary{margin-bottom:10px}
+.count{font-size:12px;font-weight:700;color:var(--muted);background:var(--notebg);border-radius:999px;padding:2px 9px}
+.chev{margin-left:auto;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;flex:0 0 auto}details[open]>summary>.chev{transform:rotate(225deg)}
+.plan.past{padding:0;gap:0}.plan.past>summary{padding:12px 14px;min-height:48px}.plan.past>summary .plan-name{font-size:14.5px}.plan.past>summary .sum{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.plan.past>.body{display:flex;flex-direction:column;gap:10px;padding:0 14px 14px}.plan.past>summary:focus-visible,.past-box>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:10px}
+@media (max-width:520px){.plan.past>summary .sum{display:none}}
 .plan .facts{margin:0}
 .plan .facts div{padding:6px 0;font-size:14px}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -276,8 +286,6 @@ body{display:flex;flex-direction:column}
 #p-agent>#chatbox{grid-column:2;grid-row:1/-1;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
 #chatbox .chat{flex:1 1 0;max-height:none;min-height:120px}
 #p-plans{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
-#p-plans>.card{grid-column:2;grid-row:1/span 4}
-#p-plans>:not(.card){grid-column:1}
 #p-pay{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:24px;row-gap:14px;align-items:start}
 #p-pay>*{margin:0}#p-pay .svc-top{grid-column:1/-1}#p-pay .svc-left{display:flex;flex-direction:column;gap:14px;grid-column:1}#p-pay .svc-work{grid-column:2}.svc-bal{align-items:flex-end}
 #p-settings{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:14px;align-items:start}
@@ -380,20 +388,25 @@ body{display:flex;flex-direction:column}
 <div style="grid-column:1/-1" id="pv-plan-row" hidden><span class="small muted">Plan</span><span id="pv-plan"></span></div>
 <div class="acts"><button class="btn p" data-act="confirm">Confirm</button><button class="btn" data-act="cancel">Cancel</button></div>
 </div>
-<div class="say"><input id="msg" aria-label="Message for the agent" placeholder="Tell your agent: buy 5" autocomplete="off"><button class="btn" data-act="send">Send</button></div>
-<div class="chips"><button class="chip" data-act="say" data-text="buy 1">🛒 Buy 1</button><button class="chip" data-act="say" data-text="quote 5">💱 Quote 5</button><button class="chip" data-act="say" data-text="what is left today">📊 Left today</button><button class="chip" data-act="say" data-text="run my plan">🔁 Run plan</button></div>
+<div class="say"><input id="msg" aria-label="Message for the agent" placeholder="Tell your agent: buy KDA for 5 USD" autocomplete="off"><button class="btn" data-act="send">Send</button></div>
+<div class="chips"><button class="chip" data-act="say" data-text="buy kda for 1 usd">🛒 Buy KDA for 1 USD</button><button class="chip" data-act="say" data-text="quote 5 usd">💱 Price for 5 USD</button><button class="chip" data-act="say" data-text="what is left today">📊 Left today</button><button class="chip" data-act="say" data-text="run my plan">🔁 Run plan</button></div>
 <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>The agent here follows typed commands; it is not an AI model. Its key in this browser signs buys by itself. Your own wallet is asked only when you add funds, change limits or withdraw.</span></div>
 </div>
 </div>
 
 <div class="pane" id="p-plans" hidden>
+<div class="plans-col"><span class="kind">Active plans</span>
 <div id="plans"></div>
-<p class="small muted" id="no-plans">No plan yet.</p>
+<p class="small muted" id="no-plans">No active plan. Create one with the form.</p>
+<details class="past-box" id="past-box" hidden><summary><span class="kind">Finished and closed</span><span class="count" id="past-count"></span><span class="chev" aria-hidden="true"></span></summary><div id="plans-past"></div></details>
+</div>
+<div class="plans-col">
 <div class="card"><span class="kind">New plan</span>
 <div class="form"><label>kb-USDC per buy<input id="pl-amount" inputmode="decimal" value="1"></label><label>Number of buys<input id="pl-count" inputmode="numeric" value="7"></label></div>
 <div class="form"><label>Every<input id="pl-every" inputmode="numeric" value="1"></label><label>Unit<select id="pl-unit"><option value="86400">days</option><option value="3600">hours</option><option value="60">minutes</option></select></label></div>
 <button class="btn wide" data-act="plan">Create plan</button></div>
 <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>A plan is a repeat buy inside your limits. Each due buy runs by itself while this page is open, starting with the first one right after you create the plan. Switch a plan to "Automatic: off" and its buys wait for "Run buy now" and your Confirm. Nothing can buy while the page is closed unless an always-on agent is connected.</span></div>
+</div>
 </div>
 
 <div class="pane" id="p-pay" hidden>
@@ -492,6 +505,6 @@ body{display:flex;flex-direction:column}
 </div>
 </div>
 <p class="static-about">Real funds on Kadena mainnet. The contract is locked and not audited. Start small. <a href="/agenticwallets/">About</a> · <a href="/">Kadena Nexus</a></p>
-<script src="app.js?v=561a724f9b82"></script>
+<script src="app.js?v=6a925aa4f82b"></script>
 </body>
 </html>
