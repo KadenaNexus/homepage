@@ -164,6 +164,20 @@ body.buying .avatar{animation:glow 1.2s ease-in-out infinite}
 .plan-name{font-weight:700}
 .plan-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
 .plan-bar span{display:block;height:100%;border-radius:99px;background:var(--mint,#3EE0B5)}
+.ptitle{font:700 20px var(--display)}
+.unit-sub{font-size:12px;font-weight:500;opacity:.75;margin-left:4px}
+.sug{display:block;margin-top:8px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;flex-direction:column;gap:1px;padding-left:28px;position:relative;opacity:.55}
+.steps li::before{content:"";position:absolute;left:4px;top:3px;width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.steps li.now{opacity:1}
+.steps li.now::before{border-color:var(--amber,#F4B740)}
+.steps li.done{opacity:1}
+.steps li.done::before{background:var(--mint,#3EE0B5);border-color:var(--mint,#3EE0B5)}
+.agents li{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.agents a.chip{text-decoration:none;flex:0 0 auto}
+.agents li>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.start{display:flex;flex-direction:column;gap:10px;background:var(--notebg);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;line-height:1.45}
 .plan .facts{margin:0}
 .plan .facts div{padding:6px 0;font-size:14px}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -286,11 +300,12 @@ body{display:flex;flex-direction:column}
 <div class="card hero">
 <span class="pill" id="agent-pill">Agent on</span>
 <div class="hero-row">
-<div class="hero-text"><span class="cap">To spend</span><span class="amount" id="bal-usdc">–</span><span class="unit">kb-USDC</span><span class="got"><span id="bal-kda">–</span> KDA bought · only you can withdraw</span></div>
+<div class="hero-text"><span class="cap">To spend</span><span class="amount" id="bal-usdc">–</span><span class="unit">USD <span class="unit-sub">held as kb-USDC</span></span><span class="got"><span id="bal-kda">–</span> KDA bought · only you can withdraw</span></div>
 <div class="ringbox"><svg class="ring" width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="Left today"><g id="ring-dots"></g><text class="ring-cap" x="52" y="42" text-anchor="middle">LEFT TODAY</text><text class="ring-num" id="ring-num" x="52" y="64" text-anchor="middle">–</text></svg><span><span id="used">–</span> used</span></div>
 </div>
 <div class="addr-row"><span class="mono" id="wid"></span><button class="copy" data-act="copy">Copy</button></div>
 </div>
+<div class="start" id="start" hidden><b class="ptitle">Start with USDT</b><span>Send USDT from an exchange or any wallet to your own deposit address. It arrives here as dollars your agent can spend, usually within 10 minutes.</span><button class="btn p" data-act="deposit">Show my USDT address</button></div>
 <div class="arrive" id="arrive" hidden><span><b id="arrive-amt"></b> kb-USDC is in your Kadena account, not in this wallet yet.</span><button class="btn p" data-act="arrive">Add it to the wallet</button></div>
 <div class="row two"><button class="btn p" data-tab="funds">Add funds</button><button class="btn" data-act="wkda">Withdraw KDA</button></div>
 <div class="small muted">Pool price <b id="n-price">–</b> · <span id="n-max"></span> · <span id="n-per"></span></div>
@@ -329,8 +344,8 @@ body{display:flex;flex-direction:column}
 </div>
 
 <div class="pane" id="p-pay" hidden>
-<div class="card hero"><span class="pill wait">Coming</span><span class="htitle">Pay for agent services</span><span class="about">Your agent will pay x402 sellers and other agents from this wallet, inside the same limits.</span></div>
-<div class="card"><span class="kind">Later</span><b style="font:700 20px var(--display)">Buy on Gate</b><span class="small muted">A second route for buying KDA on an exchange.</span></div>
+<div class="card hero"><span class="pill wait">Coming</span><span class="htitle">Pay for agent services</span><span class="about">Your agent will pay these tools from this wallet, inside the same limits. Until then each one can be opened and tried from its own page.</span></div>
+<div class="card"><span class="kind">Kadena Nexus agents · 8 tools</span><ul class="list agents"><li><span><b>Preflight</b><span class="small muted">One check before paying an address: stop, caution or nothing found.</span></span><a class="chip" href="https://kadena.ws/agents/#preflight" target="_blank" rel="noopener">Open</a></li><li><span><b>Wallet risk check</b><span class="small muted">Screens an address against reported thefts on ten networks.</span></span><a class="chip" href="https://kadena.ws/agents/#address-check" target="_blank" rel="noopener">Open</a></li><li><span><b>Freeze check</b><span class="small muted">Tells whether USDT or USDC is frozen at an address.</span></span><a class="chip" href="https://kadena.ws/agents/#freeze-check" target="_blank" rel="noopener">Open</a></li><li><span><b>Early warnings</b><span class="small muted">Flags funds starting to leave an exchange or bridge.</span></span><a class="chip" href="https://kadena.ws/agents/#early-warnings" target="_blank" rel="noopener">Open</a></li><li><span><b>Hack alerts</b><span class="small muted">A feed of reported thefts, with the case behind each.</span></span><a class="chip" href="https://kadena.ws/agents/#incidents" target="_blank" rel="noopener">Open</a></li><li><span><b>Receipt Proof</b><span class="small muted">Records the fingerprint of a delivered file on Kadena.</span></span><a class="chip" href="https://kadena.ws/agents/#receipt-proof" target="_blank" rel="noopener">Open</a></li><li><span><b>Gas fees, 13 chains</b><span class="small muted">Compares the cost of a transfer across 13 blockchains.</span></span><a class="chip" href="https://kadena.ws/agents/#fees" target="_blank" rel="noopener">Open</a></li><li><span><b>Gas fee, one chain</b><span class="small muted">The current transfer fee on one chain.</span></span><a class="chip" href="https://kadena.ws/agents/#fee" target="_blank" rel="noopener">Open</a></li></ul><span class="small muted">Each tool is paid per call over the open x402 standard, in KDA on Kadena or in USDC. Prices are shown live on <a href="https://kadena.ws/agents/" target="_blank" rel="noopener">kadena.ws/agents</a>.</span></div>
 </div>
 
 <div class="pane" id="p-activity" hidden>
@@ -340,13 +355,13 @@ body{display:flex;flex-direction:column}
 </div>
 
 <div class="pane" id="p-funds" hidden>
-<p class="small muted">Three ways to put dollars in the wallet. The agent spends kb-USDC, the Kinesis bridge's USDC on Kadena.</p>
-<div class="card pick"><span class="kind">1 · From my Kadena account (kb-USDC)</span>
+<p class="small muted">Three ways to add dollars. Whichever you use, they arrive as kb-USDC, the dollars your agent spends on Kadena.</p>
+<div class="card pick"><div class="row" style="align-items:center"><span class="kind">1 · USDT · recommended</span><span class="pill wait" id="dep-coming">Coming</span></div><b class="ptitle">Deposit USDT</b><span class="small muted">Send USDT from an exchange or any wallet to your own deposit address on Ethereum (ERC-20). No MetaMask and no ETH needed. It is forwarded for you.</span><button class="btn p wide" id="dep-open" disabled>Show my USDT address</button></div>
+<div class="card"><span class="kind">2 · USDC</span><b class="ptitle">Deposit USDC</b><span class="small muted">The same deposit address also takes USDC on Ethereum. If you hold USDC in MetaMask, Kadeway can send it over the bridge instead.</span><div class="row two"><button class="btn" id="dep-open2" disabled>Show address</button><a class="btn" href="https://buy.kadena.ws/?to=kb-usdc" target="_blank" rel="noopener">Use MetaMask</a></div></div>
+<div class="card"><span class="kind">3 · kb-USDC already on Kadena</span>
 <div class="row" style="align-items:center"><span class="small muted">In your account: <b id="own2">–</b></span><button class="chip" data-act="fund-max">Use all</button></div>
 <div class="form"><label>Add kb-USDC<input id="in-add" inputmode="decimal"></label><button class="btn p" data-act="fund">Add funds</button></div>
-<span class="small muted">kb-USDC comes from your connected wallet. You approve it there.</span></div>
-<div class="card"><span class="kind">2 · USDC from Ethereum, with MetaMask</span><span class="small muted">Kadeway sends your USDC over the Kinesis bridge. It arrives as kb-USDC in your own Kadena account, usually in 15 to 30 minutes. Then come back and add it above.</span><a class="btn wide" href="https://buy.kadena.ws/?to=kb-usdc" target="_blank" rel="noopener">Get kb-USDC on Kadeway</a></div>
-<div class="card"><div class="row" style="align-items:center"><span class="kind">3 · Deposit USDT or USDC to an address</span><span class="pill wait" id="dep-coming">Coming</span></div><span class="small muted">Send from an exchange or any wallet to your own deposit address on Ethereum. No MetaMask and no ETH needed. It is forwarded for you and arrives as kb-USDC in your Kadena account.</span><button class="btn wide" id="dep-open" disabled>Show my deposit address</button></div>
+<span class="small muted">kb-USDC comes from your connected Kadena wallet. You approve it there. Deposits from options 1 and 2 land here first.</span></div>
 </div>
 
 <div class="pane" id="p-deposit" hidden>
@@ -357,8 +372,8 @@ body{display:flex;flex-direction:column}
 <div class="qr" id="dep-qr"></div>
 <div class="addr-row"><span class="mono" id="dep-addr" style="white-space:normal;overflow-wrap:anywhere"></span><button class="copy" data-act="dep-copy">Copy</button></div>
 <dl class="facts"><div><dt>Accepts</dt><dd>USDT or USDC</dd></div><div><dt>Minimum</dt><dd id="dep-min">–</dd></div><div><dt>Fee</dt><dd id="dep-fee">–</dd></div><div><dt>Arrives</dt><dd>Usually within 10 minutes</dd></div><div><dt>Goes to</dt><dd>Your own Kadena account, as kb-USDC</dd></div></dl>
-<div class="card"><span class="kind">Status</span><span id="dep-status"></span><span class="small muted">In your Kadena account now: <b id="dep-own">–</b></span>
-<div class="row two"><button class="btn" data-act="deposit">Check again</button><button class="btn p" data-tab="funds">Add it to the wallet</button></div></div>
+<div class="card"><span class="kind">Status</span><ol class="steps" id="dep-steps" hidden></ol><span id="dep-status"></span><span class="small muted">In your Kadena account now: <b id="dep-own">–</b></span>
+<div class="row two"><button class="btn" data-act="deposit">Check again</button><button class="btn p" data-act="arrive">Add it to the wallet</button></div><span class="small muted">This screen checks again by itself every 20 seconds while it is open.</span></div>
 <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>This address is yours alone: it is worked out from your Kadena key and can only send to your Kadena account. It is one-way. A deposit cannot be sent back on Ethereum, and other tokens sent here are lost. Forwarding is done by a Kadena Nexus service; if it is down or Ethereum gas is very high, your deposit waits at the address and is not lost.</span></div>
 </div>
 </div>
@@ -383,7 +398,10 @@ body{display:flex;flex-direction:column}
 <div class="chips" id="old-row" hidden><span class="small muted" id="r-old"></span><button class="chip" data-act="gas-old">Return it</button></div>
 </div>
 <button class="btn wide" id="btn-pause" data-act="pause">Pause</button>
-<button class="btn wide" data-act="wusdc">Withdraw kb-USDC</button>
+<div class="card"><span class="kind">Withdraw to my Kadena account</span>
+<div class="form"><label>kb-USDC<input id="in-wusdc" inputmode="decimal" placeholder="amount"></label><button class="btn" data-act="wusdc-amt">Withdraw</button><button class="chip" data-act="wusdc">All</button></div>
+<div class="form"><label>KDA<input id="in-wkda" inputmode="decimal" placeholder="amount"></label><button class="btn" data-act="wkda-amt">Withdraw</button><button class="chip" data-act="wkda">All</button></div>
+<span class="small muted">Only you can withdraw. You approve it in your Kadena wallet.</span></div>
 <button class="btn wide" data-act="forget">Switch wallet</button>
 <button class="btn wide" id="theme">Dark mode</button>
 </div>
@@ -398,6 +416,6 @@ body{display:flex;flex-direction:column}
 </div>
 </div>
 <p class="static-about">Real funds on Kadena mainnet. The contract is locked and not audited. Start small. <a href="/agenticwallets/">About</a> · <a href="/">Kadena Nexus</a></p>
-<script src="app.js?v=3d097ee31e5b"></script>
+<script src="app.js?v=17bc682c7902"></script>
 </body>
 </html>
