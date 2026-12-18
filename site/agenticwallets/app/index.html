@@ -165,6 +165,28 @@ body.buying .avatar{animation:glow 1.2s ease-in-out infinite}
 .plan-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
 .plan-bar span{display:block;height:100%;border-radius:99px;background:var(--mint,#3EE0B5)}
 .ptitle{font:700 20px var(--display)}
+.live{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.live-head{display:flex;align-items:center;justify-content:space-between}
+.live-state{font-size:12px;font-weight:700;color:var(--muted,#6B7A99)}
+body.working .live-state{color:var(--mint-ink,#0E8F6E)}
+.live-now{display:flex;align-items:center;gap:8px;font-weight:600;line-height:1.35}
+.live-now #live-text{flex:1;min-width:0}
+.live-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--mint,#3EE0B5);animation:livepulse 1s ease-in-out infinite}
+@keyframes livepulse{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+.live-bar{height:4px;border-radius:99px;background:var(--line);overflow:hidden}
+.live-bar span{display:block;width:35%;height:100%;border-radius:99px;background:var(--mint,#3EE0B5);animation:liveslide 1.4s ease-in-out infinite}
+@keyframes liveslide{0%{margin-left:-35%}100%{margin-left:100%}}
+.live-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.live-list li{display:flex;gap:8px;align-items:baseline;line-height:1.35}
+.live-list li .t{flex:none;font-size:12px;color:var(--muted,#6B7A99);min-width:62px}
+.live-list li .m{flex:1;min-width:0;overflow-wrap:anywhere}
+.live-list li.good .m{color:var(--mint-ink,#0E8F6E)}
+.live-list li.bad .m{color:#C0392B}
+.live-list a{font-size:12px}
+.when{display:block;font-size:11px;opacity:.6;margin-top:3px}
+.me .when{text-align:right}
+.auto-on{background:var(--mint,#3EE0B5);border-color:var(--mint,#3EE0B5);color:#0A1322}
+@media (prefers-reduced-motion:reduce){.live-dot,.live-bar span{animation:none}}
 .unit-sub{font-size:12px;font-weight:500;opacity:.75;margin-left:4px}
 .sug{display:block;margin-top:8px}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -187,7 +209,7 @@ body.buying .avatar{animation:glow 1.2s ease-in-out infinite}
 #notes{list-style:none;margin:8px 0 0;padding:0;font-size:13px}#notes li{padding:5px 0;border-bottom:1px solid var(--line);word-break:break-word}
 /* status line and account strip at the bottom of the panel */
 .statusbar{flex:none;background:var(--navy);color:#C6D2E8;padding:8px 14px 10px;display:flex;flex-direction:column;gap:6px}
-#toast{min-height:18px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C6D2E8}
+#toast{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #toast.good{color:#6FE3C4}#toast.bad{color:#F0A098}
 .strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
 .strip .grow{flex:1;min-width:0;display:flex;gap:8px;flex-wrap:wrap}
@@ -225,7 +247,7 @@ body{display:flex;flex-direction:column}
 .head .icon{order:4}
 .abar{padding:8px 16px 0}
 .abody{padding:18px 28px 22px}
-#p-agent{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:28px;row-gap:14px;align-content:stretch}
+#p-agent{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);grid-template-rows:auto auto auto auto auto 1fr;column-gap:28px;row-gap:14px;align-content:stretch}
 #p-agent>*{grid-column:1}
 #p-agent>#chatbox{grid-column:2;grid-row:1/-1;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
 #chatbox .chat{flex:1 1 0;max-height:none;min-height:120px}
@@ -235,13 +257,17 @@ body{display:flex;flex-direction:column}
 #p-pay{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
 #p-settings{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:14px;align-items:start}
 #p-activity,#p-deposit{width:100%;max-width:640px;margin:0 auto}
-#p-funds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;align-items:start}
-#p-funds>p{grid-column:1/-1}
+#p-funds{flex:1 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px;row-gap:18px;align-items:stretch;align-content:center;max-width:1000px;width:100%;margin:0 auto}
+#p-funds>p{grid-column:1/-1;text-align:center;font-size:15px}
+#p-funds>.card{padding:24px;gap:14px;min-height:300px}
+#p-funds>.card>.btn,#p-funds>.card>.row.two,#p-funds>.card>.form{margin-top:auto}
+#p-funds .ptitle{font-size:24px}
+#p-funds>.card>.row.two{display:flex;flex-direction:column;gap:10px}
 #v-setup .abar,#v-setup .abody{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
 .welcome{align-items:center}
 .welcome .acts{width:100%;max-width:420px}
 .statusbar{flex-direction:row;align-items:center;gap:16px;padding:10px 20px}
-#toast{flex:1;min-width:0}
+.statusbar{justify-content:flex-end}
 .strip{flex:none}.strip .grow{flex:none}
 }
 </style>
@@ -290,7 +316,7 @@ body{display:flex;flex-direction:column}
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" data-tab="agent" aria-selected="true">Buy</button>
 <button class="tab" role="tab" data-tab="plans" aria-selected="false">Plans</button>
-<button class="tab" role="tab" data-tab="pay" aria-selected="false">Pay</button>
+<button class="tab" role="tab" data-tab="pay" aria-selected="false">Services</button>
 </div>
 </div>
 <div class="abar" id="sub-bar" hidden><button class="icon" data-tab="agent" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><h2 id="sub-title"></h2></div>
@@ -315,6 +341,7 @@ body{display:flex;flex-direction:column}
 <span class="warn" id="gas-warn" hidden>The agent key has no gas. Send it a little KDA in Settings.</span>
 <span class="warn" id="agent-away" hidden>The agent key is not in this browser. Create a new one in Settings.</span>
 </div>
+<div class="live" id="live"><div class="live-head"><span class="kind">Activity</span><span class="live-state" id="live-state">Idle</span></div><div class="live-now" id="live-now" hidden><span class="live-dot"></span><span id="live-text"></span><span class="small muted" id="live-secs"></span></div><div class="live-bar" id="live-bar" hidden><span></span></div><ul class="live-list" id="live-list"></ul><span class="small muted" id="live-none">Nothing yet. Each step of a buy, deposit or withdrawal shows here as it happens.</span></div>
 <div class="stack" id="chatbox">
 <div class="agent-head"><span class="avatar"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#122544"></rect><path d="M12.5 23.5 18 11l5.5 12.5" fill="none" stroke="#3EE0B5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="18" cy="20" r="1.9" fill="#F4B740"></circle></svg></span><span class="who"><b>Your agent</b><span class="small" id="agent-status"><i></i>ready</span></span></div>
 <div class="chat" id="chat" aria-live="polite"></div>
@@ -325,6 +352,7 @@ body{display:flex;flex-direction:column}
 <div><span class="small muted">At least</span><span id="pv-min"></span></div>
 <div><span class="small muted">Left today after</span><span id="pv-left"></span></div>
 <div style="grid-column:1/-1"><span class="small muted">Price</span><span id="pv-price"></span></div>
+<div style="grid-column:1/-1" id="pv-plan-row" hidden><span class="small muted">Plan</span><span id="pv-plan"></span></div>
 <div class="acts"><button class="btn p" data-act="confirm">Confirm</button><button class="btn" data-act="cancel">Cancel</button></div>
 </div>
 <div class="say"><input id="msg" aria-label="Message for the agent" placeholder="Tell your agent: buy 5" autocomplete="off"><button class="btn" data-act="send">Send</button></div>
@@ -340,12 +368,14 @@ body{display:flex;flex-direction:column}
 <div class="form"><label>kb-USDC per buy<input id="pl-amount" inputmode="decimal" value="1"></label><label>Number of buys<input id="pl-count" inputmode="numeric" value="7"></label></div>
 <div class="form"><label>Every<input id="pl-every" inputmode="numeric" value="1"></label><label>Unit<select id="pl-unit"><option value="86400">days</option><option value="3600">hours</option><option value="60">minutes</option></select></label></div>
 <button class="btn wide" data-act="plan">Create plan</button></div>
-<div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>A plan is a repeat buy inside your limits. Buys do not start by themselves in this browser: a due buy runs when you press "Run buy now", or on time when an always-on agent is connected.</span></div>
+<div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>A plan is a repeat buy inside your limits. Switch a plan to "Automatic: on" and each due buy runs by itself while this page is open. With it off, a due buy waits for "Run buy now". Nothing can buy while the page is closed unless an always-on agent is connected.</span></div>
 </div>
 
 <div class="pane" id="p-pay" hidden>
-<div class="card hero"><span class="pill wait">Coming</span><span class="htitle">Pay for agent services</span><span class="about">Your agent will pay these tools from this wallet, inside the same limits. Until then each one can be opened and tried from its own page.</span></div>
-<div class="card"><span class="kind">Kadena Nexus agents · 8 tools</span><ul class="list agents"><li><span><b>Preflight</b><span class="small muted">One check before paying an address: stop, caution or nothing found.</span></span><a class="chip" href="https://kadena.ws/agents/#preflight" target="_blank" rel="noopener">Open</a></li><li><span><b>Wallet risk check</b><span class="small muted">Screens an address against reported thefts on ten networks.</span></span><a class="chip" href="https://kadena.ws/agents/#address-check" target="_blank" rel="noopener">Open</a></li><li><span><b>Freeze check</b><span class="small muted">Tells whether USDT or USDC is frozen at an address.</span></span><a class="chip" href="https://kadena.ws/agents/#freeze-check" target="_blank" rel="noopener">Open</a></li><li><span><b>Early warnings</b><span class="small muted">Flags funds starting to leave an exchange or bridge.</span></span><a class="chip" href="https://kadena.ws/agents/#early-warnings" target="_blank" rel="noopener">Open</a></li><li><span><b>Hack alerts</b><span class="small muted">A feed of reported thefts, with the case behind each.</span></span><a class="chip" href="https://kadena.ws/agents/#incidents" target="_blank" rel="noopener">Open</a></li><li><span><b>Receipt Proof</b><span class="small muted">Records the fingerprint of a delivered file on Kadena.</span></span><a class="chip" href="https://kadena.ws/agents/#receipt-proof" target="_blank" rel="noopener">Open</a></li><li><span><b>Gas fees, 13 chains</b><span class="small muted">Compares the cost of a transfer across 13 blockchains.</span></span><a class="chip" href="https://kadena.ws/agents/#fees" target="_blank" rel="noopener">Open</a></li><li><span><b>Gas fee, one chain</b><span class="small muted">The current transfer fee on one chain.</span></span><a class="chip" href="https://kadena.ws/agents/#fee" target="_blank" rel="noopener">Open</a></li></ul><span class="small muted">Each tool is paid per call over the open x402 standard, in KDA on Kadena or in USDC. Prices are shown live on <a href="https://kadena.ws/agents/" target="_blank" rel="noopener">kadena.ws/agents</a>.</span></div>
+<div class="stack"><div class="card hero"><span class="pill wait">Paying from the wallet: coming</span><span class="htitle">Services for your agent</span><span class="about">Tools an agent can call and pay for by itself, a few cents per call, over the open x402 standard. Today you can open and try each one. Next, your agent will call them and pay from this wallet inside limits you set.</span></div>
+<div class="card"><span class="kind">More sellers</span><b class="ptitle">The x402 market</b><span class="small muted">Other sellers list their tools on agentic markets. This wallet will be able to pay the ones that accept payment on Kadena.</span><div class="row two"><a class="btn" href="https://agentic.market/" target="_blank" rel="noopener">Browse agentic.market</a><a class="btn" href="https://kadena.ws/agents/" target="_blank" rel="noopener">All Kadena Nexus tools</a></div></div>
+<div class="card"><span class="kind">How paying will work</span><dl class="facts"><div><dt>Kadena Nexus tools</dt><dd>Paid in KDA on Kadena</dd></div><div><dt>From this wallet</dt><dd>KDA the agent bought; kb-USDC later</dd></div><div><dt>Limits</dt><dd>Set by you, as for buys</dd></div></dl></div></div>
+<div class="card"><span class="kind">Kadena Nexus agents · 8 tools</span><ul class="list agents"><li><span><b>Preflight</b><span class="small muted">One check before paying an address: stop, caution or nothing found.</span></span><a class="chip" href="https://kadena.ws/agents/#preflight" target="_blank" rel="noopener">Open</a></li><li><span><b>Wallet risk check</b><span class="small muted">Screens an address against reported thefts on ten networks.</span></span><a class="chip" href="https://kadena.ws/agents/#address-check" target="_blank" rel="noopener">Open</a></li><li><span><b>Freeze check</b><span class="small muted">Tells whether USDT or USDC is frozen at an address.</span></span><a class="chip" href="https://kadena.ws/agents/#freeze-check" target="_blank" rel="noopener">Open</a></li><li><span><b>Early warnings</b><span class="small muted">Flags funds starting to leave an exchange or bridge.</span></span><a class="chip" href="https://kadena.ws/agents/#early-warnings" target="_blank" rel="noopener">Open</a></li><li><span><b>Hack alerts</b><span class="small muted">A feed of reported thefts, with the case behind each.</span></span><a class="chip" href="https://kadena.ws/agents/#incidents" target="_blank" rel="noopener">Open</a></li><li><span><b>Receipt Proof</b><span class="small muted">Records the fingerprint of a delivered file on Kadena.</span></span><a class="chip" href="https://kadena.ws/agents/#receipt-proof" target="_blank" rel="noopener">Open</a></li><li><span><b>Gas fees, 13 chains</b><span class="small muted">Compares the cost of a transfer across 13 blockchains.</span></span><a class="chip" href="https://kadena.ws/agents/#fees" target="_blank" rel="noopener">Open</a></li><li><span><b>Gas fee, one chain</b><span class="small muted">The current transfer fee on one chain.</span></span><a class="chip" href="https://kadena.ws/agents/#fee" target="_blank" rel="noopener">Open</a></li></ul><span class="small muted">Each tool is paid per call, in KDA on Kadena or in USDC on Base or Polygon. Prices are shown live on <a href="https://kadena.ws/agents/" target="_blank" rel="noopener">kadena.ws/agents</a>.</span></div>
 </div>
 
 <div class="pane" id="p-activity" hidden>
@@ -416,6 +446,6 @@ body{display:flex;flex-direction:column}
 </div>
 </div>
 <p class="static-about">Real funds on Kadena mainnet. The contract is locked and not audited. Start small. <a href="/agenticwallets/">About</a> · <a href="/">Kadena Nexus</a></p>
-<script src="app.js?v=17bc682c7902"></script>
+<script src="app.js?v=f84843054c7b"></script>
 </body>
 </html>
