@@ -52,14 +52,13 @@ li{margin:0 0 6px}
 <div id="list"></div>
 </div>
 <div class="card">
-<h2>Carry it over in three steps</h2>
+<h2>Carry it over in two steps</h2>
 <ol>
-<li><b>Return the agent's gas.</b> Open the <a href="old/">old page</a> one last time, open Settings (the gear, top right) and press "Return gas money".</li>
-<li><b>Open your wallet at the new address</b> with the button above. Your wallet id and plans are filled in. Create a new agent key there and send it a little gas. The agent key is not carried over on purpose.</li>
+<li><b>Open your wallet at the new address</b> with the button above. Your wallet id and plans are filled in. In Settings, press "Replace key" to create a new agent key there. The agent key is not carried over on purpose.</li>
 <li><b>Remove the old agent key</b> from this browser with the button below.</li>
 </ol>
 <div id="keys" hidden>
-<p class="small">This browser still holds <span id="nkeys"></span> for this address. Removing it cannot be undone. Any gas still in the old agent account stays there, so do step 1 first.</p>
+<p class="small">This browser still holds <span id="nkeys"></span> for this address. Removing it cannot be undone. Do step 1 first: replacing the key there also makes the old key powerless.</p>
 <div class="row"><button class="btn warn" id="rm" type="button">Remove the old agent key</button><button class="btn line" id="rm-no" type="button" hidden>Keep it for now</button></div>
 </div>
 <p class="small ok" id="gone" hidden>No agent key is stored for this address in this browser.</p>
