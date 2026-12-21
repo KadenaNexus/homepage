@@ -43,7 +43,7 @@ DEPLOYMENTS = [
     {"id": 1, "network": "mainnet01", "chain": "1",
      "module": "n_bae9408ba9655ac34901da87088e9b776941d0d3.receipt-proof-v1",
      "moduleHash": "Fjg0Bi6oq_I4fW6Rnv3ARYNyVHrDL34vq5MqC-u6nYk", "depth": 10,
-     "nodes": ["https://api.chainweb-community.org", "https://chainweb.chaddex.com"]},
+     "nodes": ["https://api.chainweb-community.org", "https://chainweb.eckowallet.com"]},
 ]
 
 MATCH, NO_MATCH, UNAPPROVED, UNAVAILABLE, NOT_RECORDED, NOT_CONFIRMED = (
