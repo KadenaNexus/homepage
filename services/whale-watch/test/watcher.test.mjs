@@ -344,7 +344,7 @@ test('CoinEx is named once confirmed, and its closing is reported', async () => 
 });
 
 test('a repeated transfer between the same wallets says so, not a duplicate', async () => {
-  const { w, posts } = tmpWatcher();
+  const { w, posts } = tmpWatcher({ postMin: 100000 });
   const A = 'k:7cfe3761add000c3e711fdd3316d625365ab7b9ed97a8a814acabff0359d8e10', B = 'k:175d5d7fa286' + '0'.repeat(48) + '00a3';
   const t0 = Date.parse('2026-10-26T17:36:00Z');
   w.now = () => t0 + 60e3;
@@ -424,4 +424,19 @@ test('without a deep-history indexer, a wallet KadenaScan has no record of is un
     assert.equal(await ix.lastActivityBefore('k:abc', Date.parse('2026-12-17T00:00:00Z'), 'rk'), undefined);
     assert.deepEqual(asked, ['https://kadenascan.example/api/public/graphql']);
   } finally { globalThis.fetch = realFetch; }
+});
+
+test('X alerts start at 250K KDA; smaller moves still reach the page feed', async () => {
+  const { w, posts } = tmpWatcher();
+  assert.equal(CONFIG.postMin, 250000);
+  assert.equal(CONFIG.moveMin, 100000);
+  const t0 = Date.parse('2026-12-21T17:00:00Z');
+  w.now = () => t0 + 60e3;
+  const A = 'k:' + '1'.repeat(64), B = 'k:' + '2'.repeat(64), C = 'k:' + '3'.repeat(64);
+  w.addItem({ type: 'move', id: 's1', time: t0, chain: 0, toChain: 0, requestKey: 'small', amount: 249999, from: A, to: B });
+  w.addItem({ type: 'move', id: 'b1', time: t0 + 1000, chain: 0, toChain: 0, requestKey: 'big', amount: 250000, from: A, to: C });
+  await w.postFresh();
+  assert.equal(posts.length, 1);
+  assert.match(posts[0].text, /250,000 \$KDA/);
+  assert.ok(w.feed.some((i) => i.id === 's1'), 'the smaller move is still listed on the page');
 });
