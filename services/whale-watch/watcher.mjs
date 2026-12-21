@@ -32,7 +32,7 @@ export const CONFIG = {
   publicDir: env.PUBLIC_DIR || path.join(HERE, 'public-data'),
   labelsFile: env.LABELS_FILE || path.join(HERE, 'labels.json'),
   moveMin: Number(env.MOVE_MIN || 100000),
-  postMin: Number(env.POST_MIN || 100000),
+  postMin: Number(env.POST_MIN || 250000), // X alerts (the site still lists every move of moveMin+)
   big: Number(env.BIG_MIN || 500000),
   huge: Number(env.HUGE_MIN || 1000000),
   whaleLine: Number(env.WHALE_LINE || 1000000),
