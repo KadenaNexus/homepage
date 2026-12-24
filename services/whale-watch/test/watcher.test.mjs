@@ -441,7 +441,7 @@ test('X alerts start at 250K KDA; smaller moves still reach the page feed', asyn
   assert.ok(w.feed.some((i) => i.id === 's1'), 'the smaller move is still listed on the page');
 });
 
-test('a Kuantum vault is named "Kuantum vault (quantum-safe)", its owner stays an unknown wallet', async () => {
+test('a Kuantum vault is named "Kuantum vault (quantum-resistant)", its owner stays an unknown wallet', async () => {
   const { w, posts } = tmpWatcher();
   const VAULT = 'c:' + 'v'.repeat(43), OTHER_C = 'c:' + 'o'.repeat(43), FAKE = 'c:' + 'f'.repeat(43), OWNER = 'k:' + '9'.repeat(64);
   const asked = [];
@@ -456,11 +456,11 @@ test('a Kuantum vault is named "Kuantum vault (quantum-safe)", its owner stays a
   w.addItem(out);
   assert.equal(out.fromLabel, null);
   await w.enrich(out);
-  assert.equal(out.fromLabel, 'Kuantum vault (quantum-safe)');
+  assert.equal(out.fromLabel, 'Kuantum vault (quantum-resistant)');
   assert.equal(out.toLabel, null);
   await w.postFresh();
   assert.equal(posts.length, 1);
-  assert.match(posts[0].text, /From: Kuantum vault \(quantum-safe\)/);
+  assert.match(posts[0].text, /From: Kuantum vault \(quantum-resistant\)/);
   assert.match(posts[0].text, /To: unknown wallet k:9999…9999/);
   // another contract's c: account is not a vault, and is looked up once only
   const other = { type: 'move', id: 'o1', time: t0, chain: 1, toChain: 1, requestKey: 'other', amount: 300000, from: OWNER, to: OTHER_C };
@@ -474,5 +474,5 @@ test('a Kuantum vault is named "Kuantum vault (quantum-safe)", its owner stays a
   assert.equal(w.labelOf(FAKE), null);
   // the existing vault is labeled in labels.json
   const real = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'labels.json'), 'utf8')).accounts;
-  assert.equal(F.displayName(real['c:-bH3t3VtuliFjFIxkp5Wzf09fTFcVsM9n-47ztjkKyE']), 'Kuantum vault (quantum-safe)');
+  assert.equal(F.displayName(real['c:-bH3t3VtuliFjFIxkp5Wzf09fTFcVsM9n-47ztjkKyE']), 'Kuantum vault (quantum-resistant)');
 });

@@ -28,7 +28,7 @@ const arg = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1
 // free namespace is open, so a look-alike such as free.quantum-vault-v3 could be published by anyone.
 // Add a later version here by hand once it is deployed and locked.
 const VAULT_GUARD = /^free\.quantum-vault-v2\.VAULT$/;
-export const KUANTUM_VAULT = { name: 'Kuantum vault (quantum-safe)', type: 'project', confidence: 'confirmed' };
+export const KUANTUM_VAULT = { name: 'Kuantum vault (quantum-resistant)', type: 'project', confidence: 'confirmed' };
 
 export const CONFIG = {
   nodes: (env.NODE_URLS || 'https://api.chainweb-community.org').split(',').map((s) => s.trim()).filter(Boolean),
