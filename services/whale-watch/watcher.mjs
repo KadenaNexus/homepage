@@ -23,6 +23,10 @@ const env = process.env;
 const argv = process.argv.slice(2);
 const arg = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
 
+// Kuantum vaults: accounts guarded by the vault capability of the Kuantum quantum-vault contract.
+const VAULT_GUARD = /^free\.quantum-vault(-v\d+)?\.VAULT$/;
+export const KUANTUM_VAULT = { name: 'Kuantum vault (quantum-safe)', type: 'project', confidence: 'confirmed' };
+
 export const CONFIG = {
   nodes: (env.NODE_URLS || 'https://api.chainweb-community.org').split(',').map((s) => s.trim()).filter(Boolean),
   // KadenaScan is asked first; INDEXER_URL is an optional deep-history indexer behind it (none by default).
@@ -114,6 +118,7 @@ export class Watcher {
     if (this.labels[a]) return this.labels[a];
     if (this.pools.has(a)) return { name: 'a DEX pool', type: 'dex' };
     if (isPlatformShare(a)) return { name: `platform share ${a}`, type: 'platform' };
+    if (this.state.vaults?.[a]?.vault) return KUANTUM_VAULT;
     return null;
   };
 
@@ -228,8 +233,28 @@ export class Watcher {
   // ---- enrichment of fresh items ----
   isFresh(item) { return item.time >= this.now() - this.cfg.freshMinutes * 60e3; }
 
+  // A c: account guarded by the Kuantum vault contract is a Kuantum vault. Its owner is not
+  // shown (Saudi.KDA, Dec 24, 2026). Checked once per account and kept in state.
+  async detectVaults(item) {
+    const known = (this.state.vaults ||= {});
+    let found = false;
+    for (const a of [item.from, item.to]) {
+      if (!a?.startsWith('c:') || this.labelOf(a) || a in known) continue;
+      try {
+        const cap = await this.ix.capabilityGuard(a);
+        known[a] = { vault: VAULT_GUARD.test(cap || ''), checkedAt: this.now() };
+        if (known[a].vault) { found = true; log(`Kuantum vault: ${a} (${cap})`); }
+      } catch (e) { log('vault check skipped:', e.message); }
+    }
+    if (found) {
+      item.fromLabel = F.displayName(this.labelOf(item.from));
+      item.toLabel = F.displayName(this.labelOf(item.to));
+    }
+  }
+
   async enrich(item) {
     if (item.type !== 'move' || !this.isFresh(item)) return;
+    await this.detectVaults(item);
     const fromL = this.labelOf(item.from);
     if (!fromL) {
       try {

@@ -82,6 +82,19 @@ export class Indexer {
     return all.filter((h) => h.balance >= minBalance);
   }
 
+  // The capability name guarding an account (e.g. "free.quantum-vault-v2.VAULT"), or null when
+  // the account is not guarded by a capability on any chain.
+  async capabilityGuard(account) {
+    const d = await this.q(
+      `query($a:String!){fungibleAccount(accountName:$a,fungibleName:"coin"){chainAccounts{guard{raw}}}}`,
+      { a: account },
+    );
+    for (const c of d.fungibleAccount?.chainAccounts || []) {
+      try { const g = JSON.parse(c.guard?.raw || 'null'); if (g?.cgName) return g.cgName; } catch {}
+    }
+    return null;
+  }
+
   // Holders with at least `minBalance` KDA, largest first (balances summed across chains).
   async holdersAbove(minBalance, maxPages = 30) {
     if (this.kadenascan) {
