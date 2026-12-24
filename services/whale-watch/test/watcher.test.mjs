@@ -440,3 +440,39 @@ test('X alerts start at 250K KDA; smaller moves still reach the page feed', asyn
   assert.match(posts[0].text, /250,000 \$KDA/);
   assert.ok(w.feed.some((i) => i.id === 's1'), 'the smaller move is still listed on the page');
 });
+
+test('a Kuantum vault is named "Kuantum vault (quantum-safe)", its owner stays an unknown wallet', async () => {
+  const { w, posts } = tmpWatcher();
+  const VAULT = 'c:' + 'v'.repeat(43), OTHER_C = 'c:' + 'o'.repeat(43), FAKE = 'c:' + 'f'.repeat(43), OWNER = 'k:' + '9'.repeat(64);
+  const asked = [];
+  w.ix = {
+    capabilityGuard: async (a) => { asked.push(a); return a === VAULT ? 'free.quantum-vault-v2.VAULT' : a === FAKE ? 'free.quantum-vault-v3.VAULT' : 'n_abc.some-contract.TREASURY'; },
+    lastActivityBefore: async () => { throw new Error('a labeled vault needs no dormant check'); },
+  };
+  w.cw = { local: async () => 0 };
+  const t0 = Date.parse('2026-12-24T11:00:00Z');
+  w.now = () => t0 + 60e3;
+  const out = { type: 'move', id: 'v1', time: t0, chain: 1, toChain: 1, requestKey: 'vaultout', amount: 300000, from: VAULT, to: OWNER };
+  w.addItem(out);
+  assert.equal(out.fromLabel, null);
+  await w.enrich(out);
+  assert.equal(out.fromLabel, 'Kuantum vault (quantum-safe)');
+  assert.equal(out.toLabel, null);
+  await w.postFresh();
+  assert.equal(posts.length, 1);
+  assert.match(posts[0].text, /From: Kuantum vault \(quantum-safe\)/);
+  assert.match(posts[0].text, /To: unknown wallet k:9999…9999/);
+  // another contract's c: account is not a vault, and is looked up once only
+  const other = { type: 'move', id: 'o1', time: t0, chain: 1, toChain: 1, requestKey: 'other', amount: 300000, from: OWNER, to: OTHER_C };
+  w.cw = { local: async () => 0 };
+  w.ix.lastActivityBefore = async () => null;
+  await w.enrich(other); await w.enrich(other);
+  assert.equal(asked.filter((a) => a === OTHER_C).length, 1);
+  assert.equal(w.labelOf(OTHER_C), null);
+  // a look-alike contract in the open free namespace is not trusted
+  await w.enrich({ ...other, id: 'f1', to: FAKE });
+  assert.equal(w.labelOf(FAKE), null);
+  // the existing vault is labeled in labels.json
+  const real = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'labels.json'), 'utf8')).accounts;
+  assert.equal(F.displayName(real['c:-bH3t3VtuliFjFIxkp5Wzf09fTFcVsM9n-47ztjkKyE']), 'Kuantum vault (quantum-safe)');
+});
