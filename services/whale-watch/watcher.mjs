@@ -24,7 +24,10 @@ const argv = process.argv.slice(2);
 const arg = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
 
 // Kuantum vaults: accounts guarded by the vault capability of the Kuantum quantum-vault contract.
-const VAULT_GUARD = /^free\.quantum-vault(-v\d+)?\.VAULT$/;
+// Only the exact module name: free.quantum-vault-v2 is locked and claimed on all 20 chains, but the
+// free namespace is open, so a look-alike such as free.quantum-vault-v3 could be published by anyone.
+// Add a later version here by hand once it is deployed and locked.
+const VAULT_GUARD = /^free\.quantum-vault-v2\.VAULT$/;
 export const KUANTUM_VAULT = { name: 'Kuantum vault (quantum-safe)', type: 'project', confidence: 'confirmed' };
 
 export const CONFIG = {

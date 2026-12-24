@@ -443,10 +443,10 @@ test('X alerts start at 250K KDA; smaller moves still reach the page feed', asyn
 
 test('a Kuantum vault is named "Kuantum vault (quantum-safe)", its owner stays an unknown wallet', async () => {
   const { w, posts } = tmpWatcher();
-  const VAULT = 'c:' + 'v'.repeat(43), OTHER_C = 'c:' + 'o'.repeat(43), OWNER = 'k:' + '9'.repeat(64);
+  const VAULT = 'c:' + 'v'.repeat(43), OTHER_C = 'c:' + 'o'.repeat(43), FAKE = 'c:' + 'f'.repeat(43), OWNER = 'k:' + '9'.repeat(64);
   const asked = [];
   w.ix = {
-    capabilityGuard: async (a) => { asked.push(a); return a === VAULT ? 'free.quantum-vault-v2.VAULT' : 'n_abc.some-contract.TREASURY'; },
+    capabilityGuard: async (a) => { asked.push(a); return a === VAULT ? 'free.quantum-vault-v2.VAULT' : a === FAKE ? 'free.quantum-vault-v3.VAULT' : 'n_abc.some-contract.TREASURY'; },
     lastActivityBefore: async () => { throw new Error('a labeled vault needs no dormant check'); },
   };
   w.cw = { local: async () => 0 };
@@ -469,6 +469,9 @@ test('a Kuantum vault is named "Kuantum vault (quantum-safe)", its owner stays a
   await w.enrich(other); await w.enrich(other);
   assert.equal(asked.filter((a) => a === OTHER_C).length, 1);
   assert.equal(w.labelOf(OTHER_C), null);
+  // a look-alike contract in the open free namespace is not trusted
+  await w.enrich({ ...other, id: 'f1', to: FAKE });
+  assert.equal(w.labelOf(FAKE), null);
   // the existing vault is labeled in labels.json
   const real = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'labels.json'), 'utf8')).accounts;
   assert.equal(F.displayName(real['c:-bH3t3VtuliFjFIxkp5Wzf09fTFcVsM9n-47ztjkKyE']), 'Kuantum vault (quantum-safe)');
