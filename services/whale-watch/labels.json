@@ -434,7 +434,7 @@
    "source": "Took over from the confirmed Gate hot wallet k:0d584a…2fb0 on Nov 26, 2026. That day the old wallet sent two small tests and then 13.67M KDA here, and 9.11M KDA went back. From Nov 27, 2026 the daily sweeps of Gate deposit addresses arrive here instead of at the old wallet, and withdrawals are paid from here. Gate has not confirmed this wallet itself."
   },
   "c:-bH3t3VtuliFjFIxkp5Wzf09fTFcVsM9n-47ztjkKyE": {
-   "name": "Kuantum vault (quantum-safe)",
+   "name": "Kuantum vault (quantum-resistant)",
    "type": "project",
    "confidence": "confirmed",
    "role": "vault (chain 1)",
