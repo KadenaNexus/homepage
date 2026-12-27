@@ -8,20 +8,20 @@
 <link rel="canonical" href="https://kadena.ws/minting-incident/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kadena.ws/minting-incident/">
-<meta property="og:title" content="Kadena cross-chain mint incident – live tracker">
-<meta property="og:description" content="Live tracker of the December 27, 2026 Kadena cross-chain mint incident: the accounts holding the forged KDA, the transactions, and what the core developers can do.">
+<meta property="og:title" content="Kadena mint incident – live tracker">
+<meta property="og:description" content="Live tracker of the December 27, 2026 Kadena mint incident: the accounts holding the forged KDA, the transactions, and what the core developers can do.">
 <meta property="og:image" content="https://kadena.ws/og/og-nodes.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kadena cross-chain mint incident – live tracker">
+<meta name="twitter:title" content="Kadena mint incident – live tracker">
 <meta name="twitter:description" content="Live tracker of the Dec 27, 2026 Kadena mint incident: flagged accounts, transactions, and developer actions.">
 <meta name="twitter:image" content="https://kadena.ws/og/og-nodes.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Kadena cross-chain mint incident – live tracker","url":"https://kadena.ws/minting-incident/","description":"Live tracker of the December 27, 2026 Kadena cross-chain mint incident: the accounts holding the forged KDA, the transactions, and what the core developers can do.","publisher":{"@type":"Organization","name":"Kadena Nexus","url":"https://kadena.ws/"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"Kadena mint incident – live tracker","url":"https://kadena.ws/minting-incident/","description":"Live tracker of the December 27, 2026 Kadena mint incident: the accounts holding the forged KDA, the transactions, and what the core developers can do.","publisher":{"@type":"Organization","name":"Kadena Nexus","url":"https://kadena.ws/"}}
 </script>
 <title>Kadena mint incident – live tracker</title>
-<meta name="description" content="Live tracker of the December 27, 2026 Kadena cross-chain mint incident: the accounts holding the forged KDA, the transactions, and what the core developers can do.">
+<meta name="description" content="Live tracker of the December 27, 2026 Kadena mint incident: the accounts holding the forged KDA, the transactions, and what the core developers can do.">
 <style>
 :root{--bg:#0c1713;--panel:#122821;--line:#23463a;--ink:#e8f3ec;--dim:#9bb6a9;--red:#ff6b6b;--redbg:#3a1414;--amber:#f0b429;--green:#49c17a;--link:#7fe3a8;--codebg:#0a120e}
 html[data-theme="light"]{--bg:#f4f8f5;--panel:#ffffff;--line:#d3e1d8;--ink:#13241c;--dim:#5a7266;--red:#c0392b;--redbg:#fdecea;--amber:#9a6a00;--green:#1f9d57;--link:#0a7d44;--codebg:#eef3ef}
@@ -62,7 +62,7 @@ ul{margin:8px 0 8px 0;padding-left:20px}li{margin:6px 0}
 <body>
 <main>
   <div class="bar"><span class="dot"></span><span class="status" id="status">Live · checking…</span><span class="pill" id="updated">·</span><button class="themebtn" id="themebtn" onclick="toggleTheme()">Light mode</button></div>
-  <h1>Kadena cross-chain mint incident</h1>
+  <h1>Kadena mint incident</h1>
   <p class="sub">December 27, 2026. This page reads Kadena mainnet directly and updates in real time, every second. It is for the Kadena community and its developers.</p>
 
   <div class="alert" id="alert"></div>
@@ -77,11 +77,8 @@ ul{margin:8px 0 8px 0;padding-left:20px}li{margin:6px 0}
     <div class="stat"><div class="n" id="moved">…</div><div class="l">Moved out of them</div></div>
   </div>
 
-  <h2>What happened</h2>
   <div class="card">
-  <p>Between 13:09 and 14:02 UTC a flaw in Kadena's cross-chain transfer handling was used to credit KDA that was never burned on any source chain. A receive step was accepted on chain 1 while naming chain 1 as its own source, so coins were created without any matching transfer. About <strong>268.5 million KDA</strong> was produced across the accounts below.</p>
-  <p>This is a flaw in the node software, not in any application contract. Every forged credit carries the same on-chain signature, which lets node operators detect and reject them: a cross-chain <em>receive</em> recorded on chain 1 whose stated source chain is also 1, with no provenance on the continuation. The earliest one is in block <strong>7,527,708</strong>; everything before that block is unaffected.</p>
-  <p class="sub">The specific sequence that triggers the flaw is deliberately not published here, to avoid handing it to others while the fix is pending.</p>
+  <p>On December 27, 2026, about <strong>268.5 million KDA</strong> was created on Kadena chain 1 through a flaw in the network. The technical details are being withheld until the Kadena developers have deployed a fix. This page tracks the funds and the response in the meantime.</p>
   </div>
 
   <h2>Accounts holding the forged KDA</h2>
@@ -90,14 +87,14 @@ ul{margin:8px 0 8px 0;padding-left:20px}li{margin:6px 0}
 
   <h2>The transactions</h2>
   <div class="card">
-  <p class="sub">Two example forged mints, each with its setup step and its mint step. The full set of 27 is held by the Kadena Nexus team.</p>
-  <table><thead><tr><th>Amount</th><th>Step</th><th>Request key</th></tr></thead><tbody id="txBody"></tbody></table>
+  <p class="sub">Transactions flagged for the developers. The full set is held by the Kadena Nexus team.</p>
+  <table><thead><tr><th>Amount</th><th></th><th>Request key</th></tr></thead><tbody id="txBody"></tbody></table>
   </div>
 
   <h2>What the developers can do</h2>
   <div class="card">
   <ul>
-    <li><strong>Emergency node patch (highest priority).</strong> Reject the forged cross-chain receive pattern, and in the same release invalidate the balances in the accounts above. While nothing has moved, this harms no real holder. Needs the majority of mining hashpower, plus Gate and the Kinesis bridge, to run it.</li>
+    <li><strong>Emergency node patch (highest priority).</strong> Reject the forged credits, and in the same release invalidate the balances in the accounts above. While nothing has moved, this harms no real holder. Needs the majority of mining hashpower, plus Gate and the Kinesis bridge, to run it.</li>
     <li><strong>Slow the chain down.</strong> Pools pausing mining gives the fix time to spread before the coins can be cashed out.</li>
     <li><strong>Gate.io.</strong> Suspend KDA deposits and trading, and watch for deposits traced to these accounts.</li>
     <li><strong>Kinesis bridge &amp; Mercatus / Sushi pools.</strong> Pause, so forged KDA cannot be swapped to kb-USDC / kb-ETH or bridged to Ethereum.</li>
@@ -124,10 +121,10 @@ const ACC=[
  {k:"k:dd6753b812bf33d4dce10ebefb0f803d4974430d35def7af00f69aaa0325caf1",r:"Attacker wallet 2"}
 ];
 const TX=[
- ["1,000,000 KDA","Setup","xgGa-tqt5VLcT9kWAjmvmYNU7fCmYxSfCnrUHWs3204"],
- ["1,000,000 KDA","Mint","aJpEyxIiDylvuLrkGJQZWDozmvnS7sgbEswPX0a8VbY"],
- ["200,000,000 KDA","Setup","bOYT278r5koAYtKNsQY1IZewXvLUnIiCaN3iilJXigU"],
- ["200,000,000 KDA","Mint","Tsjykl1-RGAgys_Rwdq8D_9o8bxnrcl2LVd4zk563r4"]
+ ["1,000,000 KDA","Part 1","xgGa-tqt5VLcT9kWAjmvmYNU7fCmYxSfCnrUHWs3204"],
+ ["1,000,000 KDA","Part 2","aJpEyxIiDylvuLrkGJQZWDozmvnS7sgbEswPX0a8VbY"],
+ ["200,000,000 KDA","Part 1","bOYT278r5koAYtKNsQY1IZewXvLUnIiCaN3iilJXigU"],
+ ["200,000,000 KDA","Part 2","Tsjykl1-RGAgys_Rwdq8D_9o8bxnrcl2LVd4zk563r4"]
 ];
 // known destinations worth flagging
 const LABELS=[
