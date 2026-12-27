@@ -120,7 +120,8 @@ const ACC=[
  {k:"k:c89f269a3b8123178f951ddbd5084c4fe7e39eabb222a9d3cf22b88f42d2d4fb",r:"Minter"},
  {k:"k:df01977fb24081b8d67481ab94f6938a43cc63cb9d55ffa2804787ca3f53e66b",r:"Minter"},
  {k:"k:f5d340f2e6f6881b6a6d9b94e15ff6bef8cc78c301b83e5beb0d4ee677f7f51f",r:"Minter"},
- {k:"k:2ee0da4d36d1da4535997e4681087653b57f870231d80248cf93b92aecea4d7c",r:"Minter"}
+ {k:"k:2ee0da4d36d1da4535997e4681087653b57f870231d80248cf93b92aecea4d7c",r:"Minter"},
+ {k:"k:dd6753b812bf33d4dce10ebefb0f803d4974430d35def7af00f69aaa0325caf1",r:"Attacker wallet 2"}
 ];
 const TX=[
  ["1,000,000 KDA","Setup","xgGa-tqt5VLcT9kWAjmvmYNU7fCmYxSfCnrUHWs3204"],
@@ -151,47 +152,57 @@ async function tick(){
   if(busy) return;            // never overlap requests
   busy=true;
   try{
-    // one batched request per tick: all 8 balances + the two largest accounts' recent transfers
+    // one batched request per tick: every flagged account's balance AND its recent transfers
     const q="{"
-      +ACC.map((a,i)=>`a${i}:fungibleAccount(accountName:${JSON.stringify(a.k)},fungibleName:"coin"){totalBalance}`).join(" ")
-      +` t0:transfers(accountName:${JSON.stringify(ACC[0].k)},first:15){edges{node{creationTime amount senderAccount receiverAccount requestKey}}}`
-      +` t1:transfers(accountName:${JSON.stringify(ACC[1].k)},first:15){edges{node{creationTime amount senderAccount receiverAccount requestKey}}}`
+      +ACC.map((a,i)=>`a${i}:fungibleAccount(accountName:${JSON.stringify(a.k)},fungibleName:"coin"){totalBalance}`
+        +` t${i}:transfers(accountName:${JSON.stringify(a.k)},first:8){edges{node{creationTime amount senderAccount receiverAccount requestKey}}}`).join(" ")
       +"}";
     const d=await gql(q);
     let held=0, rows="";
     ACC.forEach((a,i)=>{
       const b=Number(d["a"+i]?.totalBalance||0); held+=b;
-      rows+=`<tr><td>${i+1}</td><td><span class="pill">${a.r}</span><br><span class="mono"><a href="https://kadenascan.com/account/${a.k}" target="_blank" rel="noopener">${short(a.k)}</a></span></td><td>${fmt(b)}</td><td class="${b<1?'moved':'ok'}">${b<1?'EMPTIED':'held'}</td></tr>`;
+      const emptied=b<1;
+      rows+=`<tr><td>${i+1}</td><td><span class="pill">${a.r}</span><br><span class="mono"><a href="https://kadenascan.com/account/${a.k}" target="_blank" rel="noopener">${short(a.k)}</a></span></td><td>${fmt(b)}</td><td class="${emptied?'moved':'ok'}">${emptied?'emptied':'held'}</td></tr>`;
     });
     document.getElementById("acctBody").innerHTML=rows;
     document.getElementById("forged").textContent=fmt(BASELINE);
     document.getElementById("held").textContent=fmt(held);
-    const movedAmt=Math.max(0,BASELINE-held);
-    document.getElementById("moved").textContent=fmt(movedAmt);
+    document.getElementById("moved").textContent=fmt(Math.max(0,BASELINE-held));
 
-    // movement feed from the two biggest, outgoing only
-    let feed=[];
-    ["t0","t1"].forEach((t,i)=>{
-      (d[t]?.edges||[]).forEach(e=>{
+    // every outgoing transfer from any flagged account
+    let feed=[], gone=false, exfil=null;
+    ACC.forEach((a,i)=>{
+      (d["t"+i]?.edges||[]).forEach(e=>{
         const n=e.node;
-        if(n.senderAccount===ACC[i].k && Number(n.amount)>=1 && !SET.has(n.receiverAccount)) feed.push(n);
+        if(n.senderAccount===a.k && Number(n.amount)>=1){
+          const internal=SET.has(n.receiverAccount);
+          const lab=labelFor(n.receiverAccount);
+          if(!internal) gone=true;
+          if(lab) exfil=lab;
+          feed.push({...n,internal,lab});
+        }
       });
     });
     feed.sort((x,y)=>y.creationTime.localeCompare(x.creationTime));
     if(feed.length){
-      document.getElementById("feed").innerHTML=feed.slice(0,25).map(n=>{
-        const lab=labelFor(n.receiverAccount);
-        return `<div class="row">${n.creationTime.slice(11,19)} UTC · <strong>${fmt(Number(n.amount))} KDA</strong> → <span class="${lab?'exg':''} mono">${lab?lab+' ':''}${short(n.receiverAccount||'')}</span> · <a href="https://kadenascan.com/transactions/${n.requestKey}" target="_blank" rel="noopener">tx</a></div>`;
+      document.getElementById("feed").innerHTML=feed.slice(0,30).map(n=>{
+        const cls=n.lab?'exg':(n.internal?'ok':'');
+        const dest=n.lab?n.lab:(n.internal?'another attacker wallet':short(n.receiverAccount||''));
+        return `<div class="row">${n.creationTime.slice(11,19)} UTC · <strong>${fmt(Number(n.amount))} KDA</strong> → <span class="${cls} mono">${dest}</span> · <a href="https://kadenascan.com/transactions/${n.requestKey}" target="_blank" rel="noopener">tx</a></div>`;
       }).join("");
     } else {
       document.getElementById("feed").innerHTML='<span class="ok">No outgoing movement. All forged KDA is sitting still in the flagged accounts.</span>';
     }
 
     const alert=document.getElementById("alert");
-    if(movedAmt>1){
+    if(exfil){
       alert.classList.add("on");
-      alert.innerHTML=`<strong>⚠ Movement detected.</strong> About ${fmt(movedAmt)} KDA has left the flagged accounts. See the feed above and check the exchanges.`;
-      document.getElementById("status").textContent="Live · MOVEMENT DETECTED";
+      alert.innerHTML=`<strong>⚠ Funds reached ${exfil}.</strong> Forged KDA has moved to an exchange, bridge or pool. See the feed above.`;
+      document.getElementById("status").textContent="Live · REACHED AN EXCHANGE/BRIDGE";
+    } else if(gone){
+      alert.classList.add("on");
+      alert.innerHTML=`<strong>Movement between wallets.</strong> The attacker is shuffling forged KDA between his own accounts. None has reached an exchange, bridge or pool yet.`;
+      document.getElementById("status").textContent="Live · wallet-to-wallet movement";
     } else {
       alert.classList.remove("on");
       document.getElementById("status").textContent="Live · no movement";
