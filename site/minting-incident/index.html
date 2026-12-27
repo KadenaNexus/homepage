@@ -60,9 +60,13 @@ ul{margin:8px 0 8px 0;padding-left:20px}li{margin:6px 0}
 <main>
   <div class="bar"><span class="dot"></span><span class="status" id="status">Live · checking…</span><span class="pill" id="updated">·</span></div>
   <h1>Kadena cross-chain mint incident</h1>
-  <p class="sub">December 27, 2026. This page reads Kadena mainnet directly and refreshes every 30 seconds. It is for the Kadena community and its developers.</p>
+  <p class="sub">December 27, 2026. This page reads Kadena mainnet directly and updates in real time, every second. It is for the Kadena community and its developers.</p>
 
   <div class="alert" id="alert"></div>
+
+  <h2 style="margin-top:14px">Live movement feed</h2>
+  <p class="sub">Every outgoing transfer from the two largest accounts, updating each second. A destination that looks like an exchange, bridge or DEX pool is flagged in red.</p>
+  <div class="feed card" id="feed">Connecting…</div>
 
   <div class="grid">
     <div class="stat"><div class="n" id="forged">…</div><div class="l">KDA created out of nothing</div></div>
@@ -80,10 +84,6 @@ ul{margin:8px 0 8px 0;padding-left:20px}li{margin:6px 0}
   <h2>Accounts holding the forged KDA</h2>
   <p class="sub">Live balance on Kadena chain 1. A row turns red the moment any of it leaves.</p>
   <table id="acctTable"><thead><tr><th>#</th><th>Account</th><th>Balance now</th><th>Status</th></tr></thead><tbody id="acctBody"></tbody></table>
-
-  <h2>Live movement feed</h2>
-  <p class="sub">Outgoing transfers from the two largest accounts. A destination that looks like an exchange, bridge or DEX pool is flagged in red.</p>
-  <div class="feed card" id="feed">Waiting for the first check…</div>
 
   <h2>The transactions</h2>
   <div class="card">
@@ -143,14 +143,21 @@ async function gql(q){ const r=await fetch(API,{method:"POST",headers:{"content-
 
 function txRows(){ document.getElementById("txBody").innerHTML=TX.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td><td class="mono"><a href="https://kadenascan.com/transactions/${t[2]}" target="_blank" rel="noopener">${t[2]}</a></td></tr>`).join(""); }
 
+let busy=false;
 async function tick(){
+  if(busy) return;            // never overlap requests
+  busy=true;
   try{
-    const q="{"+ACC.map((a,i)=>`a${i}:fungibleAccount(accountName:${JSON.stringify(a.k)},fungibleName:"coin"){totalBalance}`).join(" ")+"}";
+    // one batched request per tick: all 8 balances + the two largest accounts' recent transfers
+    const q="{"
+      +ACC.map((a,i)=>`a${i}:fungibleAccount(accountName:${JSON.stringify(a.k)},fungibleName:"coin"){totalBalance}`).join(" ")
+      +` t0:transfers(accountName:${JSON.stringify(ACC[0].k)},first:15){edges{node{creationTime amount senderAccount receiverAccount requestKey}}}`
+      +` t1:transfers(accountName:${JSON.stringify(ACC[1].k)},first:15){edges{node{creationTime amount senderAccount receiverAccount requestKey}}}`
+      +"}";
     const d=await gql(q);
     let held=0, rows="";
     ACC.forEach((a,i)=>{
       const b=Number(d["a"+i]?.totalBalance||0); held+=b;
-      const movedRow=b<1; // emptied
       rows+=`<tr><td>${i+1}</td><td><span class="pill">${a.r}</span><br><span class="mono"><a href="https://kadenascan.com/account/${a.k}" target="_blank" rel="noopener">${short(a.k)}</a></span></td><td>${fmt(b)}</td><td class="${b<1?'moved':'ok'}">${b<1?'EMPTIED':'held'}</td></tr>`;
     });
     document.getElementById("acctBody").innerHTML=rows;
@@ -159,31 +166,28 @@ async function tick(){
     const movedAmt=Math.max(0,BASELINE-held);
     document.getElementById("moved").textContent=fmt(movedAmt);
 
-    // movement feed from the two biggest
+    // movement feed from the two biggest, outgoing only
     let feed=[];
-    for(const a of ACC.slice(0,2)){
-      const t=await gql(`{transfers(accountName:${JSON.stringify(a.k)},first:12){edges{node{creationTime amount senderAccount receiverAccount requestKey}}}}`);
-      (t?.transfers?.edges||[]).forEach(e=>{
+    ["t0","t1"].forEach((t,i)=>{
+      (d[t]?.edges||[]).forEach(e=>{
         const n=e.node;
-        if(n.senderAccount===a.k && Number(n.amount)>=1 && !SET.has(n.receiverAccount)){
-          feed.push(n);
-        }
+        if(n.senderAccount===ACC[i].k && Number(n.amount)>=1 && !SET.has(n.receiverAccount)) feed.push(n);
       });
-    }
+    });
     feed.sort((x,y)=>y.creationTime.localeCompare(x.creationTime));
     if(feed.length){
-      document.getElementById("feed").innerHTML=feed.slice(0,20).map(n=>{
+      document.getElementById("feed").innerHTML=feed.slice(0,25).map(n=>{
         const lab=labelFor(n.receiverAccount);
         return `<div class="row">${n.creationTime.slice(11,19)} UTC · <strong>${fmt(Number(n.amount))} KDA</strong> → <span class="${lab?'exg':''} mono">${lab?lab+' ':''}${short(n.receiverAccount||'')}</span> · <a href="https://kadenascan.com/transactions/${n.requestKey}" target="_blank" rel="noopener">tx</a></div>`;
       }).join("");
     } else {
-      document.getElementById("feed").innerHTML='<span class="ok">No outgoing movement yet. All forged KDA is sitting still.</span>';
+      document.getElementById("feed").innerHTML='<span class="ok">No outgoing movement. All forged KDA is sitting still in the flagged accounts.</span>';
     }
 
     const alert=document.getElementById("alert");
     if(movedAmt>1){
       alert.classList.add("on");
-      alert.innerHTML=`<strong>⚠ Movement detected.</strong> About ${fmt(movedAmt)} KDA has left the flagged accounts. Check the feed below and the exchanges.`;
+      alert.innerHTML=`<strong>⚠ Movement detected.</strong> About ${fmt(movedAmt)} KDA has left the flagged accounts. See the feed above and check the exchanges.`;
       document.getElementById("status").textContent="Live · MOVEMENT DETECTED";
     } else {
       alert.classList.remove("on");
@@ -191,11 +195,10 @@ async function tick(){
     }
     document.getElementById("updated").textContent="updated "+new Date().toUTCString().slice(17,25)+" UTC";
   }catch(e){
-    document.getElementById("status").textContent="Live · retrying…";
-    document.getElementById("updated").textContent="connection issue, retrying";
-  }
+    document.getElementById("status").textContent="Live · reconnecting…";
+  }finally{ busy=false; }
 }
-txRows(); tick(); setInterval(tick,30000);
+txRows(); tick(); setInterval(tick,1000);
 </script>
 </body>
 </html>
