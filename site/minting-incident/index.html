@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kadena mint incident – live tracker</title>
+<meta name="description" content="Live tracker of the December 27, 2026 Kadena cross-chain mint incident: the accounts holding the forged KDA, the transactions, and what the core developers can do.">
+<style>
+:root{--bg:#0c1713;--panel:#122821;--line:#23463a;--ink:#e8f3ec;--dim:#9bb6a9;--red:#ff6b6b;--redbg:#3a1414;--amber:#f0b429;--green:#49c17a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:#7fe3a8}
+main{max-width:880px;margin:0 auto;padding:30px 18px 70px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(73,193,122,.6);animation:p 2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(73,193,122,.5)}70%{box-shadow:0 0 0 9px rgba(73,193,122,0)}100%{box-shadow:0 0 0 0 rgba(73,193,122,0)}}
+h1{font-size:27px;margin:4px 0 2px}
+h2{font-size:19px;margin:30px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sub{color:var(--dim);font-size:14px;margin:0 0 4px}
+.status{font-weight:700}
+.alert{background:var(--redbg);border:1px solid var(--red);border-radius:10px;padding:14px 16px;margin:16px 0;display:none}
+.alert.on{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat .n{font-size:22px;font-weight:700}
+.stat .l{color:var(--dim);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;word-break:break-all}
+.ok{color:var(--green)}.moved{color:var(--red);font-weight:700}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--line);color:var(--dim)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.feed{font-size:13px}
+.feed .row{padding:8px 0;border-bottom:1px solid var(--line)}
+.feed .exg{color:var(--red);font-weight:700}
+code{background:#0a120e;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12px}
+ul{margin:8px 0 8px 0;padding-left:20px}li{margin:6px 0}
+.foot{color:var(--dim);font-size:12px;margin-top:30px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"><span class="dot"></span><span class="status" id="status">Live · checking…</span><span class="pill" id="updated">·</span></div>
+  <h1>Kadena cross-chain mint incident</h1>
+  <p class="sub">December 27, 2026. This page reads Kadena mainnet directly and refreshes every 30 seconds. It is for the Kadena community and its developers.</p>
+
+  <div class="alert" id="alert"></div>
+
+  <div class="grid">
+    <div class="stat"><div class="n" id="forged">…</div><div class="l">KDA created out of nothing</div></div>
+    <div class="stat"><div class="n" id="held">…</div><div class="l">Still held in the flagged accounts</div></div>
+    <div class="stat"><div class="n" id="moved">…</div><div class="l">Moved out of them</div></div>
+  </div>
+
+  <h2>What happened</h2>
+  <div class="card">
+  <p>Between 13:09 and 14:02 UTC a flaw in Kadena's cross-chain transfer handling was used to credit KDA that was never burned on any source chain. A receive step was accepted on chain 1 while naming chain 1 as its own source, so coins were created without any matching transfer. About <strong>268.5 million KDA</strong> was produced across the accounts below.</p>
+  <p>This is a flaw in the node software, not in any application contract. Every forged credit carries the same on-chain signature, which lets node operators detect and reject them: a cross-chain <em>receive</em> recorded on chain 1 whose stated source chain is also 1, with no provenance on the continuation. The earliest one is in block <strong>7,527,708</strong>; everything before that block is unaffected.</p>
+  <p class="sub">The specific sequence that triggers the flaw is deliberately not published here, to avoid handing it to others while the fix is pending.</p>
+  </div>
+
+  <h2>Accounts holding the forged KDA</h2>
+  <p class="sub">Live balance on Kadena chain 1. A row turns red the moment any of it leaves.</p>
+  <table id="acctTable"><thead><tr><th>#</th><th>Account</th><th>Balance now</th><th>Status</th></tr></thead><tbody id="acctBody"></tbody></table>
+
+  <h2>Live movement feed</h2>
+  <p class="sub">Outgoing transfers from the two largest accounts. A destination that looks like an exchange, bridge or DEX pool is flagged in red.</p>
+  <div class="feed card" id="feed">Waiting for the first check…</div>
+
+  <h2>The transactions</h2>
+  <div class="card">
+  <p class="sub">Two example forged mints, each with its setup step and its mint step. The full set of 27 is held by the Kadena Nexus team.</p>
+  <table><thead><tr><th>Amount</th><th>Step</th><th>Request key</th></tr></thead><tbody id="txBody"></tbody></table>
+  </div>
+
+  <h2>What the developers can do</h2>
+  <div class="card">
+  <ul>
+    <li><strong>Emergency node patch (highest priority).</strong> Reject the forged cross-chain receive pattern, and in the same release invalidate the balances in the accounts above. While nothing has moved, this harms no real holder. Needs the majority of mining hashpower, plus Gate and the Kinesis bridge, to run it.</li>
+    <li><strong>Slow the chain down.</strong> Pools pausing mining gives the fix time to spread before the coins can be cashed out.</li>
+    <li><strong>Gate.io.</strong> Suspend KDA deposits and trading, and watch for deposits traced to these accounts.</li>
+    <li><strong>Kinesis bridge &amp; Mercatus / Sushi pools.</strong> Pause, so forged KDA cannot be swapped to kb-USDC / kb-ETH or bridged to Ethereum.</li>
+    <li><strong>Coordinate.</strong> Confirm which node version carries the fix and get every pool and exchange onto it.</li>
+  </ul>
+  <p class="sub">Have an intervention to add or a correction? The Kadena Nexus devs, including Pascal, are coordinating the response – reach them through the Kadena community channels.</p>
+  </div>
+
+  <p class="foot">Data source: public Kadena chain data via kadenascan.com. This page does not hold any keys and cannot move funds. Built by Kadena Nexus for incident transparency.</p>
+</main>
+
+<script>
+const API="https://kadenascan.com/api/public/graphql";
+const BASELINE=268514933;
+const ACC=[
+ {k:"k:e7893c82d791f6636516576a2fc10fa9a0b4bef7732f7b4316531365b3d971f9",r:"Collector"},
+ {k:"k:fc17466cb768e0ccdeee422669b399213e960188d95f1ad1916867d17dffdb3a",r:"Main minter"},
+ {k:"k:a1db7d35802a67cfa0837941beb338b2f7267b04b8ab7eedd2b5075174528c06",r:"Minter"},
+ {k:"k:aa19a9fece784d6c8336ed086f9c39e65f9cbb37c41fcd690f13312e904dc9ff",r:"Minter"},
+ {k:"k:c89f269a3b8123178f951ddbd5084c4fe7e39eabb222a9d3cf22b88f42d2d4fb",r:"Minter"},
+ {k:"k:df01977fb24081b8d67481ab94f6938a43cc63cb9d55ffa2804787ca3f53e66b",r:"Minter"},
+ {k:"k:f5d340f2e6f6881b6a6d9b94e15ff6bef8cc78c301b83e5beb0d4ee677f7f51f",r:"Minter"},
+ {k:"k:2ee0da4d36d1da4535997e4681087653b57f870231d80248cf93b92aecea4d7c",r:"Minter"}
+];
+const TX=[
+ ["1,000,000 KDA","Setup","xgGa-tqt5VLcT9kWAjmvmYNU7fCmYxSfCnrUHWs3204"],
+ ["1,000,000 KDA","Mint","aJpEyxIiDylvuLrkGJQZWDozmvnS7sgbEswPX0a8VbY"],
+ ["200,000,000 KDA","Setup","bOYT278r5koAYtKNsQY1IZewXvLUnIiCaN3iilJXigU"],
+ ["200,000,000 KDA","Mint","Tsjykl1-RGAgys_Rwdq8D_9o8bxnrcl2LVd4zk563r4"]
+];
+// known destinations worth flagging
+const LABELS=[
+ ["k:9fe89c0f4bc7d238d584c32595b10299728a476d19b6a2ccb3216015d44d6c2f","Gate.io hot wallet"],
+ ["k:0d584a4cbbfd9a4878d8","Gate.io (former hot wallet)"],
+ ["yJbR_wQ9FQAUKeU9Hq9e7O7xJ-TaLEAlE9n07uZeZWE","Sushi KDA/kb-USDC pool"],
+ ["-qXygkgY9Y","Mercatus KDA/kb-USDC pool"]
+];
+const short=k=>k.length>22?k.slice(0,12)+"…"+k.slice(-6):k;
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const SET=new Set(ACC.map(a=>a.k));
+let seen=new Set();
+
+function labelFor(x){ if(!x) return null; for(const [p,n] of LABELS){ if(x.startsWith(p)||x.includes(p)) return n; } return null; }
+
+async function gql(q){ const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({query:q})}); return (await r.json()).data; }
+
+function txRows(){ document.getElementById("txBody").innerHTML=TX.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td><td class="mono"><a href="https://kadenascan.com/transactions/${t[2]}" target="_blank" rel="noopener">${t[2]}</a></td></tr>`).join(""); }
+
+async function tick(){
+  try{
+    const q="{"+ACC.map((a,i)=>`a${i}:fungibleAccount(accountName:${JSON.stringify(a.k)},fungibleName:"coin"){totalBalance}`).join(" ")+"}";
+    const d=await gql(q);
+    let held=0, rows="";
+    ACC.forEach((a,i)=>{
+      const b=Number(d["a"+i]?.totalBalance||0); held+=b;
+      const movedRow=b<1; // emptied
+      rows+=`<tr><td>${i+1}</td><td><span class="pill">${a.r}</span><br><span class="mono"><a href="https://kadenascan.com/account/${a.k}" target="_blank" rel="noopener">${short(a.k)}</a></span></td><td>${fmt(b)}</td><td class="${b<1?'moved':'ok'}">${b<1?'EMPTIED':'held'}</td></tr>`;
+    });
+    document.getElementById("acctBody").innerHTML=rows;
+    document.getElementById("forged").textContent=fmt(BASELINE);
+    document.getElementById("held").textContent=fmt(held);
+    const movedAmt=Math.max(0,BASELINE-held);
+    document.getElementById("moved").textContent=fmt(movedAmt);
+
+    // movement feed from the two biggest
+    let feed=[];
+    for(const a of ACC.slice(0,2)){
+      const t=await gql(`{transfers(accountName:${JSON.stringify(a.k)},first:12){edges{node{creationTime amount senderAccount receiverAccount requestKey}}}}`);
+      (t?.transfers?.edges||[]).forEach(e=>{
+        const n=e.node;
+        if(n.senderAccount===a.k && Number(n.amount)>=1 && !SET.has(n.receiverAccount)){
+          feed.push(n);
+        }
+      });
+    }
+    feed.sort((x,y)=>y.creationTime.localeCompare(x.creationTime));
+    if(feed.length){
+      document.getElementById("feed").innerHTML=feed.slice(0,20).map(n=>{
+        const lab=labelFor(n.receiverAccount);
+        return `<div class="row">${n.creationTime.slice(11,19)} UTC · <strong>${fmt(Number(n.amount))} KDA</strong> → <span class="${lab?'exg':''} mono">${lab?lab+' ':''}${short(n.receiverAccount||'')}</span> · <a href="https://kadenascan.com/transactions/${n.requestKey}" target="_blank" rel="noopener">tx</a></div>`;
+      }).join("");
+    } else {
+      document.getElementById("feed").innerHTML='<span class="ok">No outgoing movement yet. All forged KDA is sitting still.</span>';
+    }
+
+    const alert=document.getElementById("alert");
+    if(movedAmt>1){
+      alert.classList.add("on");
+      alert.innerHTML=`<strong>⚠ Movement detected.</strong> About ${fmt(movedAmt)} KDA has left the flagged accounts. Check the feed below and the exchanges.`;
+      document.getElementById("status").textContent="Live · MOVEMENT DETECTED";
+    } else {
+      alert.classList.remove("on");
+      document.getElementById("status").textContent="Live · no movement";
+    }
+    document.getElementById("updated").textContent="updated "+new Date().toUTCString().slice(17,25)+" UTC";
+  }catch(e){
+    document.getElementById("status").textContent="Live · retrying…";
+    document.getElementById("updated").textContent="connection issue, retrying";
+  }
+}
+txRows(); tick(); setInterval(tick,30000);
+</script>
+</body>
+</html>
