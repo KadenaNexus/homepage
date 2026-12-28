@@ -134,6 +134,8 @@ const LABELS=[
  ["-qXygkgY9Y","Mercatus KDA/kb-USDC pool"]
 ];
 const short=k=>k.length>22?k.slice(0,12)+"…"+k.slice(-6):k;
+// account names and other values read from the network are text, never markup
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const fmt=n=>Math.round(n).toLocaleString("en-US");
 const SET=new Set(ACC.map(a=>a.k));
 let seen=new Set();
@@ -184,8 +186,8 @@ async function tick(){
     if(feed.length){
       document.getElementById("feed").innerHTML=feed.slice(0,30).map(n=>{
         const cls=n.lab?'exg':(n.internal?'ok':'');
-        const dest=n.lab?n.lab:(n.internal?'another attacker wallet':short(n.receiverAccount||''));
-        return `<div class="row">${n.creationTime.slice(11,19)} UTC · <strong>${fmt(Number(n.amount))} KDA</strong> → <span class="${cls} mono">${dest}</span> · <a href="https://kadenascan.com/transactions/${n.requestKey}" target="_blank" rel="noopener">tx</a></div>`;
+        const dest=n.lab?n.lab:(n.internal?'another attacker wallet':esc(short(n.receiverAccount||'')));
+        return `<div class="row">${esc(n.creationTime.slice(11,19))} UTC · <strong>${fmt(Number(n.amount))} KDA</strong> → <span class="${cls} mono">${dest}</span> · <a href="https://kadenascan.com/transactions/${encodeURIComponent(n.requestKey)}" target="_blank" rel="noopener">tx</a></div>`;
       }).join("");
     } else {
       document.getElementById("feed").innerHTML='<span class="ok">No outgoing movement. All forged KDA is sitting still in the flagged accounts.</span>';
