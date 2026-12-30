@@ -94,6 +94,11 @@ footer a{color:var(--mist)}
       <select id="chain" style="width:auto"></select>
       <span class="hint" style="margin:0">Pick a chain where your account has a little KDA for gas.</span>
     </div>
+    <div class="row" style="margin-top:.75rem">
+      <label for="recipient" style="font-size:.95rem">Send to</label>
+      <input class="key" id="recipient" placeholder="Optional k: address to receive the message" autocomplete="off" spellcheck="false" style="flex:1;min-width:14rem">
+    </div>
+    <p class="hint" id="recipient-hint" style="margin:.45rem 0 0">Leave empty to engrave on your own account only. Paste a k: address to also send the message to that wallet.</p>
   </section>
 
   <section class="card">
@@ -104,7 +109,7 @@ footer a{color:var(--mist)}
 
   <section class="card">
     <div class="step"><b>3</b>Check, sign and send</div>
-    <p class="hint" style="margin-top:0">First a free trial run on a Kadena node, then one signature in eckoWALLET. The wallet only allows paying gas (<span class="mono">coin.GAS</span>); no KDA can be moved.</p>
+    <p class="hint" style="margin-top:0" id="send-note">First a free trial run on a Kadena node, then one signature in eckoWALLET. You authorize gas only (<span class="mono">coin.GAS</span>); no KDA is moved.</p>
     <div class="row" style="margin-top:.75rem"><button class="btn" id="engrave" disabled>Engrave it</button></div>
     <p class="status" id="send-status"></p>
   </section>
@@ -188,6 +193,13 @@ function cleanMessage(){
   if(new TextEncoder().encode(t).length>800)return {error:'That message is too long once encoded. Shorten it a little.'};
   return {text:t};
 }
+var SEND_AMOUNT='0.00000001';
+function cleanRecipient(){
+  var v=$('recipient').value.trim();
+  if(!v)return {recipient:null};
+  if(!/^k:[0-9a-f]{64}$/.test(v))return {error:'The recipient must be a single-key k: address (k: followed by 64 hex characters).'};
+  return {recipient:v};
+}
 var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var now=new Date();
 $('msg').value='Saudi.KDA was here. Building Kadena with Kadena Nexus, '+MONTHS[now.getMonth()]+' '+now.getFullYear()+'. 🇸🇦';
@@ -198,12 +210,16 @@ $('msg').value='Saudi.KDA was here. Building Kadena with Kadena Nexus, '+MONTHS[
   $('emojis').appendChild(b);});
 function setStatus(id,text,kind){var el=$(id);el.textContent=text;el.className='status'+(kind?' '+kind:'');}
 function refresh(){
-  var r=cleanMessage();$('count').textContent=chars($('msg').value.trim())+' / '+MAX;
+  var r=cleanMessage(),rc=cleanRecipient();$('count').textContent=chars($('msg').value.trim())+' / '+MAX;
   $('msg-hint').textContent=r.error||HINT;
   $('msg-hint').style.color=r.error?'var(--bad)':'';
-  $('engrave').disabled=!!r.error||!state.account||state.busy;
+  var rh=$('recipient-hint');
+  if(rc.error){rh.textContent=rc.error;rh.style.color='var(--bad)';}
+  else{rh.style.color='';rh.textContent=rc.recipient?('The message rides inside a '+SEND_AMOUNT+' KDA transfer to '+rc.recipient.slice(0,10)+'…'+rc.recipient.slice(-6)+', so it also shows on that wallet. Use the chain where it is active.'):'Leave empty to engrave on your own account only. Paste a k: address to also send the message to that wallet.';}
+  var sn=$('send-note');if(sn)sn.innerHTML=rc.recipient?('First a free trial run on a Kadena node, then one signature in eckoWALLET. You authorize gas plus a single '+SEND_AMOUNT+' KDA transfer to the address above, and nothing more.'):'First a free trial run on a Kadena node, then one signature in eckoWALLET. You authorize gas only (<span class="mono">coin.GAS</span>); no KDA is moved.';
+  $('engrave').disabled=!!r.error||!!rc.error||!state.account||state.busy;
 }
-$('msg').addEventListener('input',refresh);refresh();
+$('msg').addEventListener('input',refresh);$('recipient').addEventListener('input',refresh);refresh();
 
 function wallet(){if(window.kadena&&typeof window.kadena.request==='function')return window.kadena;throw new Error('eckoWALLET was not found. Open this page in Chrome on your computer with the eckoWALLET extension installed and unlocked.');}
 
@@ -223,11 +239,18 @@ $('connect').addEventListener('click',async function(){
   refresh();
 });
 
-function buildCmd(text,chain,acct){
+function buildCmd(text,chain,acct,recipient){
+  var data={},code=JSON.stringify(text),clist=[{name:'coin.GAS',args:[]}],gas=1000;
+  if(recipient){
+    data={rk:{keys:[recipient.slice(2)],pred:'keys-all'}};
+    code='(coin.transfer-create '+JSON.stringify(acct)+' '+JSON.stringify(recipient)+' (read-keyset "rk") '+SEND_AMOUNT+') '+JSON.stringify(text);
+    clist=[{name:'coin.GAS',args:[]},{name:'coin.TRANSFER',args:[acct,recipient,{decimal:SEND_AMOUNT}]}];
+    gas=1500;
+  }
   return JSON.stringify({networkId:NET,
-    payload:{exec:{data:{},code:JSON.stringify(text)}},
-    signers:[{pubKey:acct.slice(2),scheme:'ED25519',clist:[{name:'coin.GAS',args:[]}]}],
-    meta:{chainId:chain,sender:acct,gasLimit:1000,gasPrice:0.00000001,ttl:900,creationTime:Math.floor(Date.now()/1000)-30},
+    payload:{exec:{data:data,code:code}},
+    signers:[{pubKey:acct.slice(2),scheme:'ED25519',clist:clist}],
+    meta:{chainId:chain,sender:acct,gasLimit:gas,gasPrice:0.00000001,ttl:900,creationTime:Math.floor(Date.now()/1000)-30},
     nonce:'kadena-nexus-engrave:'+Date.now()});
 }
 async function post(chain,path,body){
@@ -238,11 +261,11 @@ async function post(chain,path,body){
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
 
 $('engrave').addEventListener('click',async function(){
-  var r=cleanMessage();if(r.error||!state.account)return;
+  var r=cleanMessage(),rc=cleanRecipient();if(r.error||rc.error||!state.account)return;
   var chain=sel.value,acct=state.account;
   state.busy=true;refresh();
   try{
-    var cmd=buildCmd(r.text,chain,acct),hash=hashCmd(cmd);
+    var cmd=buildCmd(r.text,chain,acct,rc.recipient),hash=hashCmd(cmd);
     setStatus('send-status','Trial run on a Kadena node…');
     var trial=await post(chain,'local?signatureVerification=false&preflight=false',{hash:hash,sigs:[],cmd:cmd});
     if(!trial.result||trial.result.status!=='success')throw new Error('Trial run failed: '+JSON.stringify(trial.result&&trial.result.error||trial).slice(0,300));
