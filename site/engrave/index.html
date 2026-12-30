@@ -203,7 +203,7 @@ function cleanRecipient(){
 var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var now=new Date();
 $('msg').value='Saudi.KDA was here. Building Kadena with Kadena Nexus, '+MONTHS[now.getMonth()]+' '+now.getFullYear()+'. 🇸🇦';
-['🇸🇦','✨','🚀','💚','⛏️','🌱','🔒','🧠','🤝','🎉','📈','🕌','❤️','🌍'].forEach(function(e){
+['🇸🇦','✨','🚀','💚','⛏️','🌱','🔒','🧠','🤝','🎉','📈','🕌','❤️','🌍','👀','🔍','🕵️','⚖️','🚨','🔗','🧾','❄️'].forEach(function(e){
   var b=document.createElement('button');b.type='button';b.textContent=e;b.setAttribute('aria-label','Add '+e);
   b.addEventListener('click',function(){var ta=$('msg'),a=ta.selectionStart==null?ta.value.length:ta.selectionStart,z=ta.selectionEnd==null?a:ta.selectionEnd;
     ta.value=ta.value.slice(0,a)+e+ta.value.slice(z);ta.focus();ta.selectionStart=ta.selectionEnd=a+e.length;refresh();});
